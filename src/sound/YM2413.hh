@@ -15,6 +15,7 @@
 namespace openmsx {
 
 class YM2413Core;
+class MidiRecorder;
 
 class YM2413 final : public ResampledSoundDevice
 {
@@ -45,6 +46,8 @@ private:
 
 private:
 	const std::unique_ptr<YM2413Core> core;
+	MidiRecorder& midiRecorder;
+	unsigned midiRecorderId;
 
 	// Detection of too fast writes (only to inform the user, the
 	// effect of such writes is up to the core).
