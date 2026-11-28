@@ -208,6 +208,28 @@ Parte de una propuesta de FX, autor de BlueMSXFX y de otras aplicaciones de Mac 
 
 El código de Mac está en `src/macos/MacFrontEnd.mm`; el resto de openMSX solo le pasa una descripción de los menús (`ImGuiManager::buildNativeMenu`). Es una primera versión que no hemos podido probar en un Mac.
 
+### 19. Cartucho JLPiCart (v0.22aa)
+
+El [JLPiCart](https://github.com/MartinezTorres/jlpicart) de Manuel Martínez Torres es un cartucho hecho con un microcontrolador RP2350B. No tiene un comportamiento fijo: lo que ve el MSX lo decide el firmware. La extensión `JLPiCart` no emula el chip, reproduce lo que hace su firmware público (commit `273177e`) visto desde el MSX, y deja en manos de guiones Tcl lo que en el cartucho haría el firmware. Va en Windows, Linux y Mac. Es un añadido propio de FERPECT.
+
+Se inserta como cualquier extensión (`openmsx -ext JLPiCart`) y se maneja con la orden `jlpicart` de la consola:
+
+- **Cartuchos de ROM.** `jlpicart load juego.rom ROM_KONAMI` pone la ROM en el cartucho, como hace el firmware en cada reinicio; después se reinicia el MSX. Tipos (`jlpicart types`): `ROM` (imagen de 64 KB desde 0000h), `ROM_32K_MIRRORED` (16 o 32 KB en 4000h, repetida), `ROM_KONAMI`, `ROM_KONAMI_Z` (solo cambia de banco en 8000h-BFFFh), `ROM_ASCII8` y `ROM_ASCII16`. Los cambios de banco siguen al firmware también donde se aparta de los mappers clásicos (por ejemplo, `ROM_KONAMI` cambia de banco también al escribir en 4000h-5FFFh). Las páginas sin ROM se leen como 00h.
+- **«Z80 stub».** Es el cartucho al insertar la extensión (o con `jlpicart stub` y un reinicio). Su ROM de 48 bytes copia un trampolín a E000h y deja al Z80 dando vueltas en 4030h con `JP (HL)`; a partir de ahí el cartucho le sirve las instrucciones que quiera y recoge el resultado cuando el Z80 escribe en 7FFFh. Las operaciones se encolan y se ejecutan en orden; cada una admite al final un procedimiento Tcl que recibe el resultado:
+  - `jlpicart stub readb <dirección> ?proc?` y `jlpicart stub writeb <dirección> <valor> ?proc?`
+  - `jlpicart stub readio <puerto> ?proc?` y `jlpicart stub writeio <puerto> <valor> ?proc?`
+  - `jlpicart stub waitframe ?proc?` (EI, HALT, DI)
+  - `jlpicart stub exec <lista de bytes> ?proc?`: código Z80 a medida, que debe acabar con `LD (DE),A` (12h)
+  - `jlpicart stub return ?proc?` devuelve el control a la BIOS y `jlpicart stub trampoline ?proc?` salta al trampolín
+  - `jlpicart stub busy`, `jlpicart stub result` y `jlpicart stub cancel`
+- **Arrancar una ROM desde el stub.** `jlpicart boot juego.rom ROM_ASCII8` manda al Z80 al trampolín, cambia el cartucho mientras el Z80 espera en la RAM y este salta al arranque de la ROM nueva, sin reiniciar el MSX.
+- **Puertos de E/S.** El cartucho real puede contestar a cualquier puerto. Los que use un firmware se declaran en `share/extensions/JLPiCart.xml` (hay un ejemplo comentado) y se contestan con `jlpicart io read <proc>` (recibe el puerto y devuelve el valor) y `jlpicart io write <proc>` (recibe puerto y valor). Sirve de «buzón» para probar firmwares propios.
+- `jlpicart info` enseña el cartucho activo, los bancos y lo pendiente en el stub.
+
+Ejemplo, leer la versión de MSX desde el cartucho: `jlpicart stub readb 0x2D {apply {{v} {message "MSX: $v"}}}`.
+
+Lo que no hace: no emula el RP2350B ni ejecuta su firmware, no saca la imagen VGA ni la pantalla OLED, y no tiene red propia, porque el firmware todavía no enseña ninguna interfaz de red al MSX (se puede usar a la vez la extensión `unapinet`). El expansor de subslots del firmware, que su autor da por no terminado, tampoco está. Un reinicio del MSX conserva el cartucho cargado (el firmware actual pasa al siguiente de su lista). No se ha usado código del firmware, que no tiene licencia: el comportamiento está escrito de nuevo. Sin probar contra un cartucho real. El código está en `src/memory/JLPiCart.cc`.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):

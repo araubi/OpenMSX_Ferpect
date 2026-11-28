@@ -582,6 +582,7 @@
     <ClCompile Include="$(OpenMSXSrcDir)\memory\AmdFlash.cc" />
     <ClCompile Include="$(OpenMSXSrcDir)\memory\EEPROM_93C46.cc" />
     <ClCompile Include="$(OpenMSXSrcDir)\memory\Carnivore2.cc" />
+    <ClCompile Include="$(OpenMSXSrcDir)\memory\JLPiCart.cc" />
     <ClCompile Include="$(OpenMSXSrcDir)\memory\CheckedRam.cc" />
     <ClCompile Include="$(OpenMSXSrcDir)\memory\CanonWordProcessor.cc" />
     <ClCompile Include="$(OpenMSXSrcDir)\memory\ColecoSuperGameModule.cc" />

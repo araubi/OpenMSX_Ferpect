@@ -251,6 +251,7 @@ sources = files(
     'input/UnicodeKeymap.cc',
     'memory/AmdFlash.cc',
     'memory/Carnivore2.cc',
+    'memory/JLPiCart.cc',
     'memory/CheckedRam.cc',
     'memory/ColecoSuperGameModule.cc',
     'memory/EEPROM_93C46.cc',
