@@ -4938,6 +4938,7 @@ void VDPCmdEngine::commandDone(EmuTime time)
 {
 	// Note: TR is not reset yet; it is reset when S#2 is read next.
 	status &= ~CE;
+	lastCmdEnd = time;
 	executingProbe = false;
 	cmdProbe.signal(); // must be after executingProbe
 	CMD = 0;
@@ -5207,6 +5208,33 @@ void VDPCmdEngine::serialize(Archive& ar, unsigned version)
 		lastCOL = COL;
 		lastARG = ARG;
 		lastCMD = CMD;
+	}
+
+	// V9968: the LRMM registers, the clip window and the command cache.
+	// Without them a loaded state drew textures and clipped differently.
+	// lastCmdEnd times geo3d's next command.
+	if (ar.versionAtLeast(version, 5)) {
+		ar.serialize("SX_12P8",  SX_12P8,
+		             "SY_12P8",  SY_12P8,
+		             "ASX_12P8", ASX_12P8,
+		             "ASY_12P8", ASY_12P8,
+		             "VX",  VX,
+		             "VY",  VY,
+		             "WSX", WSX,
+		             "WEX", WEX,
+		             "WSY", WSY,
+		             "WEY", WEY,
+		             "cachePriority", cachePriority,
+		             "cacheBuffer", cacheBuffer,
+		             "lastCmdEnd", lastCmdEnd);
+	} else {
+		assert(Archive::IS_LOADER);
+		WSX = 0;
+		WSY = 0;
+		WEX = 0x1FF;
+		WEY = 0x7FF;
+		cachePriority = 0;
+		for (auto& cb : cacheBuffer) cb.data_en = false;
 	}
 }
 INSTANTIATE_SERIALIZE_METHODS(VDPCmdEngine);
