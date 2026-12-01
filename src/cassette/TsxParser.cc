@@ -99,21 +99,48 @@ TsxParser::TsxParser(std::span<const uint8_t> file)
 			processBlock4B(get<Block4B>());
 			break;
 		case B5A_GLUE_BLOCK:
-			get<uint8_t>(10); // skip (ignore) this block
+			// FERPECT (v0.22af): after the ID come 9 bytes ("XTape!",
+			// 1Ah, major, minor). This used to skip 10, which ate the
+			// ID of the next block ("Unsupported block" on TSX files
+			// made by joining others).
+			get<uint8_t>(9); // skip (ignore) this block
 			break;
 		case B14_PURE_DATA:
+			processBlock14(get<Block14>());
+			break;
+		case B24_LOOP_START: {
+			// FERPECT (v0.22af): loops (TZX does not allow nesting).
+			unsigned count = get<Endian::UA_L16>();
+			if (count == 0) error("Invalid block #24");
+			loopCount = count;
+			loopStart = buf;
+			break;
+		}
+		case B25_LOOP_END:
+			if (loopCount == 0) error("Block #25 without block #24");
+			if (--loopCount != 0) buf = loopStart;
+			break;
+		case B2A_STOP_TAPE:
+			get<uint8_t>(4); // 'stop the tape if in 48K mode': ignore
+			break;
+		case B31_MSG_BLOCK: {
+			get<uint8_t>(); // time to show the message
+			uint8_t len = get<uint8_t>();
+			get<uint8_t>(len); // ignore the message
+			break;
+		}
+		case B33_HARDWARE_TYPE: {
+			uint8_t num = get<uint8_t>();
+			get<uint8_t>(size_t(num) * 3); // ignore
+			break;
+		}
 		case B18_CSW_RECORDING:
 		case B19_GEN_DATA:
 		case B23_JUMP_BLOCK:
-		case B24_LOOP_START:
-		case B25_LOOP_END:
 		case B26_CALL_SEQ:
 		case B27_RET_SEQ:
 		case B28_SELECT_BLOCK:
-		case B2A_STOP_TAPE:
 		case B2B_SIGNAL_LEVEL:
-		case B31_MSG_BLOCK:
-		case B33_HARDWARE_TYPE:
 			// TODO not yet implemented, useful?
 			[[fallthrough]];
 		default:
@@ -192,6 +219,29 @@ void TsxParser::processBlock11(const Block11& b)
 			} else {
 				writePulses(2, b.zero);
 			}
+		}
+	};
+	uint32_t len = b.len;
+	auto data = get<uint8_t>(len);
+	for (auto i : xrange(len - 1)) {
+		writeByte(data[i], 8);
+	}
+	writeByte(data[len - 1], b.lastBits);
+
+	if (b.pauseMs != 0) writePulse(2000);
+	writeSilence(b.pauseMs);
+}
+
+// Pure Data Block: block #11 without pilot and sync pulses
+// FERPECT (v0.22af)
+void TsxParser::processBlock14(const Block14& b)
+{
+	if ((b.len < 1) || (b.lastBits < 1) || (b.lastBits > 8)) {
+		error("Invalid block #14");
+	}
+	auto writeByte = [&](uint8_t d, int nBits) {
+		for (auto bit : xrange(nBits)) {
+			writePulses(2, (d & (128 >> bit)) ? b.one : b.zero);
 		}
 	};
 	uint32_t len = b.len;

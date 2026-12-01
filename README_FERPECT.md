@@ -1,6 +1,6 @@
-# openMSX FERPECT v0.22c
+# openMSX FERPECT
 
-Versión 0.22c, hecha a partir de **openMSX 22.0** (código de [openMSX/openMSX](https://github.com/openMSX/openMSX), commit `b34dbbd`) con cambios pensados para quien carga cintas TSX, para quien juega en MSX1 o turbo R y para quien programa para MSX. Sirve para probarlos antes de proponerlos al proyecto original.
+Versión hecha a partir de **openMSX 22.0** (código de [openMSX/openMSX](https://github.com/openMSX/openMSX), commit `b34dbbd`) con cambios pensados para quien carga cintas TSX, para quien juega en MSX1 o turbo R y para quien programa para MSX. Sirve para probarlos antes de proponerlos al proyecto original.
 
 Todo lo demás es openMSX tal cual: mismas máquinas, mismas ROM de sistema (`share/systemroms`), mismos ajustes.
 
@@ -17,7 +17,9 @@ Pruebas hechas:
 - Con 37 TSX de una colección de cintas en un Sony HB-20P, en 6 minutos de emulación, 25 terminan igual que con openMSX 22.0 y en 7 solo cambia el momento de la demo. Las 5 restantes van mejor: Rambo III (que antes no cargaba), Asquad, Score 3020, Shit! y Livingstone... I Presume.
 - Ninguna cinta probada carga peor.
 
-Si una TSX sigue sin cargar, puede que el fallo esté en la propia TSX. Por ejemplo, un cargador que necesite un hueco entre bytes que el bloque 4B no conserva (2 bits de parada en vez de 3). Eso no se arregla en el emulador.
+Si una TSX sigue sin cargar, puede que el fallo esté en la propia TSX. Por ejemplo, un cargador que necesite un hueco entre bytes que el bloque 4B no conserva (2 bits de parada en vez de 3). Eso no se arregla en el emulador. (El bloque 4B admite hasta 3 bits de parada en su byte de configuración, y FERPECT los respeta: si el hueco es regular, se arregla volviendo a generar la TSX.)
+
+**v0.22af, a partir de una revisión externa del código.** El bloque #5A (Glue), que dejan las herramientas que unen varias TSX, se saltaba con un byte de más y la cinta daba «Unsupported block»; venía de openMSX. Bloques nuevos: #14 (datos sin tono piloto), #24 y #25 (bucles); los bloques #2A, #31 y #33, que solo informan, se ignoran en vez de dar error. No se ha cambiado que el bloque #12 redondee a un número par de pulsos ni que el #11 empiece en nivel bajo: es lo que hace openMSX y no hay ninguna cinta de MSX que falle por ello.
 
 ### 2. Aviso al escribir R#9 o R#18 de la VDP durante un comando
 
