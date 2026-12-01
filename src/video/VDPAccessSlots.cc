@@ -122,10 +122,12 @@ static constexpr std::array<int16_t, 19 + 8> slotsMsx1Gfx12 = {
 // the distances were measured: the position of the first slot in the line
 // is taken from the Texas table. (That line lasts 229.23 Z80 cycles in the
 // HB-20P, 64 us; here it is scaled to the 228 of openMSX.)
+// v0.22ac (01-12-2026): five slots moved by 1 to 5 ticks, fitted against
+// VRAMMED5 and the isolated pairs of VRAMMED6 together.
 static constexpr std::array<int16_t, 12 + 4> slotsToshibaGfx12 = {
-	  69,  220,  343,  466,  588,  711,  834,  957, 1080, 1203,
-	1256, 1366,
-	1368+ 69, 1368+220, 1368+343, 1368+466,
+	  69,  220,  345,  465,  588,  709,  834,  952, 1084, 1203,
+	1252, 1364,
+	1368+ 69, 1368+220, 1368+345, 1368+465,
 };
 
 // MSX1 graphic mode 3 (aka screen 3).

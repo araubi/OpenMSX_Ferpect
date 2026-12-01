@@ -1278,7 +1278,7 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 					// That is what leaves stray old colours in the walls
 					// of Bestial Warrior. 'A' per 1024 writes, HB-20P /
 					// model: 17T 13/14, 18T 12/11, 19T 7/7, 20T 4/2.
-					constexpr unsigned AGAIN_WINDOW = 9; // 1.5 Z80 cycles
+					constexpr unsigned AGAIN_WINDOW = 9; // 1.3 Z80 cycles
 					auto left = VDPClock(time).getTicksTill(
 						*syncCpuVramAccess.isPending());
 					tmsAgain = left < AGAIN_WINDOW;
@@ -1370,7 +1370,7 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 		//   23T  35+57 /  35+52  24T   1+38 /   5+42  25T   0+10 / 1+11
 		//   26T and slower: none.
 		constexpr unsigned LATE_FROM = 16, LATE_TO = 23;
-		constexpr unsigned WAIT_MIN = 102, WAIT_EMPTY = 116, WAIT_MAX = 125;
+		constexpr unsigned WAIT_MIN = 106, WAIT_EMPTY = 116, WAIT_MAX = 125;
 		EmuTime now = VDPClock(time) + uint64_t(0);
 		if (tmsLastWriteTime <= now && tmsLastReqTime <= tmsLastWriteTime) {
 			auto u = VDPClock(tmsLastWriteTime).getTicksTill(now);
@@ -1456,7 +1456,21 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 		//   21T  78+8+14 /  76+8+4    22T  53+26+5 /  60+26+6
 		//   23T  32+52+2 /  22+39+2   24T   4+35+0 /   3+35+1
 		//   Bestial Warrior loader 75+6+6 / 75+8+4, game 74+8+7 / 72+9+4
-		constexpr uint64_t SETUP = 13, NO_SETUP_AFTER = 80;
+		//
+		// Update 7 (01-12-2026, v0.22ac): 'ferpect/prueba_vram/VRAMMED6.ASM'
+		// writes isolated pairs (two writes N cycles apart, then a long
+		// pause). On the HB-20P the first byte of a pair is lost more often
+		// than the model said, so the margin is longer: 17 ticks (2.8 Z80
+		// cycles). The late-write rule now needs a wait of 106 ticks, and
+		// five slots of the table moved by 1 to 5 ticks. Pairs with the
+		// first byte lost, shifted + unwritten, per 224 pairs, HB-20P /
+		// before / now:
+		//   12T 108+18 / 94+15 / 108+16   17T 54+14 / 44+15 / 52+14
+		//   19T  37+16 / 23+15 /  30+16   21T 20+15 / 17+13 / 19+14
+		//   23T   4+14 /  5+12 /   6+13   26T and slower: none / 0+1 / 1+1
+		// The streams of VRAMMED5 also fit a little better (19T 112 shifted
+		// on the HB-20P, 92 before, 115 now; 23T 52 unwritten, 39, 52).
+		constexpr uint64_t SETUP = 17, NO_SETUP_AFTER = 80;
 		bool needSetup = !allowTooFastAccess &&
 			VDPClock(tmsLastWriteTime).getTicksTill(time) > NO_SETUP_AFTER;
 		EmuTime req = VDPClock(time) + uint64_t(needSetup ? SETUP : 0);

@@ -240,6 +240,18 @@ Con él llega un arreglo del V9968: las partidas guardadas incluyen los registro
 
 Aportado por Fran (FranSX74); es lo mismo que propuso al openMSX oficial. `midi_record start musica.mid` graba las escrituras en el PSG, el SCC y el MSX-Music con su tiempo de emulación, y `midi_record stop` las convierte en un fichero MIDI estándar con una pista por canal (vibratos como pitch bend, envolventes del PSG, ondas del SCC como instrumentos General MIDI, percusión del MSX-Music). También desde Herramientas, Captura, y con ALT+F6. La extensión `MIDI_Tap` manda esa conversión a una salida MIDI del sistema mientras se juega: `plug MIDI-Tap-out <salida>`. Todo está explicado en `doc/midi.md`.
 
+### 22. MSX1 Toshiba (T6950A): parejas aisladas de escrituras (v0.22ac)
+
+Las pruebas anteriores escribían bytes seguidos, y lo que le pasa a una escritura depende de varias anteriores. `ferpect/prueba_vram/VRAMMED6.ASM` escribe parejas: dos escrituras separadas N ciclos de Z80 (de 12 a 34), una pausa de 74 ciclos y otra pareja. `parejas6.py` resume el CSV. La pasó Tiburoncio en el HB-20P el 01-12-2026.
+
+En el aparato solo se pierde el primer byte de la pareja. Si el segundo llega antes de que el VDP haya atendido al primero, lo sustituye. Hay además una franja de 1,5 ciclos en la que se pierde el primero y queda una dirección sin escribir: un 7 % de las parejas, igual de 12 a 23 ciclos. Con 26 ciclos o más no se pierde nada.
+
+Cambios en FERPECT: el margen antes del hueco pasa de 13 a 17 ticks del VDP, la regla de la escritura tardía pide una espera de 106 ticks en vez de 102, y cinco huecos de la tabla se mueven de 1 a 5 ticks. El error sumado frente al aparato baja de 109 a 65 en las parejas y de 107 a 83 en las escrituras seguidas de `VRAMMED5`.
+
+Se buscó un modelo con menos reglas. Las parejas se explican con dos reglas (margen y franja), pero ese modelo falla en las escrituras seguidas. Quitar la regla de la escritura tardía, la de las direcciones saltadas o la excepción del margen empeora el total, así que se mantienen. El VDP se comporta distinto después de una racha de escrituras que en una pareja aislada, y eso queda sin explicar.
+
+Aviso sobre la prueba: la pausa entre parejas usa la pila. Si el DOS arranca desde un cartucho con microcontrolador, la pila queda en la RAM del cartucho, que frena al Z80, y el tiempo entre parejas varía. La separación dentro de la pareja no cambia y los recuentos valen, pero no se puede situar cada pareja dentro de la línea.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
