@@ -124,10 +124,15 @@ static constexpr std::array<int16_t, 19 + 8> slotsMsx1Gfx12 = {
 // HB-20P, 64 us; here it is scaled to the 228 of openMSX.)
 // v0.22ac (01-12-2026): five slots moved by 1 to 5 ticks, fitted against
 // VRAMMED5 and the isolated pairs of VRAMMED6 together.
-static constexpr std::array<int16_t, 12 + 4> slotsToshibaGfx12 = {
-	  69,  220,  345,  465,  588,  709,  834,  952, 1084, 1203,
-	1252, 1364,
-	1368+ 69, 1368+220, 1368+345, 1368+465,
+// v0.22ad (01-12-2026): 'ferpect/prueba_vram/VRAMMD6B.ASM' (isolated pairs
+// of writes, timed exactly) shows 14 slots per line: 10 slots 20.6 cycles
+// apart, and then 4 more after 6.7, 6.9, 14.2 and 3.9 cycles (12.9 cycles
+// until the first one of the next line). The old table had one slot where
+// there are two close ones, twice.
+static constexpr std::array<int16_t, 14 + 4> slotsToshibaGfx12 = {
+	  16,   93,  217,  340,  463,  587,  710,  833,  956, 1072,
+	1195, 1235, 1276, 1361,
+	1368+ 16, 1368+ 93, 1368+217, 1368+340,
 };
 
 // MSX1 graphic mode 3 (aka screen 3).

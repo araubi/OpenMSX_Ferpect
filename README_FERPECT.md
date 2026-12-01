@@ -252,6 +252,29 @@ Se buscó un modelo con menos reglas. Las parejas se explican con dos reglas (ma
 
 Aviso sobre la prueba: la pausa entre parejas usa la pila. Si el DOS arranca desde un cartucho con microcontrolador, la pila queda en la RAM del cartucho, que frena al Z80, y el tiempo entre parejas varía. La separación dentro de la pareja no cambia y los recuentos valen, pero no se puede situar cada pareja dentro de la línea.
 
+### 23. MSX1 Toshiba (T6950A): 14 huecos y tres reglas (v0.22ad)
+
+`ferpect/prueba_vram/VRAMMD6B.ASM` es la prueba de parejas de la sección 22 con la pausa sin pila (ADC HL,HL / ADD HL,HL / LD HL,0). Todo el código medido usa solo la RAM interna, los tiempos son exactos y cada pareja se puede situar dentro de la línea (que dura 229,22 ciclos de Z80). La pasó Tiburoncio en el HB-20P el 01-12-2026.
+
+**Los huecos.** El mapa de pérdidas por posición en la línea enseña 14 huecos de acceso: 10 separados 20,6 ciclos y 4 más a 6,7, 6,9, 14,2 y 3,9 ciclos, con 12,9 ciclos hasta el primero de la línea siguiente. La tabla anterior tenía 12: ponía un solo hueco donde hay dos juntos, dos veces. Las pruebas de escrituras seguidas no podían separarlos.
+
+**Las reglas.** Con la tabla buena bastan tres:
+
+1. Una escritura tiene que llegar 17 ticks del VDP (2,8 ciclos de Z80) antes de un hueco para usarlo. Si no, espera al siguiente.
+2. Una escritura que llega mientras la anterior espera su hueco la sustituye: se pierde el byte anterior y lo demás queda corrido.
+3. Un acceso dura 10 ticks (1,7 ciclos). La escritura que llega en ese tiempo mete su dato en la dirección que se está accediendo, y su propio acceso, en el hueco siguiente, queda vacío: el puntero avanza y no se guarda nada. Un acceso vacío también es un acceso: la escritura que llega mientras dura llena esa dirección y deja vacía la siguiente.
+
+Se han quitado la regla de la escritura tardía (v0.22p), la de la petición vista dos veces (v0.22s), la de la dirección saltada (v0.22s, v0.22u) y la excepción del margen (v0.22v). Lo que describían sale de la regla 3 y de la tabla: las direcciones saltadas a 21 T, por ejemplo, son cadenas de accesos vacíos que la escritura siguiente va llenando.
+
+**Resultado.** Error sumado frente al aparato (menos es mejor; dos pasadas del aparato difieren entre sí en unos 24):
+
+| | v0.22ab | v0.22ac | v0.22ad |
+|---|---|---|---|
+| Parejas (`VRAMMD6B`) | 107 | 81 | 25 |
+| Escrituras seguidas (`VRAMMED5`) | 107 | 83 | 74 |
+
+Escrituras seguidas, por 1024 escrituras, corridos + sin escribir + saltados, aparato / v0.22ad: 17 T 159+13+0 / 158+13+0; 18 T 121+12+0 / 125+9+0; 19 T 112+7+1 / 113+7+0; 20 T 86+4+5 / 82+4+4; 21 T 78+8+14 / 70+7+15; 22 T 53+26+5 / 55+23+3; 23 T 32+52+2 / 25+59+1; 24 T 4+35+0 / 10+35+2. Flojo: la rutina de carga de Bestial Warrior pierde 85 bytes por pasada frente a 75 del aparato; la del juego, 78 frente a 76.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):

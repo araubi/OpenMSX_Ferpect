@@ -1266,22 +1266,10 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 					// byte is lost and what follows is shifted, nothing is
 					// left unwritten. (A waiting 'empty' access, see below,
 					// becomes a normal write.)
+					// v0.22ad: that is all. (The 'seen again' rule of
+					// v0.22s is gone, see Update 8 below.)
 					tmsPhantom = false;
-					// The write that replaces a waiting one very shortly
-					// before its slot is seen again after it: the VDP does
-					// one more access at the next slot.
-					// FERPECT (26-11-2026, v0.22s): with the slots 20.6
-					// Z80 cycles apart the next write always comes first,
-					// so this only shows near the end of the line, where
-					// two slots are 8.9 cycles apart: one byte lost and one
-					// left unwritten ('A'), a few times every two lines.
-					// That is what leaves stray old colours in the walls
-					// of Bestial Warrior. 'A' per 1024 writes, HB-20P /
-					// model: 17T 13/14, 18T 12/11, 19T 7/7, 20T 4/2.
-					constexpr unsigned AGAIN_WINDOW = 9; // 1.3 Z80 cycles
-					auto left = VDPClock(time).getTicksTill(
-						*syncCpuVramAccess.isPending());
-					tmsAgain = left < AGAIN_WINDOW;
+					tmsAgain = false;
 				} else {
 					++tmsOwedIncrements;
 					tmsLastReqTime = time;
@@ -1355,60 +1343,43 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 	}
 	if (!isRead && (version & VM_TOSHIBA_PALETTE) && tmsLastWriteAddr >= 0 &&
 	    !allowTooFastAccess) {
-		// FERPECT (26-11-2026), HB-20P (T6950A), VRAMMED5: the second way
-		// of losing a byte. When a write had to wait almost a whole slot
-		// period (16.3 Z80 cycles or more) and the next write arrives 2.1
-		// to 4.5 cycles after that slot, the byte just written is replaced
-		// by the new one. If the wait was shorter than 19.2 cycles that is
-		// all (what follows is shifted); if it was longer the VDP also does
-		// an 'empty' access for the new write at the next slot: the pointer
-		// advances but nothing is stored (..,2C,2E,EE,2F,..).
-		// Lost bytes per 1024 writes inside the display, shifted + with a
-		// byte left unwritten, HB-20P / model:
-		//   17T 157+13 / 165+0   18T 121+12 / 120+0   19T 112+7 / 106+0
-		//   20T  84+4  /  87+0   21T  80+9  /  81+0   22T  53+27 / 49+30
-		//   23T  35+57 /  35+52  24T   1+38 /   5+42  25T   0+10 / 1+11
-		//   26T and slower: none.
-		constexpr unsigned LATE_FROM = 16, LATE_TO = 23;
-		constexpr unsigned WAIT_MIN = 106, WAIT_EMPTY = 116, WAIT_MAX = 125;
-		EmuTime now = VDPClock(time) + uint64_t(0);
-		if (tmsLastWriteTime <= now && tmsLastReqTime <= tmsLastWriteTime) {
-			auto u = VDPClock(tmsLastWriteTime).getTicksTill(now);
-			auto w = VDPClock(tmsLastReqTime).getTicksTill(tmsLastWriteTime);
-			if (u >= LATE_FROM && u < LATE_TO && w >= WAIT_MIN && w <= WAIT_MAX) {
-				tooFastCallback.execute();
-				vram->cpuWrite(tmsLastWriteAddr, cpuVramData, time);
-				tmsLastWriteAddr = -1;
-				if (w < WAIT_EMPTY) return; // nothing else happens
-				tmsPhantom = true;
-			}
-		}
-	}
-	if (!isRead && (version & VM_TOSHIBA_PALETTE) && !allowTooFastAccess &&
-	    tmsLastWriteTime <= time && tmsLastReqTime <= tmsLastWriteTime) {
-		// FERPECT (26-11-2026, v0.22s), HB-20P, VRAMMED5: a write that
-		// arrives less than 0.8 Z80 cycles after the access of a write
-		// that had waited (almost) a whole slot period makes the pointer
-		// advance once more: one address is skipped and nothing is lost
-		// (..,50,EE,51,..). Skipped addresses per 1024 writes, HB-20P /
-		// model: 19T 1/0, 20T 5/7, 21T 14/14, 22T 5/4, 23T 2/6.
-		// (v0.22v: window and the constants of the two rules above fitted
-		// again together with the setup time, see Update 6 below; the
-		// counts in these comments are the ones of the version that
-		// introduced each rule.)
-		constexpr unsigned SKIP_WINDOW = 1, SKIP_WAIT = 119;
-		auto u = VDPClock(tmsLastWriteTime).getTicksTill(time);
-		auto w = VDPClock(tmsLastReqTime).getTicksTill(tmsLastWriteTime);
-		if (u < SKIP_WINDOW && w >= SKIP_WAIT) {
-			// FERPECT (27-11-2026, v0.22u): the skip is not done at
-			// once but at the first slot left free by the writes. In
-			// a continuous run that is a few writes later; in bursts
-			// of 8 writes (Bestial Warrior loader, Obliterator) it is
-			// after the burst. Skipped addresses after write 1..8 of
-			// the burst, 16 passes of BWL, HB-20P / model:
-			//   0,0,3,2,5,4,7,32 / 0,0,0,2,2,5,8,45
-			// (it used to be 4,4,5,12,19,12,6,0).
-			tmsSkipOwed = true;
+		// FERPECT, Sony HB-20P (Toshiba T6950A). Update 8 (01-12-2026,
+		// v0.22ad), from 'ferpect/prueba_vram/VRAMMD6B.ASM': isolated pairs
+		// of writes N Z80 cycles apart, timed exactly, so each pair can be
+		// placed inside the line. The whole behaviour of the chip comes
+		// down to its slots (14 per line, see slotsToshibaGfx12) and three
+		// rules:
+		//  1. A write must arrive 17 VDP ticks (2.8 Z80 cycles) before a
+		//     slot to use it (see SETUP below).
+		//  2. A write that arrives while the previous one is still waiting
+		//     replaces it (see above).
+		//  3. An access lasts 10 ticks (1.7 cycles). A write that arrives
+		//     in that time puts its data in the address being accessed,
+		//     and its own access, at the next slot, is 'empty': the
+		//     pointer advances but nothing is stored. An empty access is
+		//     an access too: a write that arrives during it fills that
+		//     address and leaves the next one empty.
+		// Rule 3 replaces the rules of v0.22p to v0.22ac (late write,
+		// request seen twice, skipped address, no margin after a close
+		// slot): what they described comes out of rule 3 and the right
+		// slots. Per 1024 writes inside the display, shifted + unwritten +
+		// skipped, HB-20P / v0.22ac / now (VRAMMED5):
+		//   17T 159+13+0 / 159+12+0 / 158+13+0
+		//   19T 112+7+1  / 115+3+0  / 113+7+0
+		//   21T  78+8+14 /  76+9+1  /  70+7+15
+		//   22T  53+26+5 /  72+25+7 /  55+23+3
+		//   23T  32+52+2 /  24+52+7 /  25+59+1
+		// Pairs with the first byte lost per 224 pairs, shifted +
+		// unwritten, HB-20P / v0.22ac / now (VRAMMD6B):
+		//   12T 101+18 / 99+16 / 110+17   17T 55+18 / 49+14 / 56+16
+		//   20T  30+15 / 20+15 /  29+15   22T 11+15 / 17+10 / 11+15
+		//   24T   0+8  /  3+13 /   0+8    26T and slower: none / 1+1 / none
+		constexpr unsigned ACCESS_TIME = 10;
+		if (tmsLastWriteTime <= time &&
+		    VDPClock(tmsLastWriteTime).getTicksTill(time) < ACCESS_TIME) {
+			tooFastCallback.execute();
+			vram->cpuWrite(tmsLastWriteAddr, cpuVramData, time);
+			tmsPhantom = true;
 		}
 	}
 	tmsLastWriteAddr = -1;
@@ -1470,10 +1441,10 @@ void VDP::scheduleTMS99x8VramAccess(bool isRead, EmuTime time)
 		//   23T   4+14 /  5+12 /   6+13   26T and slower: none / 0+1 / 1+1
 		// The streams of VRAMMED5 also fit a little better (19T 112 shifted
 		// on the HB-20P, 92 before, 115 now; 23T 52 unwritten, 39, 52).
-		constexpr uint64_t SETUP = 17, NO_SETUP_AFTER = 80;
-		bool needSetup = !allowTooFastAccess &&
-			VDPClock(tmsLastWriteTime).getTicksTill(time) > NO_SETUP_AFTER;
-		EmuTime req = VDPClock(time) + uint64_t(needSetup ? SETUP : 0);
+		// Update 8 (v0.22ad): with the 14 slots of VRAMMD6B every slot
+		// needs the margin; the exception for close slots is gone.
+		constexpr uint64_t SETUP = 17;
+		EmuTime req = VDPClock(time) + uint64_t(allowTooFastAccess ? 0 : SETUP);
 		syncCpuVramAccess.setSyncPoint(
 			getAccessSlot(req, VDPAccessSlots::Delta::D0));
 		return;
@@ -1649,8 +1620,10 @@ void VDP::executeCpuVramAccess(EmuTime time)
 			if (tmsPhantom) [[unlikely]] {
 				// FERPECT: 'empty' access of the T6950A, only the
 				// pointer advances (see scheduleTMS99x8VramAccess).
+				// It still counts as an access for rule 3.
 				tmsPhantom = false;
-				tmsLastWriteAddr = -1;
+				tmsLastWriteTime = time;
+				tmsLastWriteAddr = addr;
 			} else {
 				vram->cpuWrite(addr, cpuVramReqData, time);
 				if (isMSX1VDP()) {
