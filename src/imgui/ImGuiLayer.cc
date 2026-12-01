@@ -100,7 +100,23 @@ void ImGuiLayer::paint(OutputSurface& /*surface*/)
 	bool focus = false;
 	im::Window("MSX Display Area", nullptr, flags, [&]{
 		// If no other window currently has focus, then take it ourselves.
-		if (ImGui::GetCurrentContext()->NavWindow == nullptr) {
+		// FERPECT: also take it back from the passive windows (icons,
+		// reverse bar, OSD messages, status bar, tooltips). These never
+		// use the keyboard, but they can get the focus: by a click, or
+		// (when they are a separate window of the system, as on macOS)
+		// because the system activates them when they appear. Without
+		// this the MSX keyboard stays dead until a click on the MSX
+		// screen.
+		const auto& g = *ImGui::GetCurrentContext();
+		auto passive = [](const ImGuiWindow* w) {
+			if (w->RootWindow) w = w->RootWindow;
+			return (w->Flags & (ImGuiWindowFlags_Tooltip |
+			                    ImGuiWindowFlags_NoNavInputs)) ||
+			       (std::string_view(w->Name) == "##MainStatusBar");
+		};
+		if ((g.NavWindow == nullptr) ||
+		    (passive(g.NavWindow) && !ImGui::IsAnyMouseDown() &&
+		     (g.ActiveId == 0) && g.OpenPopupStack.empty())) {
 			ImGui::SetWindowFocus();
 		}
 

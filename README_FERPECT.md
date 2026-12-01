@@ -210,6 +210,8 @@ Parte de una propuesta de FX, autor de BlueMSXFX y de otras aplicaciones de Mac 
 
 El código de Mac está en `src/macos/MacFrontEnd.mm`; el resto de openMSX solo le pasa una descripción de los menús (`ImGuiManager::buildNativeMenu`). Es una primera versión que no hemos podido probar en un Mac.
 
+**v0.22ag, foco del teclado (aviso de Fran).** Al jugar, el teclado del MSX dejaba de responder hasta hacer clic en la pantalla. El teclado del MSX solo recibe teclas mientras la pantalla del MSX tiene el foco dentro de la interfaz, y los iconos, la barra de `reverse`, los mensajes, la barra de estado y las ayudas emergentes podían quedarse con él aunque no usan el teclado. Ahora el foco vuelve solo a la pantalla del MSX (`src/imgui/ImGuiLayer.cc`). El cambio vale para todos los sistemas. Sin probar en un Mac.
+
 ### 19. Cartucho JLPiCart (v0.22aa)
 
 El [JLPiCart](https://github.com/MartinezTorres/jlpicart) de Manuel Martínez Torres es un cartucho hecho con un microcontrolador RP2350B. No tiene un comportamiento fijo: lo que ve el MSX lo decide el firmware. La extensión `JLPiCart` no emula el chip, reproduce lo que hace su firmware público (commit `273177e`) visto desde el MSX, y deja en manos de guiones Tcl lo que en el cartucho haría el firmware. Va en Windows, Linux y Mac. Es un añadido propio de FERPECT.
