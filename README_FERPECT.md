@@ -230,6 +230,16 @@ Ejemplo, leer la versión de MSX desde el cartucho: `jlpicart stub readb 0x2D {a
 
 Lo que no hace: no emula el RP2350B ni ejecuta su firmware, no saca la imagen VGA ni la pantalla OLED, y no tiene red propia, porque el firmware todavía no enseña ninguna interfaz de red al MSX (se puede usar a la vez la extensión `unapinet`). El expansor de subslots del firmware, que su autor da por no terminado, tampoco está. Un reinicio del MSX conserva el cartucho cargado (el firmware actual pasa al siguiente de su lista). No se ha usado código del firmware, que no tiene licencia: el comportamiento está escrito de nuevo. Sin probar contra un cartucho real. El código está en `src/memory/JLPiCart.cc`.
 
+### 20. Coprocesador geo3d v2.0 del V9968 (v0.22ab)
+
+Aportado por Fran (FranSX74). Es el modelo de geo3d v2.0 de Alex Moncks, autor del coprocesador (licencia MIT, rama `geo3d-v2.0` de github.com/alexmoncks/openMSX), con los tiempos del motor que Hesoten le añadió en blueMSX+ (github.com/Hesoten/blueMSX-plus). geo3d transforma, recorta y dibuja caras rellenas y con textura a través del motor de comandos del VDP. Extensiones: `geo3d` (puertos 9Dh y 9Fh, junto a un V9968 en lugar del VDP de la máquina, por ejemplo `Panasonic_FS-A1ST_V9968`) y `geo3d88` (puertos 8Dh y 8Fh, junto al cartucho `HRA_V9968`). Se prueba con las demos de kanon-ai (V9968_Geo3D_SampleDemo), que se abren como ASCII16. Código en `src/video/Geo3D.cc` y `Geo3DCore.cc`.
+
+Con él llega un arreglo del V9968: las partidas guardadas incluyen los registros de LRMM, la ventana de recorte (R#51 a R#58) y la caché de comandos, que antes volvían a sus valores de reset al cargar o con `reverse`.
+
+### 21. Exportación MIDI y MIDI Tap (v0.22ab)
+
+Aportado por Fran (FranSX74); es lo mismo que propuso al openMSX oficial. `midi_record start musica.mid` graba las escrituras en el PSG, el SCC y el MSX-Music con su tiempo de emulación, y `midi_record stop` las convierte en un fichero MIDI estándar con una pista por canal (vibratos como pitch bend, envolventes del PSG, ondas del SCC como instrumentos General MIDI, percusión del MSX-Music). También desde Herramientas, Captura, y con ALT+F6. La extensión `MIDI_Tap` manda esa conversión a una salida MIDI del sistema mientras se juega: `plug MIDI-Tap-out <salida>`. Todo está explicado en `doc/midi.md`.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
