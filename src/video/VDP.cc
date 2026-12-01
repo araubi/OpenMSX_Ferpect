@@ -194,13 +194,6 @@ VDP::VDP(const DeviceConfig& config)
 	, cpu(getCPU()) // used frequently, so cache it
 	, fixedVDPIOdelayCycles(getDelayCycles(getMotherBoard().getMachineConfig()->getConfig().getChild("devices")))
 {
-	// FERPECT: in some machines the Z80 and the VDP have separate crystals.
-	// openMSX derives everything from one clock, so such a machine gives
-	// here the Z80 frequency that keeps the measured number of Z80 cycles
-	// per VDP line (Sony HB-20P: 229.23 instead of 228, VRAMMED5).
-	if (int f = config.getChildDataAsInt("z80_freq_for_vdp_line", 0); f > 0) {
-		cpu.setZ80Freq(narrow<unsigned>(f));
-	}
 	// Current general defaults for saturation:
 	// - Any MSX with a TMS9x18 VDP: SatPr=SatPb=100%
 	// - Other machines with a TMS9x2x VDP and RGB output:

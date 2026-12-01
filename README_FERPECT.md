@@ -275,6 +275,12 @@ Se han quitado la regla de la escritura tardía (v0.22p), la de la petición vis
 
 Escrituras seguidas, por 1024 escrituras, corridos + sin escribir + saltados, aparato / v0.22ad: 17 T 159+13+0 / 158+13+0; 18 T 121+12+0 / 125+9+0; 19 T 112+7+1 / 113+7+0; 20 T 86+4+5 / 82+4+4; 21 T 78+8+14 / 70+7+15; 22 T 53+26+5 / 55+23+3; 23 T 32+52+2 / 25+59+1; 24 T 4+35+0 / 10+35+2. Flojo: la rutina de carga de Bestial Warrior pierde 85 bytes por pasada frente a 75 del aparato; la del juego, 78 frente a 76.
 
+### 24. Sony HB-20P: línea de 228 ciclos de Z80 (v0.22ae)
+
+Desde la v0.22p el XML del HB-20P llevaba `<z80_freq_for_vdp_line>3598900`: como el Z80 y el VDP tienen cristales distintos, una línea del VDP dura 229,23 ciclos de Z80 en el aparato (229,22 medido con `VRAMMD6B`), y ese ajuste lo reproducía. Tiburoncio compara los juegos con su HB-20P sin ese ajuste y le salen bien; con él, el Obliterator sale peor. A propuesta suya se quitan el ajuste y el código que lo leía.
+
+En las pruebas de volcado ocurre lo contrario: el error sumado frente al aparato es 25 con el ajuste y 47 sin él en las parejas, y 74 frente a 114 en las escrituras seguidas. Sin el ajuste, 228 es múltiplo de 19, de 12 y de 57, y las escrituras a esos ritmos caen siempre en el mismo punto de la línea. Queda pendiente entender por qué los juegos se ven mejor sin él.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
