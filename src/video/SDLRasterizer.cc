@@ -212,7 +212,9 @@ void SDLRasterizer::frameStart(EmuTime time)
 	// NTSC: display at [32..244),
 	// PAL:  display at [59..271).
 	lineRenderTop = getLineRenderTop(vdp.isPalTiming());
-	renderSettings.setPalFrame(vdp.isPalTiming());
+	// FERPECT ('pal_aspect'): only for the MSX1 VDPs. With a V9938 or V9958
+	// the picture is the one of openMSX (v0.22ai, asked by Ruben).
+	renderSettings.setPalFrame(vdp.isPalTiming() && vdp.isMSX1VDP());
 }
 
 void SDLRasterizer::frameEnd()

@@ -152,10 +152,11 @@ RenderSettings::RenderSettings(CommandController& commandController)
 
 	, palAspectSetting(commandController,
 		"pal_aspect",
-		"FERPECT: show 50Hz (PAL) machines with the proportions of a real "
+		"FERPECT: show 50Hz (PAL) MSX1 machines with the proportions of a real "
 		"PAL TV. Such a TV shows 288 lines, so the picture is lower and "
 		"looks wider than on a 60Hz machine. When off the 240 lines that "
-		"openMSX renders fill the whole height, as in openMSX.", true)
+		"openMSX renders fill the whole height, as in openMSX. MSX2 and later "
+		"machines are always shown as in openMSX.", true)
 
 	, palOverscanSetting(commandController,
 		"pal_overscan",
