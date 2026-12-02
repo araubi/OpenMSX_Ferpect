@@ -39,11 +39,14 @@ LIBRARYEXT:=.so
 OSX_VER=$(if $(FERPECT_OSX_VER),$(FERPECT_OSX_VER),13.3)
 TARGET_FLAGS+=-mmacosx-version-min=$(OSX_VER)
 CMAKE_TARGET_FLAGS+=-DCMAKE_OSX_DEPLOYMENT_TARGET=$(OSX_VER)
+# COMPILE_FLAGS and LINK_FLAGS are only used for openMSX itself, not for the
+# 3rdparty libraries (those are C and get TARGET_FLAGS).
+# With an older version, a call to something of the system that it does not
+# have is an error instead of a warning (advice of FX).
 ifneq ($(FERPECT_LIBCXX),)
-ifneq ($(3RDPARTY_FLAG),true)
 COMPILE_FLAGS+=-nostdinc++ -isystem $(FERPECT_LIBCXX)/include/c++/v1
+COMPILE_FLAGS+=-Werror=unguarded-availability -Werror=unguarded-availability-new
 LINK_FLAGS+=-nostdlib++ $(FERPECT_LIBCXX)/lib/libc++.a $(FERPECT_LIBCXX)/lib/libc++abi.a
-endif
 endif
 
 # Select Clang as the compiler.
