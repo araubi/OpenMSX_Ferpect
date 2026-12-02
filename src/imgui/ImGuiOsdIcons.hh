@@ -34,6 +34,14 @@ public:
 	bool showConfigureIcons = false;
 
 private:
+	// FERPECT: where the icons are shown. FREE is the window of openMSX
+	// (it can be moved, docked, faded). The others are a fixed bar at that
+	// side of the MSX screen, with all the enabled icons in one row (or
+	// column) and without fading. (Suggested by FX.)
+	enum Placement : int { FREE = 0, BOTTOM, TOP, LEFT, RIGHT, NUM_PLACEMENTS };
+	int placement = FREE;
+	void paintBar();
+
 	bool hideTitle = true;
 	bool allowMove = false;
 	float fadeDuration = 5.0f;
@@ -66,6 +74,7 @@ private:
 
 	static constexpr auto persistentElements = std::tuple{
 		PersistentElement{"show",         &ImGuiOsdIcons::showIcons},
+		PersistentElementMax{"placement", &ImGuiOsdIcons::placement, NUM_PLACEMENTS},
 		PersistentElement{"hideTitle",    &ImGuiOsdIcons::hideTitle},
 		PersistentElement{"allowMove",    &ImGuiOsdIcons::allowMove},
 		PersistentElement{"fadeDuration", &ImGuiOsdIcons::fadeDuration},

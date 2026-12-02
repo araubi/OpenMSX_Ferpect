@@ -224,6 +224,7 @@ private:
 	gl::ivec2 windowPos;
 	bool mainMenuBarUndocked = false;
 	bool handleDropped = false;
+	int dropWaitFrames = 0; // FERPECT: frames waited for the window to get the focus
 	bool openInsertedInfo = false;
 	bool guiActive = false;
 	bool nativeMenuInstalled = false;

@@ -641,7 +641,26 @@ void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 	auto insert = [&](std::string_view displayName, std::string_view cmd) {
 		insert2(displayName, makeTclList(cmd, "insert", droppedFile));
 	};
+	// FERPECT: a file can be dropped on the window while another program
+	// has the focus (reported by Xavi Sorinas on macOS: nothing happened).
+	// The choice of drive or slot is a popup, and popups don't survive in a
+	// window without focus. So first bring our window to the front, wait
+	// (at most about a second) until it has the focus, and only then handle
+	// the file.
 	if (handleDropped) {
+		auto* mainViewport = ImGui::GetMainViewport();
+		bool focused = (mainViewport->Flags & ImGuiViewportFlags_IsFocused) != 0;
+		const auto& platformIO = ImGui::GetPlatformIO();
+		if (!focused && platformIO.Platform_SetWindowFocus && (dropWaitFrames < 60)) {
+			if (dropWaitFrames == 0) {
+				platformIO.Platform_SetWindowFocus(mainViewport);
+			}
+			++dropWaitFrames;
+		} else {
+			dropWaitFrames = 0;
+		}
+	}
+	if (handleDropped && (dropWaitFrames == 0)) {
 		handleDropped = false;
 		insertedInfo.clear();
 

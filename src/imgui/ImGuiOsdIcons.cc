@@ -13,6 +13,7 @@
 #include "enumerate.hh"
 
 #include <imgui.h>
+#include <imgui_internal.h>
 #include <imgui_stdlib.h>
 
 #include <cstdlib>
@@ -135,6 +136,10 @@ void ImGuiOsdIcons::paint(MSXMotherBoard* /*motherBoard*/)
 	if (iconInfoDirty) loadIcons();
 	if (showConfigureIcons) paintConfigureIcons();
 	if (!showIcons) return;
+	if (placement != FREE) {
+		paintBar();
+		return;
+	}
 
 	// default placement: bottom left
 	const auto* mainViewPort = ImGui::GetMainViewport();
@@ -237,12 +242,86 @@ void ImGuiOsdIcons::paint(MSXMotherBoard* /*motherBoard*/)
 	});
 }
 
+// FERPECT: the icons as a fixed bar at one side of the MSX screen.
+void ImGuiOsdIcons::paintBar()
+{
+	if (numIcons == 0) return;
+	const auto* viewport = ImGui::GetMainViewport();
+	bool horizontal = (placement == BOTTOM) || (placement == TOP);
+	ImGuiDir dir = (placement == BOTTOM) ? ImGuiDir_Down
+	             : (placement == TOP)    ? ImGuiDir_Up
+	             : (placement == LEFT)   ? ImGuiDir_Left
+	                                     : ImGuiDir_Right;
+	const gl::vec2 padding{4.0f, 3.0f};
+	const float spacing = 4.0f;
+	float thickness = (horizontal ? maxIconSize.y + 2.0f * padding.y
+	                              : maxIconSize.x + 2.0f * padding.x);
+
+	ImGuiWindowFlags flags =
+		ImGuiWindowFlags_NoScrollbar |
+		ImGuiWindowFlags_NoScrollWithMouse |
+		ImGuiWindowFlags_NoSavedSettings |
+		ImGuiWindowFlags_NoDocking |
+		ImGuiWindowFlags_NoNav |
+		ImGuiWindowFlags_NoFocusOnAppearing;
+	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding));
+	ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+	ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.0f, 1.0f));
+	ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.0f, 0.0f, 0.0f, 0.85f));
+	if (ImGui::BeginViewportSideBar("##IconsBar", const_cast<ImGuiViewport*>(viewport), dir, thickness, flags)) {
+		gl::vec2 cursor = ImGui::GetCursorPos();
+		for (auto& icon : iconInfo) {
+			if (!icon.enable) continue;
+			bool state = [&] {
+				try {
+					return icon.expr.evalBool(manager.getInterpreter());
+				} catch (CommandException&) {
+					return false;
+				}
+			}();
+			icon.lastState = state;
+
+			const auto& ic = state ? icon.on : icon.off;
+			if (ic.tex.get()) {
+				ImGui::SetCursorPos(cursor);
+				ImGui::ImageWithBg(ic.tex.getImGui(), gl::vec2(ic.size));
+			}
+			if (showConfigureIcons) {
+				ImGui::SetCursorPos(cursor);
+				gl::vec2 rectMin = ImGui::GetCursorScreenPos();
+				gl::vec2 rectMax = rectMin + gl::vec2(maxIconSize);
+				ImGui::GetWindowDrawList()->AddRect(rectMin, rectMax, IM_COL32(255, 0, 0, 128), 0.0f, 1.0f);
+			}
+			if (horizontal) {
+				cursor.x += maxIconSize.x + spacing;
+			} else {
+				cursor.y += maxIconSize.y + spacing;
+			}
+		}
+		// right click anywhere in the bar: configure
+		if (ImGui::IsWindowHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Right)) {
+			showConfigureIcons = true;
+		}
+	}
+	ImGui::End();
+	ImGui::PopStyleColor();
+	ImGui::PopStyleVar(3);
+}
+
 void ImGuiOsdIcons::paintConfigureIcons()
 {
 	ImGui::SetNextWindowSize(gl::vec2{37, 17} * ImGui::GetFontSize(), ImGuiCond_FirstUseEver);
 	im::Window("Configure Icons", &showConfigureIcons, [&]{
 		ImGui::Checkbox("Show OSD icons", &showIcons);
+		// FERPECT: free window (as in openMSX) or a fixed bar
+		ImGui::SetNextItemWidth(ImGui::GetFontSize() * 12.0f);
+		ImGui::Combo("Position", &placement,
+		             "Free window\0Bar at the bottom\0Bar at the top\0Bar at the left\0Bar at the right\0");
+		HelpMarker("'Free window' is the icon box of openMSX: it can be moved and the icons can fade out.\n"
+		           "The others show all the enabled icons in a fixed bar at that side of the MSX screen. "
+		           "Right-click on the bar to open this window.");
 		ImGui::Separator();
+		ImGui::BeginDisabled(placement != FREE);
 
 		if (ImGui::Checkbox("Hide Title", &hideTitle)) {
 			// reset fade-out-delay (on hiding the title)
@@ -268,6 +347,7 @@ void ImGuiOsdIcons::paintConfigureIcons()
 				HelpMarker("Configure the fade-out speed.");
 			});
 		});
+		ImGui::EndDisabled();
 		ImGui::Separator();
 
 		im::TreeNode("Configure individual icons", [&]{
