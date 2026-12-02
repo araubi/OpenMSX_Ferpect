@@ -210,7 +210,7 @@ runs:
       if: ${{ inputs.os != 'windows-vc' && inputs.flavour != 'unittest' && inputs.flavour != 'super-opt' && inputs.flavour != 'debug' }}
       uses: actions/upload-artifact@v6
       with:
-        name: ${{ steps.openmsx.outputs.single_output_file }}
+        name: ${{ steps.openmsx.outputs.single_output_file }}${{ inputs.cache_tag }}
         path: ${{ steps.openmsx.outputs.derived_path }}/${{ steps.openmsx.outputs.single_output_file }}
         if-no-files-found: error
     - name: Upload probe logging zip

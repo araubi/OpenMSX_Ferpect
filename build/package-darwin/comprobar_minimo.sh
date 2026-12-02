@@ -23,8 +23,13 @@ while read -r f; do
 	arch=`lipo -archs "$f" </dev/null`
 	echo "minimum $min  [$arch]  ${f#$APP/}"
 	[ "$min" = "$WANT" ] || { echo "   WRONG: expected $WANT"; BAD=1; }
-	otool -L "$f" </dev/null | tail -n +2 | awk '{print $1}' > /tmp/libs.txt
-	cat /tmp/libs.txt | sed 's/^/     /'
+	otool -L "$f" </dev/null | tail -n +2 > /tmp/libs_full.txt
+	awk '{print $1}' /tmp/libs_full.txt > /tmp/libs.txt
+	sed 's/^[[:space:]]*/     /' /tmp/libs_full.txt
+	# frameworks that macOS 10.13 does not have: only allowed as weak
+	if grep -E 'CoreHaptics|UniformTypeIdentifiers' /tmp/libs_full.txt | grep -v 'weak'; then
+		echo "   WRONG: framework that an old system does not have, and not weak"; BAD=1
+	fi
 	if grep -v -E '^(/System/Library/|/usr/lib/|@rpath/|@executable_path/|@loader_path/)' /tmp/libs.txt; then
 		echo "   WRONG: library outside the system"; BAD=1
 	fi

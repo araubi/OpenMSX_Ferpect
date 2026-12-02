@@ -47,6 +47,10 @@ ifneq ($(FERPECT_LIBCXX),)
 COMPILE_FLAGS+=-nostdinc++ -isystem $(FERPECT_LIBCXX)/include/c++/v1
 COMPILE_FLAGS+=-Werror=unguarded-availability -Werror=unguarded-availability-new
 LINK_FLAGS+=-nostdlib++ $(FERPECT_LIBCXX)/lib/libc++.a $(FERPECT_LIBCXX)/lib/libc++abi.a
+# Frameworks that SDL uses when they exist, and that an old system does not
+# have (CoreHaptics is from 10.15, UniformTypeIdentifiers from 11.0): they
+# must be weak, or the program does not even start there.
+LINK_FLAGS+=-Wl,-weak_framework,CoreHaptics -Wl,-weak_framework,UniformTypeIdentifiers
 endif
 
 # Select Clang as the compiler.

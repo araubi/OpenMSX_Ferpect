@@ -43,6 +43,16 @@ jobs:
             cpu: x86_64
             os: darwin
             plat: mac-x86_64
+          # macOS 10.13 "High Sierra" (Intel only): with its own libc++
+          # linked in, because the one of that system is too old.
+          - image: macos-15-intel
+            xcode_version: 16.4
+            name: macOS 10.13 Intel
+            cpu: x86_64
+            os: darwin
+            plat: mac-10.13-x86_64
+            osx_ver: "10.13"
+            cache_tag: "-10.13"
           - image: macos-15-intel
             xcode_version: 16.4
             name: macOS Apple Silicon
@@ -57,12 +67,31 @@ jobs:
     - name: Select Xcode version
       if: ${{ matrix.xcode_version }}
       run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode_version }}.app/Contents/Developer
+    - name: Static libc++ for an old macOS
+      if: ${{ matrix.osx_ver }}
+      id: libcxx
+      uses: ./.github/actions/libcxx-static
+      with:
+        osx_ver: ${{ matrix.osx_ver }}
+        arch: ${{ matrix.cpu }}
+    - name: Settings of the build for an old macOS
+      if: ${{ matrix.osx_ver }}
+      shell: bash
+      run: |
+        echo "FERPECT_OSX_VER=${{ matrix.osx_ver }}" >> $GITHUB_ENV
+        echo "FERPECT_LIBCXX=${{ steps.libcxx.outputs.dir }}" >> $GITHUB_ENV
+        echo "FERPECT_APP_ID_SUFFIX=.highsierra" >> $GITHUB_ENV
     - name: Build
       uses: ./.github/actions/build
       with:
         os: ${{ matrix.os }}
         cpu: ${{ matrix.cpu }}
         flavour: opt
+        cache_tag: ${{ matrix.cache_tag }}
+    - name: Check the application for an old macOS
+      if: ${{ matrix.osx_ver }}
+      shell: bash
+      run: bash build/package-darwin/comprobar_minimo.sh derived/${{ matrix.cpu }}-${{ matrix.os }}-opt-3rd ${{ matrix.osx_ver }}
     - name: Package
       id: pkg
       shell: bash
