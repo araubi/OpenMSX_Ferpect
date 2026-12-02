@@ -40,6 +40,7 @@
 #include <algorithm>
 #include <bit>
 #include <cassert>
+#include <cmath>
 #include <memory>
 #include <ranges>
 
@@ -242,8 +243,10 @@ void VisibleSurface::createSurface(gl::ivec2 size, SDL_WindowFlags flags)
 	SDL_SetStringProperty(props.get(), SDL_PROP_WINDOW_CREATE_TITLE_STRING, getDisplay().getWindowTitle().c_str());
 	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_X_NUMBER, pos.x);
 	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_Y_NUMBER, pos.y);
-	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, size.x);
-	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, size.y);
+	// FERPECT: plus the space reserved around the picture
+	auto inset = display.getWindowInset();
+	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, size.x + inset.left + inset.right);
+	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, size.y + inset.top + inset.bottom);
 	SDL_SetNumberProperty(props.get(), SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, flags);
 	window.reset(SDL_CreateWindowWithProperties(props.get()));
 	if (!window) {
@@ -395,7 +398,9 @@ bool VisibleSurface::setFullScreen(bool fullscreen)
 		// resize()). SDL2 applied them when leaving fullscreen, so set
 		// the size again.
 		auto size = display.getWindowSize();
-		SDL_SetWindowSize(window.get(), size.x, size.y);
+		auto inset = display.getWindowInset();
+		SDL_SetWindowSize(window.get(), size.x + inset.left + inset.right,
+		                                size.y + inset.top + inset.bottom);
 		SDL_SyncWindow(window.get());
 	}
 	fullScreenUpdated(fullscreen);
@@ -405,7 +410,9 @@ bool VisibleSurface::setFullScreen(bool fullscreen)
 void VisibleSurface::resize()
 {
 	auto size = display.getWindowSize();
-	SDL_SetWindowSize(window.get(), size.x, size.y);
+	auto inset = display.getWindowInset();
+	SDL_SetWindowSize(window.get(), size.x + inset.left + inset.right,
+	                                size.y + inset.top + inset.bottom);
 	SDL_SyncWindow(window.get()); // see setFullScreen()
 
 	bool fullScreen = display.getRenderSettings().getFullScreen();
@@ -603,7 +610,9 @@ void VisibleSurface::setViewPort(gl::ivec2 logicalSize, bool fullScreen)
 			// full screen window ??? Is this a bug ???
 			// But we know that in windowed mode, physical and logical size
 			// must be the same, so enforce that.
-			return logicalSize;
+			// (FERPECT: plus the space reserved around the picture)
+			auto in = display.getWindowInset();
+			return logicalSize + gl::ivec2(in.left + in.right, in.top + in.bottom);
 		}
 #endif
 		(void)fullScreen;
@@ -614,7 +623,24 @@ void VisibleSurface::setViewPort(gl::ivec2 logicalSize, bool fullScreen)
 
 	// The created surface may be larger than requested.
 	// If that happens, center the area that we actually use.
-	calculateViewPort(logicalSize, physicalSize);
+	// FERPECT: the reserved space is given in window coordinates ('points'),
+	// convert it to physical pixels.
+	auto inset = display.getWindowInset();
+	int winW = 0, winH = 0;
+	SDL_GetWindowSize(window.get(), &winW, &winH);
+	float density = 1.0f;
+#ifdef __APPLE__
+	if (winW > 0) density = float(physicalSize.x) / float(winW);
+#else
+	if (fullScreen && (winW > 0)) density = float(physicalSize.x) / float(winW);
+#endif
+	auto toPhys = [&](int a, int b) {
+		return gl::ivec2(int(std::lround(float(a) * density)),
+		                 int(std::lround(float(b) * density)));
+	};
+	calculateViewPort(logicalSize, physicalSize,
+	                  toPhys(inset.left, inset.top),
+	                  toPhys(inset.right, inset.bottom));
 	// actually setting the viewport is done in PostProcessor::paint()
 
 	gl::context->setupMvpMatrix(gl::vec2(logicalSize));

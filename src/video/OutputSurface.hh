@@ -35,6 +35,9 @@ public:
 	[[nodiscard]] gl::ivec2 getViewOffset() const { return m_viewOffset; }
 	[[nodiscard]] gl::ivec2 getViewSize()   const { return m_viewSize; }
 	[[nodiscard]] gl::vec2  getViewScale()  const { return m_viewScale; }
+	/** FERPECT: getViewOffset() counts from the bottom-left corner (as
+	  * OpenGL does); this one from the top-left corner (as the mouse). */
+	[[nodiscard]] gl::ivec2 getViewOffsetTop() const { return m_viewOffsetTop; }
 
 	/** Save the content of this OutputSurface to a PNG file.
 	  * @throws MSXException If creating the PNG file fails.
@@ -45,12 +48,16 @@ protected:
 	OutputSurface() = default;
 
 	// These two _must_ be called from (each) subclass constructor.
-	void calculateViewPort(gl::ivec2 logSize, gl::ivec2 physSize);
+	// FERPECT: 'insetLT' and 'insetRB' are the parts of the physical size
+	// (left/top and right/bottom) that are not available for the picture.
+	void calculateViewPort(gl::ivec2 logSize, gl::ivec2 physSize,
+	                       gl::ivec2 insetLT = {}, gl::ivec2 insetRB = {});
 
 private:
 	gl::ivec2 m_logicalSize;
 	gl::ivec2 m_physSize;
 	gl::ivec2 m_viewOffset;
+	gl::ivec2 m_viewOffsetTop;
 	gl::ivec2 m_viewSize;
 	gl::vec2 m_viewScale{1.0f};
 };

@@ -88,6 +88,17 @@ public:
 
 	[[nodiscard]] gl::ivec2 getWindowSize() const;
 
+	/** FERPECT: space reserved in the window around the MSX picture, for
+	  * the bar with the OSD icons: left, top, right, bottom, in the same
+	  * units as getWindowSize(). The window grows by this amount, so the
+	  * picture keeps its size. (Asked by FX.) */
+	struct WindowInset {
+		int left = 0, top = 0, right = 0, bottom = 0;
+		[[nodiscard]] bool operator==(const WindowInset&) const = default;
+	};
+	[[nodiscard]] WindowInset getWindowInset() const { return windowInset; }
+	void setWindowInset(WindowInset inset);
+
 	/** While there are requests, the host mouse cursor is shown as a
 	  * crosshair (also in fullscreen/grab mode), e.g. while a light gun is
 	  * plugged in. Every request must be released again. */
@@ -106,6 +117,7 @@ public:
 	[[nodiscard]] float getFps() const;
 
 private:
+	WindowInset windowInset;
 	void resetVideoSystem();
 
 	// EventListener interface

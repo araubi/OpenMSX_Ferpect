@@ -237,6 +237,7 @@ void PostProcessor::paint(OutputSurface& /*output*/)
 	int glow = renderSettings.getGlow();
 
 	if ((screen.getViewOffset() != ivec2()) || // any part of the screen not covered by the viewport?
+	    (screen.getViewSize() != screen.getPhysicalSize()) || // (FERPECT: reserved space at one side)
 	    (deform == RenderSettings::DisplayDeform::_3D) || !paintFrame) {
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);

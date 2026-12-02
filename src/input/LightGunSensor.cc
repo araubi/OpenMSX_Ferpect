@@ -71,7 +71,7 @@ std::optional<ivec2> LightGunSensor::getAim() const
 	*pixelSize = *pixelSize * vec2(1.0f, 1.0f / vf) / zoom;
 	auto view = gunstick::mouseToView(
 		vec2(*mouse), *pixelSize,
-		vec2(output->getViewOffset()), vec2(output->getViewSize()),
+		vec2(output->getViewOffsetTop()), vec2(output->getViewSize()),
 		hStretch, renderSettings.getFullStretch());
 	if (renderSettings.getDisplayDeform() != RenderSettings::DisplayDeform::_3D) {
 		vec2 center(hStretch * 0.5f, 120.0f);

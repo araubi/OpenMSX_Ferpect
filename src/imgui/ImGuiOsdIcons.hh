@@ -41,6 +41,7 @@ private:
 	enum Placement : int { FREE = 0, BOTTOM, TOP, LEFT, RIGHT, NUM_PLACEMENTS };
 	int placement = FREE;
 	void paintBar();
+	[[nodiscard]] int barThickness() const;
 
 	bool hideTitle = true;
 	bool allowMove = false;

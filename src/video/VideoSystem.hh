@@ -108,6 +108,10 @@ public:
 	 *  start a repaint directly, or trigger a queued rendering. */
 	virtual void repaint() = 0;
 
+	/** FERPECT: the space reserved around the MSX picture changed
+	  * (see Display::setWindowInset()). */
+	virtual void windowInsetChanged() {}
+
 protected:
 	VideoSystem() = default;
 };

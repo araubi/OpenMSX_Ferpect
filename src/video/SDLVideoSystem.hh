@@ -59,6 +59,7 @@ public:
 	[[nodiscard]] std::optional<gl::ivec2> getWindowPosition() override;
 	void setWindowPosition(gl::ivec2 pos) override;
 	void repaint() override;
+	void windowInsetChanged() override;
 
 private:
 	[[nodiscard]] SDL_Cursor* getCrosshairCursor();

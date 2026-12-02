@@ -6,6 +6,7 @@
 #include "ImGuiUtils.hh"
 
 #include "CommandException.hh"
+#include "Display.hh"
 #include "FileContext.hh"
 #include "GLImage.hh"
 #include "Interpreter.hh"
@@ -16,6 +17,7 @@
 #include <imgui_internal.h>
 #include <imgui_stdlib.h>
 
+#include <cmath>
 #include <cstdlib>
 
 using namespace std::literals;
@@ -135,6 +137,20 @@ void ImGuiOsdIcons::paint(MSXMotherBoard* /*motherBoard*/)
 {
 	if (iconInfoDirty) loadIcons();
 	if (showConfigureIcons) paintConfigureIcons();
+	// FERPECT: the bar gets its own space in the window: the window grows
+	// by the thickness of the bar, the MSX picture keeps its size.
+	Display::WindowInset inset;
+	if (showIcons && (placement != FREE) && (numIcons != 0)) {
+		int t = barThickness();
+		switch (placement) {
+			case BOTTOM: inset.bottom = t; break;
+			case TOP:    inset.top    = t; break;
+			case LEFT:   inset.left   = t; break;
+			default:     inset.right  = t; break;
+		}
+	}
+	manager.getReactor().getDisplay().setWindowInset(inset);
+
 	if (!showIcons) return;
 	if (placement != FREE) {
 		paintBar();
@@ -243,6 +259,15 @@ void ImGuiOsdIcons::paint(MSXMotherBoard* /*motherBoard*/)
 }
 
 // FERPECT: the icons as a fixed bar at one side of the MSX screen.
+static constexpr gl::vec2 BAR_PADDING{4.0f, 3.0f};
+
+int ImGuiOsdIcons::barThickness() const
+{
+	bool horizontal = (placement == BOTTOM) || (placement == TOP);
+	return int(std::ceil(horizontal ? maxIconSize.y + 2.0f * BAR_PADDING.y
+	                                : maxIconSize.x + 2.0f * BAR_PADDING.x));
+}
+
 void ImGuiOsdIcons::paintBar()
 {
 	if (numIcons == 0) return;
@@ -252,10 +277,9 @@ void ImGuiOsdIcons::paintBar()
 	             : (placement == TOP)    ? ImGuiDir_Up
 	             : (placement == LEFT)   ? ImGuiDir_Left
 	                                     : ImGuiDir_Right;
-	const gl::vec2 padding{4.0f, 3.0f};
+	const gl::vec2 padding = BAR_PADDING;
 	const float spacing = 4.0f;
-	float thickness = (horizontal ? maxIconSize.y + 2.0f * padding.y
-	                              : maxIconSize.x + 2.0f * padding.x);
+	float thickness = float(barThickness());
 
 	ImGuiWindowFlags flags =
 		ImGuiWindowFlags_NoScrollbar |
@@ -267,7 +291,7 @@ void ImGuiOsdIcons::paintBar()
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding));
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.0f, 1.0f));
-	ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.0f, 0.0f, 0.0f, 0.85f));
+	ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
 	if (ImGui::BeginViewportSideBar("##IconsBar", const_cast<ImGuiViewport*>(viewport), dir, thickness, flags)) {
 		gl::vec2 cursor = ImGui::GetCursorPos();
 		for (auto& icon : iconInfo) {
@@ -318,7 +342,8 @@ void ImGuiOsdIcons::paintConfigureIcons()
 		ImGui::Combo("Position", &placement,
 		             "Free window\0Bar at the bottom\0Bar at the top\0Bar at the left\0Bar at the right\0");
 		HelpMarker("'Free window' is the icon box of openMSX: it can be moved and the icons can fade out.\n"
-		           "The others show all the enabled icons in a fixed bar at that side of the MSX screen. "
+		           "The others show all the enabled icons in a fixed bar at that side of the MSX screen: "
+		           "the window grows to make room for the bar, the MSX picture keeps its size. "
 		           "Right-click on the bar to open this window.");
 		ImGui::Separator();
 		ImGui::BeginDisabled(placement != FREE);

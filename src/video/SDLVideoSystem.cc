@@ -287,6 +287,11 @@ void SDLVideoSystem::repaint()
 	display.repaintImpl();
 }
 
+void SDLVideoSystem::windowInsetChanged()
+{
+	screen->resize();
+}
+
 void SDLVideoSystem::update(const Setting& subject) noexcept
 {
 	if (&subject == &renderSettings.getFullScreenSetting()) {

@@ -274,6 +274,13 @@ gl::ivec2 Display::getWindowSize() const
 	return {320 * factor, 240 * factor};
 }
 
+void Display::setWindowInset(WindowInset inset)
+{
+	if (inset == windowInset) return;
+	windowInset = inset;
+	if (videoSystem) videoSystem->windowInsetChanged();
+}
+
 float Display::getFps() const
 {
 	return 1000000.0f * NUM_FRAME_DURATIONS / narrow_cast<float>(frameDurationSum);
