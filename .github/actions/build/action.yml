@@ -11,6 +11,10 @@ inputs:
     required: false
     description: "The flavour to build"
     default: opt
+  cache_tag:
+    required: false
+    description: "FERPECT: extra text for the key of the 3rdparty libs cache, for variants of the same os/cpu"
+    default: ""
 
 runs:
   using: "composite"
@@ -75,7 +79,7 @@ runs:
         path: derived/*/3rdparty
         # FERPECT: the host matters too (a cache made on an arm64 macOS runner
         # does not work on the Intel one), so it is part of the key.
-        key: ${{ github.ref }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.os }}-${{ inputs.cpu }}-${{ inputs.flavour }}-${{ hashFiles('build/packages.py', 'build/3rdparty.mk', 'build/3rdparty/*', 'build/platform-*.mk', 'build/flavour-*.mk') }}
+        key: ${{ github.ref }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.os }}-${{ inputs.cpu }}${{ inputs.cache_tag }}-${{ inputs.flavour }}-${{ hashFiles('build/packages.py', 'build/3rdparty.mk', 'build/3rdparty/*', 'build/platform-*.mk', 'build/flavour-*.mk') }}
     - name: Cache Flatpak build state (downloads and built dependencies)
       if: ${{ inputs.os == 'flatpak' }}
       uses: actions/cache@v5

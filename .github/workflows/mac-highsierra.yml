@@ -1,0 +1,74 @@
+name: FERPECT macOS 10.13 test build
+
+# Test build of the macOS package for macOS 10.13 "High Sierra" (Intel).
+# Nothing is released: the .dmg is only kept as artifact of the run.
+
+on:
+  push:
+    branches:
+      - mac-highsierra
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS 10.13 x86_64
+    runs-on: macos-15-intel
+    steps:
+    - name: Get current code from Git repo
+      uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+    - name: Select Xcode version
+      run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+    - name: Static libc++ for macOS 10.13
+      id: libcxx
+      uses: ./.github/actions/libcxx-static
+      with:
+        osx_ver: "10.13"
+        arch: x86_64
+    - name: Settings of the build
+      shell: bash
+      run: |
+        echo "FERPECT_OSX_VER=10.13" >> $GITHUB_ENV
+        echo "FERPECT_LIBCXX=${{ steps.libcxx.outputs.dir }}" >> $GITHUB_ENV
+    - name: Build
+      uses: ./.github/actions/build
+      with:
+        os: darwin
+        cpu: x86_64
+        flavour: opt
+        cache_tag: "-10.13"
+    - name: Check the executable
+      shell: bash
+      run: |
+        D=derived/x86_64-darwin-opt-3rd
+        EXE=`find $D -path '*openMSX.app/Contents/MacOS/openmsx' | head -1`
+        echo "== $EXE"
+        otool -l "$EXE" | grep -A4 -E 'LC_VERSION_MIN_MACOSX|LC_BUILD_VERSION'
+        otool -L "$EXE"
+        if otool -L "$EXE" | grep -q 'libc++'; then
+          echo "the executable still uses the libc++ of the system"; exit 1
+        fi
+        # symbols taken from the system: kept in the log to review them
+        nm -u "$EXE" | sort > undefined.txt
+        wc -l undefined.txt
+        cat undefined.txt
+    - name: Package
+      id: pkg
+      shell: bash
+      run: |
+        NAME=openMSX-FERPECT-prueba-mac-10.13-x86_64
+        D=derived/x86_64-darwin-opt-3rd
+        SRC=`ls $D/*.dmg | head -1`
+        cp "$SRC" "$D/$NAME.dmg"
+        echo "out=$D/$NAME.dmg" >> $GITHUB_OUTPUT
+        echo "name=$NAME" >> $GITHUB_OUTPUT
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ steps.pkg.outputs.name }}
+        path: ${{ steps.pkg.outputs.out }}
+        if-no-files-found: error

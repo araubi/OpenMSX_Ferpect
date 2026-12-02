@@ -1,0 +1,66 @@
+name: Build a static libc++
+description: "FERPECT: builds libc++ and libc++abi of LLVM as static libraries for an old macOS version, to link them into openMSX"
+inputs:
+  osx_ver:
+    required: true
+    description: "The macOS version to build for (deployment target)"
+  arch:
+    required: true
+    description: "x86_64 or arm64"
+  llvm_version:
+    required: false
+    description: "The LLVM release to take libc++ from"
+    default: "19.1.7"
+outputs:
+  dir:
+    description: "The install folder (include/c++/v1 and lib)"
+    value: ${{ steps.dir.outputs.dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Folder
+      id: dir
+      shell: bash
+      run: echo "dir=$RUNNER_TEMP/libcxx-${{ inputs.osx_ver }}-${{ inputs.arch }}" >> $GITHUB_OUTPUT
+    - name: Cache
+      id: cache
+      uses: actions/cache@v5
+      with:
+        path: ${{ steps.dir.outputs.dir }}
+        key: libcxx-static-${{ inputs.llvm_version }}-${{ inputs.osx_ver }}-${{ inputs.arch }}-${{ runner.os }}-${{ runner.arch }}-v1
+    - name: Build
+      if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+      shell: bash
+      run: |
+        set -e
+        V=${{ inputs.llvm_version }}
+        cd "$RUNNER_TEMP"
+        curl -sSfL -o llvm.tar.xz \
+          https://github.com/llvm/llvm-project/releases/download/llvmorg-$V/llvm-project-$V.src.tar.xz
+        # only the folders the runtimes build needs
+        tar xf llvm.tar.xz \
+          llvm-project-$V.src/runtimes llvm-project-$V.src/libcxx \
+          llvm-project-$V.src/libcxxabi llvm-project-$V.src/libc \
+          llvm-project-$V.src/cmake llvm-project-$V.src/llvm/cmake \
+          llvm-project-$V.src/llvm/utils/llvm-lit
+        cmake -S llvm-project-$V.src/runtimes -B libcxx-build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_INSTALL_PREFIX="${{ steps.dir.outputs.dir }}" \
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=${{ inputs.osx_ver }} \
+          -DCMAKE_OSX_ARCHITECTURES=${{ inputs.arch }} \
+          -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" \
+          -DLLVM_INCLUDE_TESTS=OFF \
+          -DLIBCXX_ENABLE_SHARED=OFF \
+          -DLIBCXX_ENABLE_STATIC=ON \
+          -DLIBCXX_HERMETIC_STATIC_LIBRARY=ON \
+          -DLIBCXX_INCLUDE_TESTS=OFF \
+          -DLIBCXX_INCLUDE_BENCHMARKS=OFF \
+          -DLIBCXXABI_ENABLE_SHARED=OFF \
+          -DLIBCXXABI_ENABLE_STATIC=ON \
+          -DLIBCXXABI_HERMETIC_STATIC_LIBRARY=ON \
+          -DLIBCXXABI_INCLUDE_TESTS=OFF \
+          -DLIBCXXABI_USE_LLVM_UNWINDER=OFF
+        cmake --build libcxx-build -j `sysctl -n hw.ncpu`
+        cmake --install libcxx-build
+        ls -l "${{ steps.dir.outputs.dir }}/lib"

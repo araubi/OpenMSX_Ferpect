@@ -28,9 +28,25 @@ LIBRARYEXT:=.so
 # For OS X 10.9 or later Clang uses libc++ by default.
 #
 # Version 13.3 required for std::format
+#
+# FERPECT: FERPECT_OSX_VER selects an older version (used for the macOS 10.13
+# "High Sierra" package). The C++ library of such a system is too old for
+# openMSX, so that build also needs FERPECT_LIBCXX: the install folder of a
+# libc++ built as a static library for that same version (see
+# .github/actions/libcxx-static), which is then linked into the executable.
+ifneq ($(FERPECT_OSX_VER),)
+OSX_VER:=$(FERPECT_OSX_VER)
+else
 OSX_VER:=13.3
+endif
 TARGET_FLAGS+=-mmacosx-version-min=$(OSX_VER)
 CMAKE_TARGET_FLAGS+=-DCMAKE_OSX_DEPLOYMENT_TARGET=$(OSX_VER)
+ifneq ($(FERPECT_LIBCXX),)
+ifneq ($(3RDPARTY_FLAG),true)
+COMPILE_FLAGS+=-nostdinc++ -isystem $(FERPECT_LIBCXX)/include/c++/v1
+LINK_FLAGS+=-nostdlib++ $(FERPECT_LIBCXX)/lib/libc++.a $(FERPECT_LIBCXX)/lib/libc++abi.a
+endif
+endif
 
 # Select Clang as the compiler.
 CXX:=clang++
