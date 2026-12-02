@@ -34,11 +34,9 @@ LIBRARYEXT:=.so
 # openMSX, so that build also needs FERPECT_LIBCXX: the install folder of a
 # libc++ built as a static library for that same version (see
 # .github/actions/libcxx-static), which is then linked into the executable.
-ifneq ($(FERPECT_OSX_VER),)
-OSX_VER:=$(FERPECT_OSX_VER)
-else
-OSX_VER:=13.3
-endif
+# (written with "=" and "if" because the Python scripts of the build read
+# this file too and only understand simple assignments)
+OSX_VER=$(if $(FERPECT_OSX_VER),$(FERPECT_OSX_VER),13.3)
 TARGET_FLAGS+=-mmacosx-version-min=$(OSX_VER)
 CMAKE_TARGET_FLAGS+=-DCMAKE_OSX_DEPLOYMENT_TARGET=$(OSX_VER)
 ifneq ($(FERPECT_LIBCXX),)
