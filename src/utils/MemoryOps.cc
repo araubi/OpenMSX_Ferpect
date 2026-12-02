@@ -43,6 +43,11 @@ void* mallocAligned(size_t alignment, size_t size)
 	assert(alignment >= sizeof(void*));
 #ifdef _WIN32
 	void* result = _aligned_malloc(size, alignment);
+#elif defined(__APPLE__)
+	// FERPECT: aligned_alloc() only exists from macOS 10.15 on, and
+	// posix_memalign() does the same in every version.
+	void* result = nullptr;
+	if (posix_memalign(&result, alignment, size) != 0) result = nullptr;
 #else
 	// Ensure size is a multiple of alignment for std::aligned_alloc()
 	size = (size + alignment - 1) & ~(alignment - 1);
