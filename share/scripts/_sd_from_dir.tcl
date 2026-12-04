@@ -52,6 +52,22 @@ proc dir_size {dir} {
 	return [list $total $count]
 }
 
+# 'diskmanipulator' gives the partition type 0x0E (FAT16, LBA). The Nextor
+# kernel of the MegaFlashROM SCC+ SD (2013) doesn't know that type and then
+# gives the card no drive letter. Type 0x06 (FAT16) is right for a partition
+# of this size and all Nextor kernels take it.
+proc fix_partition_type {image} {
+	set f [open $image r+]
+	fconfigure $f -translation binary
+	seek $f 450
+	binary scan [read $f 1] cu type
+	if {$type == 0x0E} {
+		seek $f 450
+		puts -nonewline $f [binary format c 0x06]
+	}
+	close $f
+}
+
 set_help_text sd_from_dir \
 {Use a folder of this computer as SD card (or hard disk) of the MSX.
 
@@ -157,6 +173,7 @@ proc sd_from_dir {args} {
 	}
 	virtual_drive eject
 	if {$old_virtual ne ""} {catch {virtual_drive $old_virtual}}
+	fix_partition_type $image
 
 	$card $image
 	set source_dir($card) $dir
@@ -168,7 +185,7 @@ proc sd_from_dir {args} {
 
 	set result "$card: ${size}MB card with the $count files of $dir (${needed}MB)\nImage: $image"
 	if {$problems ne ""} {append result "\nMessages of the import:$problems"}
-	append result "\nReset the MSX to make it see the new card."
+	append result "\nReset the MSX to make it see the new card. With a MegaFlashROM SCC+ SD the\ncard of the first slot is drive B: (A: is the ROM disk of the cartridge)."
 	return $result
 }
 
