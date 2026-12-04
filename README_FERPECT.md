@@ -289,6 +289,26 @@ Desde la v0.22p el XML del HB-20P llevaba `<z80_freq_for_vdp_line>3598900`: como
 
 En las pruebas de volcado ocurre lo contrario: el error sumado frente al aparato es 25 con el ajuste y 47 sin él en las parejas, y 74 frente a 114 en las escrituras seguidas. Sin el ajuste, 228 es múltiplo de 19, de 12 y de 57, y las escrituras a esos ritmos caen siempre en el mismo punto de la línea. Queda pendiente entender por qué los juegos se ven mejor sin él.
 
+### 25. Una carpeta del PC como tarjeta SD (v0.22ak)
+
+openMSX solo acepta como tarjeta SD un archivo de imagen. Para usar una carpeta grande del PC con la MegaFlashROM SCC+ SD hay una orden nueva, que hace la imagen y la pone en el cartucho:
+
+```
+ext MegaFlashROM_SCC+_SD
+sd_from_dir D:/MSX/juegos
+```
+
+También está en el menú «Media», dentro de cada tarjeta SD: «Use a folder as SD card...».
+
+- La imagen lleva una partición FAT16 de Nextor, del tamaño de la carpeta más 16 MB libres. `-free <MB>` cambia el espacio libre y `-size <MB>` fija el tamaño. El máximo es 2000 MB.
+- Se copian los archivos y las subcarpetas. Los nombres largos quedan en formato 8.3.
+- Con dos tarjetas, `-card hdb` elige la segunda.
+- Después hay que reiniciar el MSX para que Nextor vea la tarjeta.
+- La imagen es una copia y se guarda en la carpeta `sd_from_dir` de los datos de usuario de openMSX. Los cambios hechos desde el MSX no llegan a la carpeta del PC hasta que se ejecuta `sd_to_dir` (en el menú, «Copy the card back to its folder»), que copia el contenido de la tarjeta a la carpeta de origen o a la que se indique.
+- Al repetir la orden con la misma tarjeta, la imagen anterior se borra.
+
+Estado: probadas en Linux la creación de la imagen (tabla de particiones y FAT16), la ida y vuelta de archivos y los límites. Falta la prueba con la ROM del cartucho y Nextor.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):

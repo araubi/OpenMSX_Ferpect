@@ -798,6 +798,31 @@ void ImGuiMedia::paintHardDiskMenuContent(std::string_view mediaSlotName, std::s
 			},
 			currentImage.getString());
 	}
+	// FERPECT: a folder of the computer as SD card (script _sd_from_dir.tcl)
+	if (sdCard) {
+		auto report = [this](const TclObject& result) {
+			manager.getCliComm().printInfo(result.getString());
+		};
+		if (ImGui::MenuItem("Use a folder as SD card...")) {
+			manager.openFile->selectDirectory(
+				strCat("Select the folder for ", slotDisplayName),
+				[this, name = std::string(mediaSlotName), report](const auto& fn) {
+					manager.executeDelayed(
+						makeTclList("sd_from_dir", fn, "-card", name), report);
+				});
+		}
+		simpleToolTip("Builds an image with the files of a folder (a Nextor FAT16 "
+		              "partition, as big as the folder needs) and inserts it. "
+		              "It's a copy: reset the MSX to see it, and use the next "
+		              "option to get the changes back in the folder. "
+		              "See 'help sd_from_dir' in the console.");
+		if (ImGui::MenuItem("Copy the card back to its folder")) {
+			manager.executeDelayed(
+				makeTclList("sd_to_dir", "-card", mediaSlotName), report);
+		}
+		simpleToolTip("Copies the files of the card to the folder it was made "
+		              "from. Files with the same name are overwritten.");
+	}
 	if (actionToSet && motherBoard.isPowered()) {
 		HelpMarker("Hard disk image cannot be switched while the MSX is powered on, "
 			   "so a power cycle is required.");

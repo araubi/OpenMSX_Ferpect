@@ -49,6 +49,7 @@ register_lazy "_savestate.tcl" {
 register_lazy "_scc_toys.tcl" {
 	toggle_scc_editor toggle_psg2scc set_scc_wave toggle_scc_viewer}
 register_lazy "_shuffler.tcl" {shuffler}
+register_lazy "_sd_from_dir.tcl" {sd_from_dir sd_to_dir}
 register_lazy "_showdebuggable.tcl" {showdebuggable showmem}
 register_lazy "_slot.tcl" {
 	get_selected_slot slotselect get_mapper_size pc_in_slot watch_in_slot
