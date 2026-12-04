@@ -309,6 +309,10 @@ También está en el menú «Media», dentro de cada tarjeta SD: «Use a folder 
 
 Estado: probado con la ROM del cartucho en un FS-A1GT emulado (tarjetas de 47 MB y de 600 MB, con subcarpetas, y copia de vuelta a la carpeta). En la v0.22ak la partición llevaba el tipo 0Eh, que el Nextor del cartucho (2013) no reconoce, y la tarjeta se quedaba sin letra de unidad; desde la v0.22al lleva el tipo 06h (aviso de Roberto Álvarez).
 
+### 26. MoonSound con 2 MB de RAM de muestras (v0.22am)
+
+La extensión `moonsound` de openMSX lleva 640 KiB de RAM de muestras. Hay una extensión nueva, `moonsound_2MB` (en el menú, «MoonSound 2MB»), igual que aquella pero con 2048 KiB, que es el máximo de una MoonSound. Usa la misma ROM `yrw801.rom`. Sirve para los programas que piden más de 640 KiB. No se puede poner a la vez que la `moonsound` normal, porque usan los mismos puertos.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
