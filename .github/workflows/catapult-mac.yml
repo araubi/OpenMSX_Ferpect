@@ -35,10 +35,10 @@ jobs:
         ../wxWidgets-$WX_VERSION/configure --prefix=$HOME/wx --disable-shared \
           --with-osx_cocoa --with-macosx-version-min=10.13 \
           --enable-universal_binary=x86_64,arm64 \
-          --with-libpng=builtin --with-libjpeg=builtin --with-zlib=builtin \
+          --with-libpng=builtin --with-libjpeg=builtin --with-zlib=sys \
           --with-expat=builtin --with-regex=builtin --without-libtiff \
           --without-liblzma --disable-mediactrl --disable-webview \
-          --disable-debug --disable-sys-libs
+          --disable-debug
         make -j4
         make install
     - name: Get wxCatapult
