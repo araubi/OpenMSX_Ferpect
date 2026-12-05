@@ -21,8 +21,13 @@ std::span<const Pixel, 320> FrameSource::getLinePtr320_240(unsigned line, std::s
 		auto r = getLine(line, std::span<Pixel>{buf0});
 		assert(r.size() == 320);
 		return std::span<const Pixel, 320>(r);
+	} else if (getHeight() != 480) {
+		// FERPECT: frame with another height (V9990 PAL overscan):
+		// pick the nearest line.
+		auto r = getLine((line * getHeight()) / 240, std::span<Pixel>{buf0});
+		assert(r.size() == 320);
+		return std::span<const Pixel, 320>(r);
 	} else {
-		assert(getHeight() == 480);
 		ALIGNAS_SSE std::array<Pixel, 320> buf1;
 		auto line0 = getLine(2 * line + 0, std::span<Pixel>(buf0));
 		auto line1 = getLine(2 * line + 1, std::span<Pixel>(buf1));
@@ -38,8 +43,8 @@ std::span<const Pixel, 640> FrameSource::getLinePtr640_480(unsigned line, std::s
 		assert(r.size() == 640);
 		return std::span<const Pixel, 640>(r);
 	} else {
-		assert(getHeight() == 240);
-		auto r = getLine(line / 2, std::span<Pixel>(buf));
+		// 240 lines, or (FERPECT) another height: nearest line
+		auto r = getLine((line * getHeight()) / 480, std::span<Pixel>(buf));
 		assert(r.size() == 640);
 		return std::span<const Pixel, 640>(r);
 	}
@@ -59,8 +64,8 @@ std::span<const Pixel, 960> FrameSource::getLinePtr960_720(unsigned line, std::s
 		blendLines(line0, line1, buf0); // possibly line0 == buf0
 		return buf0;
 	} else {
-		assert(getHeight() == 240);
-		auto r = getLine(line / 3, std::span<Pixel>(buf0));
+		// 240 lines, or (FERPECT) another height: nearest line
+		auto r = getLine((line * getHeight()) / 720, std::span<Pixel>(buf0));
 		assert(r.size() == 960);
 		return std::span<const Pixel, 960>(r);
 	}

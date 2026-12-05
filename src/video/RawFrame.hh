@@ -5,6 +5,7 @@
 
 #include "MemBuffer.hh"
 
+#include <algorithm>
 #include <cassert>
 
 namespace openmsx {
@@ -37,6 +38,14 @@ public:
 		lineWidths[line] = width;
 	}
 
+	/** FERPECT: use only the first 'h' lines of the lines this frame
+	  * was created with (V9990 PAL overscan shows more than 240 lines).
+	  */
+	void setVisibleHeight(unsigned h) {
+		assert(h <= allocHeight);
+		setHeight(std::min(h, allocHeight));
+	}
+
 	void setBlank(unsigned line, Pixel color) {
 		assert(line < getHeight());
 		getLineDirect(line)[0] = color;
@@ -52,6 +61,7 @@ private:
 private:
 	MemBuffer<Pixel, 64> data; // aligned on cache-lines
 	MemBuffer<unsigned> lineWidths;
+	unsigned allocHeight;
 	unsigned maxWidth; // may be larger (rounded up) than requested in the constructor
 };
 
