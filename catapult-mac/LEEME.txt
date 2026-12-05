@@ -1,0 +1,18 @@
+openMSX Catapult para macOS (compilación de FERPECT)
+
+Catapult es el lanzador clásico de openMSX (wxCatapult,
+https://github.com/openMSX/wxcatapult, licencia GPL v2). El equipo de
+openMSX no lo publica para macOS; esta es una compilación no oficial
+para usarlo con openMSX FERPECT. Vale para Mac Intel y Apple Silicon,
+desde macOS 10.13.
+
+1. Copiar Catapult.app a Aplicaciones, junto a openMSX.app.
+2. La primera vez, macOS lo bloquea porque solo lleva firma «ad hoc»:
+   Ajustes del Sistema > Privacidad y seguridad > «Abrir igualmente»,
+   o en Terminal:  xattr -cr /Applications/Catapult.app
+3. Al abrirlo pide dónde está openMSX. Si openMSX.app está en
+   Aplicaciones, ya propone:
+     /Applications/openMSX.app/Contents/MacOS/openmsx
+     /Applications/openMSX.app/Contents/Resources/share
+
+Sin probar en un Mac por quien lo compiló.

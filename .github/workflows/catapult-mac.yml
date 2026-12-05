@@ -1,0 +1,99 @@
+# Builds openMSX Catapult (wxCatapult, github.com/openMSX/wxcatapult, GPL v2)
+# as a macOS application and adds the .dmg to the current FERPECT Release.
+name: Catapult for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ catapult-mac ]
+
+permissions:
+  contents: write
+
+env:
+  WX_VERSION: 3.2.6
+  CATAPULT_COMMIT: 7ff2d479eae02dc19df1689f46936bf9bdaa1a26
+  MACOSX_DEPLOYMENT_TARGET: "10.13"
+
+jobs:
+  catapult:
+    runs-on: macos-15-intel
+    steps:
+    - uses: actions/checkout@v5
+    - name: Cache wxWidgets
+      id: wxcache
+      uses: actions/cache@v4
+      with:
+        path: ~/wx
+        key: wx-${{ env.WX_VERSION }}-static-universal-10.13-v1
+    - name: Build wxWidgets (static, universal)
+      if: steps.wxcache.outputs.cache-hit != 'true'
+      run: |
+        curl -fsSL -o wx.tar.bz2 https://github.com/wxWidgets/wxWidgets/releases/download/v$WX_VERSION/wxWidgets-$WX_VERSION.tar.bz2
+        tar xjf wx.tar.bz2
+        mkdir wxbuild && cd wxbuild
+        ../wxWidgets-$WX_VERSION/configure --prefix=$HOME/wx --disable-shared \
+          --with-osx_cocoa --with-macosx-version-min=10.13 \
+          --enable-universal_binary=x86_64,arm64 \
+          --with-libpng=builtin --with-libjpeg=builtin --with-zlib=builtin \
+          --with-expat=builtin --with-regex=builtin --without-libtiff \
+          --without-liblzma --disable-mediactrl --disable-webview \
+          --disable-debug --disable-sys-libs
+        make -j4
+        make install
+    - name: Get wxCatapult
+      run: |
+        git clone https://github.com/openMSX/wxcatapult.git
+        cd wxcatapult
+        git checkout $CATAPULT_COMMIT
+        python3 ../catapult-mac/patch.py
+    - name: Build Catapult
+      run: |
+        export PATH=$HOME/wx/bin:$PATH
+        cd wxcatapult
+        wx-config --version; wx-config --cxx; wx-config --cxxflags; wx-config --libs
+        for A in x86_64 arm64; do
+          rm -rf derived
+          printf '\nCXXFLAGS+= -arch %s -mmacosx-version-min=10.13\nLINK_FLAGS+= -arch %s -mmacosx-version-min=10.13\n' $A $A > arch.mk
+          cp build/platform-darwin.mk platform.bak
+          cat arch.mk >> build/platform-darwin.mk
+          make V=1 CATAPULT_FLAVOUR=opt || { cat derived/*/log/probe.log 2>/dev/null; cat derived/log/probe.log 2>/dev/null; exit 1; }
+          BIN=`find derived -type f -name catapult | head -1`
+          cp "$BIN" ../catapult-$A
+          cp platform.bak build/platform-darwin.mk
+        done
+        RES=`find derived -type d -name resources | head -1`
+        cp -R "$RES" ../resources
+        lipo -create ../catapult-x86_64 ../catapult-arm64 -output ../catapult-universal
+        lipo -info ../catapult-universal
+        otool -L ../catapult-universal
+    - name: Make the application and the disk image
+      id: pkg
+      run: |
+        VERSION=`cat FERPECT_VERSION | tr -d '\r\n'`
+        APP=dmg/Catapult.app
+        mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
+        cp catapult-universal $APP/Contents/MacOS/Catapult
+        strip $APP/Contents/MacOS/Catapult || true
+        cp -R resources $APP/Contents/Resources/resources
+        sed "s/%VERSION%/${VERSION#v}/" catapult-mac/Info.plist > $APP/Contents/Info.plist
+        plutil -lint $APP/Contents/Info.plist
+        sips -s format icns wxcatapult/src/catapult.ico --out $APP/Contents/Resources/catapult.icns || true
+        mkdir -p $APP/Contents/Resources/doc
+        cp wxcatapult/README wxcatapult/doc/*.txt $APP/Contents/Resources/doc/ || true
+        cp catapult-mac/LEEME.txt dmg/
+        codesign --force --deep -s - $APP
+        codesign -dv $APP
+        find dmg | head -80
+        NAME=openMSX-Catapult-${VERSION}-mac-universal
+        hdiutil create -volname "openMSX Catapult" -srcfolder dmg -ov -format UDZO $NAME.dmg
+        echo "name=$NAME" >> $GITHUB_OUTPUT
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+    - uses: actions/upload-artifact@v6
+      with:
+        name: ${{ steps.pkg.outputs.name }}
+        path: ${{ steps.pkg.outputs.name }}.dmg
+    - name: Add to the Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release upload "${{ steps.pkg.outputs.version }}" "${{ steps.pkg.outputs.name }}.dmg" --clobber --repo "$GITHUB_REPOSITORY"
