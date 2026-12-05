@@ -317,6 +317,14 @@ La extensión `moonsound` de openMSX lleva 640 KiB de RAM de muestras. Hay una e
 
 La base de datos (`share/softwaredb.xml`) marcaba las ROM de 8 MB de Pinball Dreams como ASCII8. La cabecera de las ROM dice `ROM_NEO8` y el juego usa segmentos por encima del 255. Con ASCII8 la versión MSX2 arrancaba, pero la versión «CPC» del menú inicial se quedaba colgada. Las compilaciones 124 y 142 llevan ahora el tipo NEO-8.
 
+### 28. V9990: interrupción de línea en modo «overscan» (v0.22ao)
+
+El V9990 tiene modos sin borde (B0, B2 y B4, con MCS = 1 en el puerto 67h) que en PAL muestran 290 líneas en lugar de 212. openMSX contaba la línea de interrupción (R#10 y R#11) desde la primera de esas 290. En un V9990 real se cuenta desde donde empieza la pantalla normal: 41 líneas más abajo en PAL y 14 en NTSC. Es el mismo desfase que openMSX ya aplicaba a las coordenadas del cursor.
+
+Medida: programa PDTEST4 en un FS-A1ST con un GFX9000. Llena la VRAM con bandas numeradas y cambia R#17 en la interrupción de línea. Con la línea 54, el cambio se ve en la línea 96 de la imagen en PAL y en la 69 o 70 en NTSC; unas 2 líneas son la demora de la BIOS. En modo normal (PDTEST3) el aparato y openMSX ya coincidían.
+
+Efecto: la versión V9990 de Pinball Dreams (Maggoo) parte la pantalla con esa interrupción. En openMSX salía bien, y en el MSX real sale con una franja de la mesa repetida bajo el marcador y la imagen cortada abajo. Ahora FERPECT la muestra como el aparato real. El cambio está en `V9990::scheduleHscan`.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
