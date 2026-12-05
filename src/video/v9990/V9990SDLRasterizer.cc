@@ -23,7 +23,7 @@ namespace openmsx {
 V9990SDLRasterizer::V9990SDLRasterizer(
 		V9990& vdp_, Display& display, std::unique_ptr<PostProcessor> postProcessor_)
 	: vdp(vdp_), vram(vdp.getVRAM())
-	, workFrame(std::make_unique<RawFrame>(1280, 240))
+	, workFrame(std::make_unique<RawFrame>(1280, MAX_SCREEN_HEIGHT))
 	, renderSettings(display.getRenderSettings())
 	, postProcessor(std::move(postProcessor_))
 	, bitmapConverter(vdp, palette256, palette256_32768, palette32768)
@@ -82,8 +82,19 @@ void V9990SDLRasterizer::frameStart()
 
 	// 240 display lines can be shown. In SDLHi, we can do interlace,
 	// but still 240 lines per frame.
-	lineRenderTop = verTiming.blank + verTiming.border1 +
-	                (verTiming.display - SCREEN_HEIGHT) / 2;
+	// FERPECT: in the PAL overscan modes the V9990 makes 290 lines and
+	// a real monitor shows about 274 of them (lines 12-285, measured
+	// with PDTEST4 on a GFX9000). Show 276 lines there (10-285), in
+	// the same window height.
+	if (verTiming.display > MAX_SCREEN_HEIGHT) {
+		screenHeight = MAX_SCREEN_HEIGHT;
+		lineRenderTop = verTiming.blank + verTiming.border1 + PAL_OVERSCAN_TOP;
+	} else {
+		screenHeight = SCREEN_HEIGHT;
+		lineRenderTop = verTiming.blank + verTiming.border1 +
+		                (verTiming.display - SCREEN_HEIGHT) / 2;
+	}
+	workFrame->setVisibleHeight(screenHeight);
 }
 
 void V9990SDLRasterizer::frameEnd(EmuTime time)
@@ -115,7 +126,7 @@ void V9990SDLRasterizer::drawBorder(
 	              : (paletteSnow ? snow64 : palette64)[vdp.getBackDropColor() & 63];
 
 	int startY = std::max(fromY  - lineRenderTop,   0);
-	int endY   = std::min(limitY - lineRenderTop, 240);
+	int endY   = std::min(limitY - lineRenderTop, screenHeight);
 	if (startY >= endY) return;
 
 	if ((fromX == 0) && (limitX == V9990DisplayTiming::UC_TICKS_PER_LINE)) {
@@ -146,7 +157,7 @@ void V9990SDLRasterizer::drawDisplay(
 	int displayX, int displayY, int displayYA, int displayYB)
 {
 	static int const screenW = SCREEN_WIDTH * 8;
-	static int const screenH = SCREEN_HEIGHT;
+	const int screenH = screenHeight;
 
 	// from VDP coordinates to screen coordinates
 	fromX -= colZero;

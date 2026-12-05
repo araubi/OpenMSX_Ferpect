@@ -27,6 +27,10 @@ class V9990SDLRasterizer final : public V9990Rasterizer
                                , private Observer<Setting>
 {
 public:
+	/** FERPECT: lines shown in the PAL overscan modes, and the first one. */
+	static constexpr int MAX_SCREEN_HEIGHT = 276;
+	static constexpr int PAL_OVERSCAN_TOP = 10;
+
 	using Pixel = uint32_t;
 
 	V9990SDLRasterizer(
@@ -101,6 +105,9 @@ private:
 	  * After all, our screen is 240 lines while display is 262 or 313.
 	  */
 	int lineRenderTop;
+
+	/** Number of lines of the current frame (240, or 276 in PAL overscan). */
+	int screenHeight = SCREEN_HEIGHT;
 
 	/** First display column to draw.  Since the width of the VDP lines <=
 	  * the screen width, colZero is <= 0. The non-displaying parts of the

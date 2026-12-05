@@ -92,7 +92,7 @@ std::unique_ptr<V9990Rasterizer> SDLVideoSystem::createV9990Rasterizer(
 		vdp, display,
 		std::make_unique<PostProcessor>(
 			motherBoard, display, *screen,
-			videoSource, 1280, 240, true));
+			videoSource, 1280, V9990SDLRasterizer::MAX_SCREEN_HEIGHT, true));
 }
 
 std::unique_ptr<SMSVDPRasterizer> SDLVideoSystem::createSMSVDPRasterizer(

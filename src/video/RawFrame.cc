@@ -11,6 +11,7 @@ namespace openmsx {
 
 RawFrame::RawFrame(unsigned maxWidth_, unsigned height_)
 	: lineWidths(height_)
+	, allocHeight(height_)
 	, maxWidth(calcMaxWidth(maxWidth_))
 {
 	setHeight(height_);

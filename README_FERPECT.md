@@ -325,6 +325,12 @@ Medida: programa PDTEST4 en un FS-A1ST con un GFX9000. Llena la VRAM con bandas 
 
 Efecto: la versión V9990 de Pinball Dreams (Maggoo) parte la pantalla con esa interrupción. En openMSX salía bien, y en el MSX real sale con una franja de la mesa repetida bajo el marcador y la imagen cortada abajo. Ahora FERPECT la muestra como el aparato real. El cambio está en `V9990::scheduleHscan`.
 
+### 29. V9990: 276 líneas visibles en overscan PAL (v0.22ap)
+
+En overscan PAL el V9990 genera 290 líneas. openMSX enseña siempre 240, las del centro, y cortaba 25 por arriba y 25 por abajo. Un monitor real (Samsung SyncMaster 711MP, con PDTEST4) enseña de la línea 12 a la 285. FERPECT pinta ahora 276 líneas, de la 10 a la 285, cuando el V9990 está en overscan PAL. La ventana no cambia de tamaño, así que cada línea es un 13 % más baja, igual que en una pantalla PAL.
+
+Cómo está hecho: los fotogramas del V9990 se crean con 276 líneas y `V9990SDLRasterizer::frameStart` usa 240 o 276 (`RawFrame::setVisibleHeight`). Los demás modos y el vídeo del MSX siguen con 240. Límites: con una altura que no es 240 ni 480, los escaladores `hq` no suavizan esas líneas, y las grabaciones de vídeo y las capturas `-raw` toman la línea más cercana.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
