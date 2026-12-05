@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  WX_VERSION: 3.2.6
+  WX_VERSION: 3.2.8
   CATAPULT_COMMIT: 7ff2d479eae02dc19df1689f46936bf9bdaa1a26
   MACOSX_DEPLOYMENT_TARGET: "10.13"
 
@@ -25,12 +25,13 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ~/wx
-        key: wx-${{ env.WX_VERSION }}-static-universal-10.13-v1
+        key: wx-${{ env.WX_VERSION }}-static-universal-10.13-v2
     - name: Build wxWidgets (static, universal)
       if: steps.wxcache.outputs.cache-hit != 'true'
       run: |
         curl -fsSL -o wx.tar.bz2 https://github.com/wxWidgets/wxWidgets/releases/download/v$WX_VERSION/wxWidgets-$WX_VERSION.tar.bz2
         tar xjf wx.tar.bz2
+        sed -i "" "s/include <fp.h>/include <math.h>/" wxWidgets-$WX_VERSION/src/png/pngpriv.h
         mkdir wxbuild && cd wxbuild
         ../wxWidgets-$WX_VERSION/configure --prefix=$HOME/wx --disable-shared \
           --with-osx_cocoa --with-macosx-version-min=10.13 \
