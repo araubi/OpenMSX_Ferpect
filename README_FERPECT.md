@@ -331,6 +331,28 @@ En overscan PAL el V9990 genera 290 líneas. openMSX enseña siempre 240, las de
 
 Cómo está hecho: los fotogramas del V9990 se crean con 276 líneas y `V9990SDLRasterizer::frameStart` usa 240 o 276 (`RawFrame::setVisibleHeight`). Los demás modos y el vídeo del MSX siguen con 240. Límites: con una altura que no es 240 ni 480, los escaladores `hq` no suavizan esas líneas, y las grabaciones de vídeo y las capturas `-raw` toman la línea más cercana.
 
+### 30. turbo R: refresco de memoria del R800 con código en cartucho (v0.22aq)
+
+El R800 para cada 210 ciclos para refrescar la memoria. openMSX cuenta 25 ciclos por refresco. En un FS-A1ST real, con el programa en un cartucho, cada refresco cuesta 28 ciclos. Con el programa en la RAM son 25, como en openMSX.
+
+Medidas (cuentas del temporizador de 3,911 µs de los puertos E6h y E7h; código en cartucho, R800):
+
+| Prueba | Real | Antes | Ahora |
+|---|---|---|---|
+| trtest, bucle vacío | 1025 | 1002 | 1025 |
+| trtest, OPLL | 1702 | 1665 | 1701 |
+| trtest, PSG | 1702 | 1664 | 1701 |
+| trtest, leer RAM | 1186 | 1173 | 1186 |
+| trtest, leer ROM | 1523 | 1507 | 1523 |
+| trtest, NOP en ROM | 509 | 498 | 509 |
+| trtest, escribir VRAM | 4540 | 4540 | 4541 |
+| FHTEST2 B, bucle de espera | 20584 | 20223 | 20584 |
+| FHTEST2 A, 240 lecturas de estado del VDP | 4476 | 4381 | 4423 |
+
+Las pruebas con el código en RAM (trtest2) y todas las de Z80 dan lo mismo que antes. El cambio está en `R800::R800RefreshSlow`.
+
+Límite conocido: Iron Horse (port de Maggoo) espera el flag FH leyendo S#1 en un bucle y pierde el flag cuando la lectura cae en el instante en que el VDP lo pone. El chip real pierde el flag con la misma frecuencia que el emulado (FHTEST1), pero el juego da unos 0,7 saltos de imagen por segundo en un FS-A1ST real y unos 3 en FERPECT. Este cambio no lo corrige.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):

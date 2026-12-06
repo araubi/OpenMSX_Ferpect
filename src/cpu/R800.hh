@@ -171,8 +171,15 @@ protected:
 		do {
 			lastRefreshTime += 210;
 		} while (lastRefreshTime.getTicksTill(time) >= 210); [[unlikely]]
-		waitForEvenCycle(0);
-		add(25);
+		if (externalSlot[R.getPC() >> 14]) {
+			// FERPECT: with the code in an external cartridge slot
+			// the refresh takes 3 cycles more. Measured on a real
+			// FS-A1ST (trtest and FHTEST2, 2026-12-06).
+			add(28);
+		} else {
+			waitForEvenCycle(0);
+			add(25);
+		}
 		R800ForcePageBreak(); // TODO check this
 		R.incR(1);
 	}
