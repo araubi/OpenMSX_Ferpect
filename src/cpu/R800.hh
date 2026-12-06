@@ -171,8 +171,15 @@ protected:
 		do {
 			lastRefreshTime += 210;
 		} while (lastRefreshTime.getTicksTill(time) >= 210); [[unlikely]]
-		waitForEvenCycle(0);
-		add(25);
+		if (externalSlot[R.getPC() >> 14]) {
+			// FERPECT: with the code in an external cartridge slot
+			// the refresh takes 3 cycles more. Measured on a real
+			// FS-A1ST (trtest and FHTEST2, 2026-12-06).
+			add(28);
+		} else {
+			waitForEvenCycle(0);
+			add(25);
+		}
 		R800ForcePageBreak(); // TODO check this
 		R.incR(1);
 	}
@@ -282,8 +289,10 @@ protected:
 
 		CC_NMI       = 1+P+2,   EE_NMI_1      = -1,                    // TODO check
 		CC_IRQ0      = 1+P+2,   EE_IRQ0_1     = -1,                    // TODO check
-		CC_IRQ1      = 1+P+2,   EE_IRQ1_1     = -1,                    // TODO check
-		CC_IRQ2      = 1+P+2+P+2, EE_IRQ2_1   = -1, CC_IRQ2_2 = 1+P+2+P, // TODO check
+		// FERPECT: accepting an interrupt takes 20 cycles more. Measured
+		// in IM 2 on a real FS-A1ST (FHTEST3, 2026-12-06); IM 1 assumed equal.
+		CC_IRQ1      = 1+P+2+20, EE_IRQ1_1    = -1,
+		CC_IRQ2      = 1+P+2+P+2+20, EE_IRQ2_1 = -1, CC_IRQ2_2 = 1+P+2+P,
 
 		CC_MAIN      = 0,
 		CC_DD        = 1,

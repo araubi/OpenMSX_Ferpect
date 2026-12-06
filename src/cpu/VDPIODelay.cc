@@ -66,6 +66,16 @@ void VDPIODelay::delay(EmuTime time)
 			cpu.wait(lastTime.getTime());
 			return;
 		}
+		// FERPECT: an access that arrives a little after the end of
+		// the 8us window (seen with 70 cycles between accesses, when
+		// a memory refresh falls in a polling loop) takes 2 cycles
+		// more. Measured on a real FS-A1ST (FHTEST2, 2026-12-06).
+		if (time < lastTime.getFastAdd(20)) {
+			lastTime.advance(time);
+			lastTime += 2;
+			cpu.wait(lastTime.getTime());
+			return;
+		}
 	}
 	lastTime.advance(time);
 }
