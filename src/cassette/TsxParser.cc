@@ -53,10 +53,14 @@ TsxParser::TsxParser(std::span<const uint8_t> file)
 		error("Invalid TSX header");
 	}
 
-	// Check version >= 1.21
+	// FERPECT: accept every 1.xx version. The block types this parser
+	// handles already exist in TZX 1.13, and there are TSX files in
+	// circulation marked 1.13 (MAKETSX writes that when the tape has no
+	// #4B block; e.g. parts 2 and 3 of "The Way of the Tiger"). The
+	// official code refused everything below 1.21.
 	if (auto version = Endian::read_UA_B16(get<uint8_t>(2).data());
-	    version < 0x0115) {
-		error("TSX version below 1.21");
+	    (version >> 8) != 1) {
+		error("Unsupported TSX version (only 1.xx)");
 	}
 
 	while (!buf.empty()) {
