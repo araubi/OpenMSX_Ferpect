@@ -372,6 +372,12 @@ Dos cambios dejan la curva como en el aparato:
 
 Iron Horse, 32 segundos de juego con las mismas teclas: 118 saltos en la v0.22aq y 35 en la v0.22ar (1,1 por segundo). Las demás pruebas de turbo R (trtest, trtest2, FHTEST1, FHTEST2 B) dan lo mismo que antes.
 
+### 32. Cintas TSX con versión anterior a la 1.21 (v0.22as)
+
+La cabecera de un TSX lleva un número de versión. openMSX rechazaba los ficheros con menos de 1.21 y decía «TSX version below 1.21». Los bloques que sabe leer existen desde versiones anteriores del formato, y hay cintas marcadas 1.13: MAKETSX lo pone así cuando la cinta no lleva ningún bloque propio de MSX (#4B). Es el caso de las partes 2 (Unarmed Combat) y 3 (Sword Fighting) de The Way of the Tiger, que solo llevan bloques turbo.
+
+FERPECT acepta ahora cualquier versión 1.xx. Con las cuatro cintas de The Way of the Tiger en un Sony HB-20P emulado, la cinta maestra carga, se elige la práctica 2, y la parte 2 carga y arranca.
+
 ## Descarga
 
 En [Releases](../../releases) están los paquetes (desde la v0.22j):
