@@ -289,8 +289,10 @@ protected:
 
 		CC_NMI       = 1+P+2,   EE_NMI_1      = -1,                    // TODO check
 		CC_IRQ0      = 1+P+2,   EE_IRQ0_1     = -1,                    // TODO check
-		CC_IRQ1      = 1+P+2,   EE_IRQ1_1     = -1,                    // TODO check
-		CC_IRQ2      = 1+P+2+P+2, EE_IRQ2_1   = -1, CC_IRQ2_2 = 1+P+2+P, // TODO check
+		// FERPECT: accepting an interrupt takes 20 cycles more. Measured
+		// in IM 2 on a real FS-A1ST (FHTEST3, 2026-12-06); IM 1 assumed equal.
+		CC_IRQ1      = 1+P+2+20, EE_IRQ1_1    = -1,
+		CC_IRQ2      = 1+P+2+P+2+20, EE_IRQ2_1 = -1, CC_IRQ2_2 = 1+P+2+P,
 
 		CC_MAIN      = 0,
 		CC_DD        = 1,

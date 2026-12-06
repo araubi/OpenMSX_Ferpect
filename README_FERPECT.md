@@ -347,11 +347,30 @@ Medidas (cuentas del temporizador de 3,911 µs de los puertos E6h y E7h; código
 | trtest, NOP en ROM | 509 | 498 | 509 |
 | trtest, escribir VRAM | 4540 | 4540 | 4541 |
 | FHTEST2 B, bucle de espera | 20584 | 20223 | 20584 |
-| FHTEST2 A, 240 lecturas de estado del VDP | 4476 | 4381 | 4423 |
+| FHTEST2 A, 240 lecturas de estado del VDP | 4476 | 4381 | 4423 (4474 desde la v0.22ar) |
 
 Las pruebas con el código en RAM (trtest2) y todas las de Z80 dan lo mismo que antes. El cambio está en `R800::R800RefreshSlow`.
 
-Límite conocido: Iron Horse (port de Maggoo) espera el flag FH leyendo S#1 en un bucle y pierde el flag cuando la lectura cae en el instante en que el VDP lo pone. El chip real pierde el flag con la misma frecuencia que el emulado (FHTEST1), pero el juego da unos 0,7 saltos de imagen por segundo en un FS-A1ST real y unos 3 en FERPECT. Este cambio no lo corrige.
+Iron Horse (port de Maggoo) seguía dando más saltos de imagen que en el aparato real: ver la sección 31.
+
+### 31. turbo R: entrada en la interrupción del R800 y lectura del VDP tras un refresco (v0.22ar)
+
+Iron Horse (port de Maggoo) parte la pantalla así: en cada interrupción de línea pone R#19 unas 5 líneas más abajo y espera el flag FH con lecturas seguidas de S#1 (`in a,(99h)`, `rra`, `jp c`). Si una lectura cae en el instante en que el VDP pone el flag, el flag se pierde y la imagen salta un cuadro. Pasa también en el aparato real, y el chip real pierde el flag con la misma frecuencia que el emulado (FHTEST1). Pero el juego daba unos 0,7 saltos por segundo en un FS-A1ST real y más de 3 en FERPECT: las lecturas del emulador caían en otro instante.
+
+Medida: FHTEST3 copia la rutina de interrupción (IM 2, en RAM), la espera y el bucle principal del juego. Hace 900 esperas por columna y cuenta las que no ven el flag. Antes de cada espera ejecuta de 0 a 62 NOP en RAM, 1 ciclo del R800 cada uno. El resultado es una curva con un pico y un valle. En el FS-A1ST real el pico cae unos 30 ciclos antes que en la v0.22aq.
+
+Dos cambios dejan la curva como en el aparato:
+
+- El R800 tarda 20 ciclos más en aceptar una interrupción (`CC_IRQ1` y `CC_IRQ2` en `R800.hh`; openMSX tenía ese valor marcado como pendiente de comprobar). Medido en IM 2; en IM 1 se supone igual.
+- Un acceso al VDP que llega entre 62 y 82 ciclos después del anterior tarda 2 ciclos más (`VDPIODelay::delay`). Pasa en un bucle de lecturas cuando cae un refresco de memoria. Con esto FHTEST2 A da 4474 (real 4476).
+
+| Fallos de 900 con K NOP | K=0 | 8 | 16 | 24 | 32 | 40 | 48 | 56 |
+|---|---|---|---|---|---|---|---|---|
+| FS-A1ST real | 216 | 50 | 53 | 39 | 34 | 133 | 248 | 258 |
+| v0.22aq | 35 | 73 | 202 | 196 | 204 | 42 | 27 | 33 |
+| v0.22ar | 189 | 29 | 32 | 30 | 71 | 77 | 195 | 270 |
+
+Iron Horse, 32 segundos de juego con las mismas teclas: 118 saltos en la v0.22aq y 35 en la v0.22ar (1,1 por segundo). Las demás pruebas de turbo R (trtest, trtest2, FHTEST1, FHTEST2 B) dan lo mismo que antes.
 
 ## Descarga
 
