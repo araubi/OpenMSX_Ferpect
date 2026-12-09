@@ -204,7 +204,7 @@ El ajuste `pal_aspect` lo corrige: cuando el VDP está a 50 Hz, las 240 líneas 
 
 Parte de una propuesta de FX, autor de BlueMSXFX y de otras aplicaciones de Mac para MSX. Solo afecta a macOS.
 
-- **Menús en la barra de menús del sistema**: Archivo, Edición, Máquina, Visualización, Ajustes, Herramientas, Depurador, Ventana y Ayuda. Cada opción lanza la misma orden de openMSX que el menú de siempre, así que la emulación no cambia. Se mantienen los atajos de openMSX en Mac (⌘P, ⌘D, ⌘T, ⌘L, ⌘U, ⌘Q) y se añaden los habituales de Mac (⌘O, ⌘W, ⌘M, ⌃⌘F, ⌘R).
+- **Menús en la barra de menús del sistema**: Archivo, Edición, Máquina, Visualización, Ajustes, Herramientas, Depurador, Ventana y Ayuda. Cada opción lanza la misma orden de openMSX que el menú de siempre, así que la emulación no cambia. Se mantienen los atajos de openMSX en Mac (⌘P, ⌘D, ⌘T, ⌘L, ⌘U, ⌘Q) y se añaden los habituales de Mac (⌘O, ⌘W, ⌘M, ⌃⌘F, ⌘R, ⌘S).
 - **Idioma**: castellano si macOS está en castellano, inglés en otro caso. En Ajustes, «Idioma de los menús» permite fijar inglés o castellano (el resto de openMSX está en inglés). Los textos están en `build/package-darwin/localize.py`, que genera `es.lproj/Localizable.strings`.
 - **Diálogos de abrir y guardar de macOS** en todos los sitios donde openMSX pedía un archivo.
 - **Ventanas de herramientas como ventanas de Mac**: depurador, visores, consola y demás tienen la barra de título y los botones de macOS y salen en el menú Ventana.
@@ -377,6 +377,16 @@ Iron Horse, 32 segundos de juego con las mismas teclas: 118 saltos en la v0.22aq
 La cabecera de un TSX lleva un número de versión. openMSX rechazaba los ficheros con menos de 1.21 y decía «TSX version below 1.21». Los bloques que sabe leer existen desde versiones anteriores del formato, y hay cintas marcadas 1.13: MAKETSX lo pone así cuando la cinta no lleva ningún bloque propio de MSX (#4B). Es el caso de las partes 2 (Unarmed Combat) y 3 (Sword Fighting) de The Way of the Tiger, que solo llevan bloques turbo.
 
 FERPECT acepta ahora cualquier versión 1.xx. Con las cuatro cintas de The Way of the Tiger en un Sony HB-20P emulado, la cinta maestra carga, se elige la práctica 2, y la parte 2 carga y arranca.
+
+### 33. Mac: atajos de teclado que se ejecutaban dos veces (v0.22at)
+
+Con los menús en la barra del sistema, macOS ejecuta la opción del menú que tiene el atajo y además SDL entrega la tecla a openMSX, que tenía la misma orden asignada. El resultado: ⌘P, ⌘T, ⌘U y ⌘L no hacían nada (la orden se ejecutaba dos veces) y ⌘R reiniciaba el MSX y a la vez intentaba cargar el estado rápido.
+
+- Las órdenes ⌘D, ⌘P, ⌘T, ⌘L, ⌘U y ⌘Q quedan solo en el menú.
+- ⌘R es Reiniciar. El estado rápido se guarda con ⌘S y se carga con ⇧⌘R (antes ⌘R).
+- El menú Visualización ya no ofrece el tamaño x1: openMSX no baja de x2.
+
+Aviso de Xavi Sorinas (macOS 10.13). Sin probar en un Mac.
 
 ## Descarga
 

@@ -1190,8 +1190,9 @@ std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 			m.push_back(submenu("Cassette", std::move(sub)));
 		}
 		m.push_back(separator());
-		m.push_back(disableWithoutMachine(command("Quick Load State", "loadstate")));
-		m.push_back(disableWithoutMachine(command("Quick Save State", "savestate")));
+		m.push_back(disableWithoutMachine(command("Quick Load State", "loadstate",
+		                                          "r", Item::CMD | Item::SHIFT)));
+		m.push_back(disableWithoutMachine(command("Quick Save State", "savestate", "s")));
 		m.push_back(disableWithoutMachine(item("Load State...", [this] {
 			auto dir = FileOperations::getUserOpenMSXDir("savestates");
 			if (auto file = mac::runOpenPanel(nativeTr("Load a saved state"), {}, false, dir)) {
@@ -1248,7 +1249,8 @@ std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 		if (auto r = execute(TclObject("set scale_factor"))) {
 			scale = r->getOptionalInt().value_or(0);
 		}
-		for (int i = 1; i <= 4; ++i) {
+		// FERPECT: scale_factor 1 does not exist (the minimum is 2)
+		for (int i = 2; i <= 4; ++i) {
 			static constexpr std::array<std::string_view, 4> names = {
 				"Normal Size (x1)", "Double Size (x2)", "Triple Size (x3)", "Quadruple Size (x4)",
 			};

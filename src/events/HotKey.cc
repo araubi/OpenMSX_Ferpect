@@ -88,20 +88,13 @@ void HotKey::initDefaultBindings()
 
 	if constexpr (META_HOT_KEYS) {
 		// Hot key combos using Mac's Command key.
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_D, SDL_KMOD_GUI),
-		                       "screenshot -guess-name"));
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_P, SDL_KMOD_GUI),
-		                       "toggle pause"));
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_T, SDL_KMOD_GUI),
-		                       "toggle fastforward"));
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_L, SDL_KMOD_GUI),
-		                       "toggle console"));
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_U, SDL_KMOD_GUI),
-		                       "toggle mute"));
+		// FERPECT: Cmd+D, Cmd+P, Cmd+T, Cmd+L, Cmd+U and Cmd+Q are key
+		// equivalents of the native menu bar (see
+		// ImGuiManager::buildNativeMenu()). SDL delivers the key event
+		// to us AND macOS runs the menu item, so with a binding here
+		// the command ran twice: "toggle pause" twice does nothing.
 		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_F, SDL_KMOD_GUI),
 		                       "toggle fullscreen"));
-		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_Q, SDL_KMOD_GUI),
-		                       "exit"));
 	} else {
 		// Hot key combos for typical PC keyboards.
 		bindDefault(HotKeyInfo(KeyDownEvent::create(SDLK_PRINTSCREEN),
