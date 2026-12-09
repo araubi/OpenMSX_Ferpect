@@ -13,8 +13,10 @@ bind_default PAGEDOWN -msx -repeat "go_forward_one_step"
 
 # savestate
 if {$tcl_platform(os) eq "Darwin"} {
-	bind_default META+S savestate
-	bind_default META+R loadstate
+	# FERPECT: on the Mac these are key equivalents of the native menu
+	# bar: Cmd+S quick save, Shift+Cmd+R quick load, Cmd+R reset. A
+	# binding here as well ran together with the menu item (Cmd+R did
+	# a reset and a loadstate).
 } else {
 	bind_default ALT+F8 savestate
 	bind_default ALT+F7 loadstate
