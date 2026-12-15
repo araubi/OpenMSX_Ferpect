@@ -12,6 +12,7 @@ for .strings files and which can't be written wrong by hand.
 import os
 import plistlib
 import re
+import sys
 
 ES = {
     # application menu
@@ -232,6 +233,8 @@ ES = {
 }
 
 here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from localize_ui import ES_UI  # texts inside the tool windows
 root = os.path.dirname(os.path.dirname(here))
 
 src = open(os.path.join(root, 'src', 'imgui', 'ImGuiManager.cc'), encoding='utf-8').read()
@@ -242,7 +245,7 @@ found |= set(re.findall(r'\bstandard\(\s*S::\w+,\s*"((?:[^"\\]|\\.)*)"', src))
 found |= set(re.findall(r'"([^"]*Size \(x\d\))"', src))
 found |= {"System Default", "English", "Spanish"}
 
-for lang, table in (('es', ES), ('en', {})):
+for lang, table in (('es', {**ES_UI, **ES}), ('en', {})):
     d = os.path.join(here, lang + '.lproj')
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'Localizable.strings'), 'wb') as f:
@@ -254,4 +257,4 @@ for k in missing:
 unused = sorted(set(ES) - found)
 for k in unused:
     print('not in the source:', k)
-print(len(found), 'texts,', len(missing), 'without translation')
+print(len(found), 'menu texts,', len(missing), 'without translation;', len({**ES_UI, **ES}), 'texts in all')

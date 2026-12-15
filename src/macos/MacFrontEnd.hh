@@ -10,10 +10,12 @@
 
 #include <array>
 #include <cstdlib>
+#include <fstream>
 #include <functional>
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 struct SDL_Window;
@@ -80,6 +82,10 @@ int runAlert(const std::string& title, const std::string& text,
   * 0 = the one of the system, 1 = English, 2 = Spanish. */
 void setLanguage(int language);
 
+/** All the texts of the language that tr() uses now, as (English,
+  * translation). Empty when that language is English. */
+[[nodiscard]] std::vector<std::pair<std::string, std::string>> translationTable();
+
 /** Does the system use the dark appearance? */
 [[nodiscard]] bool isDarkAppearance();
 
@@ -123,6 +129,24 @@ inline int runAlert(const std::string& /*title*/, const std::string& /*text*/,
 	const std::string& /*initial*/, const std::string& /*okButton*/) { return {}; }
 inline void setLanguage(int /*language*/) {}
 [[nodiscard]] inline bool isDarkAppearance() { return std::getenv("FERPECT_TEST_DARK") != nullptr; }
+// test: FERPECT_TEST_STRINGS names a file with "English<TAB>translation" lines ("\n" for a new line)
+[[nodiscard]] inline std::vector<std::pair<std::string, std::string>> translationTable()
+{
+	std::vector<std::pair<std::string, std::string>> result;
+	const char* name = std::getenv("FERPECT_TEST_STRINGS");
+	if (!name) return result;
+	std::ifstream file(name);
+	auto unescape = [](std::string s) {
+		for (size_t pos = 0; (pos = s.find("\\n", pos)) != std::string::npos; ++pos) s.replace(pos, 2, "\n");
+		return s;
+	};
+	for (std::string line; std::getline(file, line); ) {
+		if (auto tab = line.find('\t'); tab != std::string::npos) {
+			result.emplace_back(unescape(line.substr(0, tab)), unescape(line.substr(tab + 1)));
+		}
+	}
+	return result;
+}
 [[nodiscard]] inline std::array<float, 3> accentColor() { return {0.0f, 0.478f, 1.0f}; }
 inline void showAbout(const std::string& /*version*/) {}
 inline void openURL(const std::string& /*url*/) {}

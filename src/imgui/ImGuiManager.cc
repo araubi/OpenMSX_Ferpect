@@ -58,6 +58,7 @@
 
 #include <CustomFont.ii> // icons for ImGuiFileDialog
 #include <imgui.h>
+#include <unordered_map>
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_internal.h>
@@ -553,6 +554,27 @@ static bool hoverMenuBar()
 	       mouse.y >= topLeft.y && mouse.y <= bottomRight.y;
 }
 
+// FERPECT (macOS): the texts inside the tool windows in the language of the
+// menus. ImGui calls this for every text that it measures or draws.
+namespace {
+struct StringViewHash {
+	using is_transparent = void;
+	[[nodiscard]] size_t operator()(std::string_view sv) const { return std::hash<std::string_view>{}(sv); }
+};
+std::unordered_map<std::string, std::string, StringViewHash, std::equal_to<>> uiTexts;
+const char* translateUiText(const char* text, const char* textEnd, const char** translatedEnd)
+{
+	if (text == textEnd) return text;
+	auto it = uiTexts.find(std::string_view(text, textEnd));
+	if (it == uiTexts.end()) return text;
+	*translatedEnd = it->second.data() + it->second.size();
+	return it->second.data();
+}
+} // namespace
+} // namespace openmsx
+extern const char* (*ImGuiFerpectTranslate)(const char* text, const char* text_end, const char** translated_end);
+namespace openmsx {
+
 void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 {
 	if constexpr (mac::NATIVE_UI) {
@@ -584,6 +606,15 @@ void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 			if (nativeMenuLanguage != lastLanguage) {
 				lastLanguage = nativeMenuLanguage;
 				++im::windowTitleGeneration;
+				// the texts inside the windows: ImGui asks for them when
+				// it measures and draws a text (see imgui.cc)
+				uiTexts.clear();
+				for (auto& [english, translated] : mac::translationTable()) {
+					if (!english.empty() && (english != translated)) {
+						uiTexts.try_emplace(std::move(english), std::move(translated));
+					}
+				}
+				ImGuiFerpectTranslate = uiTexts.empty() ? nullptr : &translateUiText;
 			}
 			if (!im::translateWindowTitle) {
 				im::translateWindowTitle = [this](std::string_view title) {

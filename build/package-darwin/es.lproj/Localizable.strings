@@ -2,20 +2,238 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>  Mode: </key>
+	<string>  Modo: </string>
+	<key> [default]</key>
+	<string> [por defecto]</string>
+	<key> lines</key>
+	<string> líneas</string>
+	<key> sprites per line</key>
+	<string> sprites por línea</string>
+	<key>'Free window' is the icon box of openMSX: it can be moved and the icons can fade out.
+The others show all the enabled icons in a fixed bar at that side of the MSX screen: the window grows to make room for the bar, the MSX picture keeps its size. Right-click on the bar to open this window.</key>
+	<string>«Ventana libre» es la caja de iconos de openMSX: se puede mover y los iconos pueden desvanecerse.
+Las demás opciones ponen todos los iconos activados en una barra fija a ese lado de la pantalla del MSX: la ventana crece para hacer sitio a la barra y la imagen del MSX conserva su tamaño. Clic derecho en la barra para abrir esta ventana.</string>
+	<key>'end' smaller than 'begin'</key>
+	<string>«fin» es menor que «inicio»</string>
+	<key>(empty)</key>
+	<string>(vacío)</string>
+	<key>(none)</key>
+	<string>(ninguna)</string>
+	<key>(try to) Auto Run</key>
+	<string>Arranque automático (si se puede)</string>
+	<key>*busy*</key>
+	<string>*ocupado*</string>
+	<key>, read-only</key>
+	<string>, solo lectura</string>
+	<key>0 = no checkerboard</key>
+	<string>0 = sin damero</string>
+	<key>0: black, 1: white</key>
+	<string>0: negro, 1: blanco</string>
+	<key>1 level</key>
+	<string>1 nivel</string>
+	<key>16x16 sprites, V9938 order</key>
+	<string>Sprites de 16x16, orden del V9938</string>
+	<key>2 levels</key>
+	<string>2 niveles</string>
+	<key>8x8 patterns</key>
+	<string>Patrones de 8x8</string>
+	<key>8x8 patterns, transposed</key>
+	<string>Patrones de 8x8, traspuestos</string>
+	<key>&lt;empty&gt;</key>
+	<string>&lt;vacío&gt;</string>
+	<key>A list of substrings that must be part of the extension.
+
+For example: enter 'ko' to search for 'Konami' extensions. Then refine the search by appending '&lt;space&gt;sc' to find the 'Konami SCC' extension.</key>
+	<string>Lista de fragmentos que deben formar parte de la extensión.
+
+Por ejemplo: escribe 'ko' para buscar extensiones 'Konami'. Luego afina la búsqueda añadiendo '&lt;espacio&gt;sc' para encontrar la extensión 'Konami SCC'.</string>
+	<key>A list of substrings that must be part of the game name.
+
+For example: enter 'vamp' to search for 'Akumajyo Drakyula - Vampire Killer'.</key>
+	<string>Lista de fragmentos que deben formar parte del nombre del juego.
+
+Por ejemplo: escribe 'vamp' para buscar 'Akumajyo Drakyula - Vampire Killer'.</string>
+	<key>A list of substrings that must be part of the machine name.
+
+For example: enter 'pa' to search for 'Panasonic' machines. Then refine the search by appending '&lt;space&gt;st' to find the 'Panasonic FS-A1ST' machine.</key>
+	<string>Lista de fragmentos que deben formar parte del nombre de la máquina.
+
+Por ejemplo: escribe 'pa' para buscar máquinas 'Panasonic'. Luego afina la búsqueda añadiendo '&lt;espacio&gt;st' para encontrar la 'Panasonic FS-A1ST'.</string>
+	<key>Abort transfer</key>
+	<string>Cancela la transferencia</string>
+	<key>About Dear ImGui</key>
+	<string>Acerca de Dear ImGui</string>
 	<key>About openMSX</key>
 	<string>Acerca de openMSX</string>
 	<key>About openMSX (credits)</key>
 	<string>Acerca de openMSX (créditos)</string>
+	<key>Absolute VDP coordinates: x=</key>
+	<string>Coordenadas absolutas del VDP: x=</string>
+	<key>Absolute time since MSX boot</key>
+	<string>Tiempo absoluto desde el arranque del MSX</string>
+	<key>Access registers</key>
+	<string>Registros de acceso</string>
+	<key>Acoustic Bass</key>
+	<string>Bajo acústico</string>
+	<key>Action</key>
+	<string>Acción</string>
+	<key>Add</key>
+	<string>Añadir</string>
+	<key>Add bitmap viewer</key>
+	<string>Añadir visor de mapa de bits</string>
+	<key>Add hex editor</key>
+	<string>Añadir editor hexadecimal</string>
+	<key>Add to current bindings</key>
+	<string>Añadir a las asignaciones actuales</string>
+	<key>Address</key>
+	<string>Dirección</string>
+	<key>Address-mode:
+  Cursor: view the cursor position
+  Expression: continuously re-evaluate an expression and view that address
+
+Addresses can be entered as:
+  Decimal or hexadecimal values (e.g. 0x1234)
+  A calculation like 0x1234 + 7*22
+  The name of a label (e.g. CHPUT)
+  A Tcl expression (e.g. [reg hl] to follow the content of register HL)
+
+Right-click to configure this view.</key>
+	<string>Modo de dirección:
+  Cursor: muestra la posición del cursor
+  Expresión: evalúa una expresión continuamente y muestra esa dirección
+
+Las direcciones se pueden escribir como:
+  Valores decimales o hexadecimales (p. ej. 0x1234)
+  Un cálculo como 0x1234 + 7*22
+  El nombre de una etiqueta (p. ej. CHPUT)
+  Una expresión Tcl (p. ej. [reg hl] para seguir el contenido del registro HL)
+
+Clic derecho para configurar esta vista.</string>
+	<key>Advanced</key>
+	<string>Avanzado</string>
+	<key>Advanced (for debugging)</key>
+	<string>Avanzado (para depurar)</string>
+	<key>After some delay, fade-out icons that haven't changed status for a while.
+Note: by default some icons are configured to never fade-out.</key>
+	<string>Pasado un tiempo, se desvanecen los iconos que llevan un rato sin cambiar de estado.
+Nota: por defecto algunos iconos están configurados para no desvanecerse nunca.</string>
+	<key>All</key>
+	<string>Todo</string>
+	<key>All settings</key>
+	<string>Todos los ajustes</string>
+	<key>All symbols</key>
+	<string>Todos los símbolos</string>
+	<key>Allow move</key>
+	<string>Permitir mover</string>
+	<key>Apply</key>
+	<string>Aplicar</string>
+	<key>As close to the chips as possible: repeated notes, volume flutter, vibrato as pitch bend.</key>
+	<string>Lo más fiel posible a los chips: notas repetidas, oscilaciones de volumen, vibrato como pitch bend.</string>
+	<key>As visible in the ASCII view.</key>
+	<string>Como se ve en la vista ASCII.</string>
+	<key>At the start of the recording check if any stereo or any off-center-balanced mono sound devices are present.</key>
+	<string>Al empezar a grabar se comprueba si hay algún dispositivo de sonido estéreo o mono con el balance descentrado.</string>
+	<key>At zoom 1x the grid isn't shown for hi-res screen modes (e.g. screen 7)</key>
+	<string>Con zoom 1x la rejilla no se muestra en los modos de alta resolución (p. ej. screen 7)</string>
+	<key>Attack rate</key>
+	<string>Velocidad de ataque</string>
+	<key>Attenuation</key>
+	<string>Atenuación</string>
+	<key>Attrib</key>
+	<string>Atributos</string>
+	<key>Attribute table: 0x</key>
+	<string>Tabla de atributos: 0x</string>
+	<key>Audio</key>
+	<string>Audio</string>
 	<key>Audio Channel Viewer</key>
 	<string>Visor de canales de audio</string>
 	<key>Audio channel viewer</key>
 	<string>Visor de canales de sonido</string>
+	<key>Audio/Video...</key>
+	<string>Audio y vídeo…</string>
+	<key>Audio:</key>
+	<string>Audio:</string>
+	<key>Auto enable reverse</key>
+	<string>Activar el rebobinado automáticamente</string>
+	<key>Auto select all</key>
+	<string>Elegir todas automáticamente</string>
+	<key>Auto-detect</key>
+	<string>Detección automática</string>
+	<key>Auto-scroll so that the current emulation time remains visible (only if it was already visible)</key>
+	<string>Se desplaza solo para que el tiempo actual de la emulación siga a la vista (solo si ya lo estaba)</string>
+	<key>Automatically select all user defined traces. Including when more traces are created later.</key>
+	<string>Elige automáticamente todas las trazas definidas por el usuario, también las que se creen después.</string>
+	<key>Available machines:</key>
+	<string>Máquinas disponibles:</string>
+	<key>Background blink color: </key>
+	<string>Color de fondo del parpadeo: </string>
+	<key>Background color: </key>
+	<string>Color de fondo: </string>
+	<key>Background, visible through transparent pixels and pixels outside the debuggable.</key>
+	<string>Fondo, visible a través de los píxeles transparentes y de los que quedan fuera del depurable.</string>
+	<key>Backwards</key>
+	<string>Hacia atrás</string>
+	<key>Balance</key>
+	<string>Balance</string>
+	<key>Bass drum</key>
+	<string>Bombo</string>
+	<key>Beam color</key>
+	<string>Color del haz</string>
+	<key>Beam position</key>
+	<string>Posición del haz</string>
+	<key>Between markers</key>
+	<string>Entre marcadores</string>
+	<key>Big endian</key>
+	<string>Big endian</string>
+	<key>Big endian: the first byte is the most significant one.
+Little endian (Z80 data): the first byte is the least significant one.</key>
+	<string>Big endian: el primer byte es el más significativo.
+Little endian (datos del Z80): el primer byte es el menos significativo.</string>
+	<key>Binary</key>
+	<string>Binario</string>
+	<key>Bit order</key>
+	<string>Orden de los bits</string>
 	<key>Bitmap viewer</key>
 	<string>Visor de mapa de bits</string>
+	<key>Bits per item</key>
+	<string>Bits por elemento</string>
+	<key>Black</key>
+	<string>Negro</string>
+	<key>Black &amp; white</key>
+	<string>Blanco y negro</string>
+	<key>Blink: </key>
+	<string>Parpadeo: </string>
+	<key>Blue</key>
+	<string>Azul</string>
+	<key>Both</key>
+	<string>Ambos</string>
+	<key>Both 'begin' and 'end' are inclusive.
+You can enter an expression line '0x100 + 7' or '[reg HL]'.
+Right-click to enter the current cursor position.</key>
+	<string>Tanto «inicio» como «fin» están incluidos.
+Se puede escribir una expresión como '0x100 + 7' o '[reg HL]'.
+Clic derecho para poner la posición actual del cursor.</string>
+	<key>Bounding box</key>
+	<string>Caja delimitadora</string>
+	<key>Brand and model</key>
+	<string>Marca y modelo</string>
 	<key>Breakpoints</key>
 	<string>Puntos de ruptura</string>
+	<key>Brightness</key>
+	<string>Brillo</string>
 	<key>Bring All to Front</key>
 	<string>Traer todo al frente</string>
+	<key>Browse directory</key>
+	<string>Buscar directorio</string>
+	<key>Browse file</key>
+	<string>Buscar archivo</string>
+	<key>Builds an image with the files of a folder (a Nextor FAT16 partition, as big as the folder needs) and inserts it. It's a copy: reset the MSX to see it, and use the next option to get the changes back in the folder. See 'help sd_from_dir' in the console.</key>
+	<string>Crea una imagen con los archivos de una carpeta (una partición FAT16 de Nextor, tan grande como haga falta) y la inserta. Es una copia: reinicia el MSX para verla y usa la opción siguiente para llevar los cambios de vuelta a la carpeta. Ver 'help sd_from_dir' en la consola.</string>
+	<key>CDROM Drive</key>
+	<string>Unidad de CD-ROM</string>
+	<key>CDROM images</key>
+	<string>Imágenes de CD-ROM</string>
 	<key>CPU Flags</key>
 	<string>Indicadores de la CPU</string>
 	<key>CPU Registers</key>
@@ -24,20 +242,108 @@
 	<string>Banderas de la CPU</string>
 	<key>CPU registers</key>
 	<string>Registros de la CPU</string>
+	<key>Calibrate joystick axes</key>
+	<string>Calibrar los ejes del joystick</string>
 	<key>Calibrate joysticks</key>
 	<string>Calibrar joysticks</string>
 	<key>Cancel</key>
 	<string>Cancelar</string>
+	<key>Capture</key>
+	<string>Capturar</string>
+	<key>Capture Audio/Video</key>
+	<string>Capturar audio y vídeo</string>
+	<key>Capture MIDI (PSG)</key>
+	<string>Capturar MIDI (PSG)</string>
 	<key>Capture screenshot</key>
 	<string>Capturar pantalla</string>
+	<key>Carrier</key>
+	<string>Portadora</string>
 	<key>Cartridge Slot</key>
 	<string>Ranura de cartucho</string>
+	<key>Cartridge slots</key>
+	<string>Ranuras de cartucho</string>
 	<key>Cassette</key>
 	<string>Cinta</string>
+	<key>Change the order and properties of the icons (for advanced users).
+Right-click in a row to reorder, insert, delete that row.
+Right-click on an icon to remove it.</key>
+	<string>Cambia el orden y las propiedades de los iconos (para usuarios avanzados).
+Clic derecho en una fila para reordenarla, insertar otra o borrarla.
+Clic derecho en un icono para quitarlo.</string>
+	<key>Channels</key>
+	<string>Canales</string>
+	<key>Character set</key>
+	<string>Juego de caracteres</string>
 	<key>Cheat Finder</key>
 	<string>Buscador de trucos</string>
+	<key>Check this to set the setup you are saving as default setup: load this setup when starting up openMSX if no other setup is specified.</key>
+	<string>Marca esto para que la configuración que guardas sea la configuración por defecto: se carga al arrancar openMSX si no se indica otra.</string>
+	<key>Checkerboard</key>
+	<string>Damero</string>
+	<key>Checkerboard:</key>
+	<string>Damero:</string>
+	<key>Clarinet</key>
+	<string>Clarinete</string>
+	<key>Classic</key>
+	<string>Clásico</string>
+	<key>Clear</key>
+	<string>Vaciar</string>
+	<key>Clear all</key>
+	<string>Vaciar todo</string>
+	<key>Click values to edit, double-click EI/DI to toggle.
+Right-click to configure</key>
+	<string>Clic en un valor para editarlo, doble clic en EI/DI para cambiarlo.
+Clic derecho para configurar</string>
+	<key>Clipboard</key>
+	<string>Portapapeles</string>
 	<key>Close</key>
 	<string>Cerrar</string>
+	<key>ColecoVision controller</key>
+	<string>Mando de ColecoVision</string>
+	<key>Color</key>
+	<string>Color</string>
+	<key>Color </key>
+	<string>Color </string>
+	<key>Color 0 transparent: </key>
+	<string>Color 0 transparente: </string>
+	<key>Color mode</key>
+	<string>Modo de color</string>
+	<key>Color mode: </key>
+	<string>Modo de color: </string>
+	<key>Color register</key>
+	<string>Registro de color</string>
+	<key>Color registers</key>
+	<string>Registros de color</string>
+	<key>Color table: 0x</key>
+	<string>Tabla de colores: 0x</string>
+	<key>Color the area between the primary and secondary marker.</key>
+	<string>Colorea la zona entre el marcador primario y el secundario.</string>
+	<key>Color the areas where a specific trace is active.</key>
+	<string>Colorea las zonas en las que una traza concreta está activa.</string>
+	<key>Colorblind</key>
+	<string>Para daltónicos</string>
+	<key>Colors</key>
+	<string>Colores</string>
+	<key>Colors per line (hex):</key>
+	<string>Colores por línea (hex):</string>
+	<key>Columns</key>
+	<string>Columnas</string>
+	<key>Columns:</key>
+	<string>Columnas:</string>
+	<key>Command</key>
+	<string>Orden</string>
+	<key>Command registers</key>
+	<string>Registros de órdenes</string>
+	<key>Company</key>
+	<string>Compañía</string>
+	<key>Compare</key>
+	<string>Comparar</string>
+	<key>Condition</key>
+	<string>Condición</string>
+	<key>Conditions</key>
+	<string>Condiciones</string>
+	<key>Configure</key>
+	<string>Configurar</string>
 	<key>Configure Icons</key>
 	<string>Configurar iconos</string>
 	<key>Configure MSX Joysticks...</key>
@@ -48,8 +354,16 @@
 	<string>Configurar los mensajes…</string>
 	<key>Configure OSD Icons...</key>
 	<string>Configurar los iconos en pantalla…</string>
+	<key>Configure OSD icons</key>
+	<string>Configurar iconos OSD</string>
+	<key>Configure icons</key>
+	<string>Configurar iconos</string>
+	<key>Configure individual icons</key>
+	<string>Configurar cada icono</string>
 	<key>Configure messages</key>
 	<string>Configurar mensajes</string>
+	<key>Configure the fade-out speed.</key>
+	<string>Ajusta la velocidad del desvanecimiento.</string>
 	<key>Configure...</key>
 	<string>Configurar…</string>
 	<key>Confirm</key>
@@ -62,36 +376,182 @@
 	<string>¿Confirmar sobrescritura?</string>
 	<key>Confirm power cycle</key>
 	<string>Confirmar apagado y encendido</string>
+	<key>Connectors</key>
+	<string>Conectores</string>
 	<key>Console</key>
 	<string>Consola</string>
+	<key>Contrast</key>
+	<string>Contraste</string>
+	<key>Control / interrupt</key>
+	<string>Control / interrupciones</string>
+	<key>Control registers</key>
+	<string>Registros de control</string>
+	<key>Controls</key>
+	<string>Controles</string>
+	<key>Copies the files of the card to the folder it was made from. Files with the same name are overwritten.</key>
+	<string>Copia los archivos de la tarjeta a la carpeta de la que salió. Los archivos con el mismo nombre se sobrescriben.</string>
 	<key>Copy Screen Text</key>
 	<string>Copiar el texto de la pantalla</string>
+	<key>Copy color data to clipboard</key>
+	<string>Copiar datos de color al portapapeles</string>
+	<key>Copy instructions to clipboard</key>
+	<string>Copiar instrucciones al portapapeles</string>
+	<key>Copy list of non-working hardware to clipboard</key>
+	<string>Copiar al portapapeles la lista del hardware que no funciona</string>
+	<key>Copy pattern and color data to clipboard</key>
+	<string>Copiar datos de patrón y color al portapapeles</string>
+	<key>Copy pattern data to clipboard</key>
+	<string>Copiar datos del patrón al portapapeles</string>
+	<key>Copy screen text to clipboard</key>
+	<string>Copiar el texto de la pantalla al portapapeles</string>
+	<key>Copy sprite attribute data to clipboard</key>
+	<string>Copiar datos de atributos del sprite al portapapeles</string>
+	<key>Copy sprite data to clipboard</key>
+	<string>Copiar datos del sprite al portapapeles</string>
+	<key>Copy the card back to its folder</key>
+	<string>Copiar la tarjeta de vuelta a su carpeta</string>
+	<key>Country</key>
+	<string>País</string>
 	<key>Create</key>
 	<string>Crear</string>
+	<key>Create a new machine instance (next to the current machine). Later you can switch between the different instances (like different tabs in a web browser).</key>
+	<string>Crea una instancia de máquina nueva (junto a la actual). Después se puede cambiar entre las instancias (como las pestañas de un navegador).</string>
 	<key>Create new MSX directory</key>
 	<string>Crear directorio en el MSX</string>
+	<key>Create new directory</key>
+	<string>Crear directorio nuevo</string>
 	<key>Create new directory in:</key>
 	<string>Crear directorio en:</string>
+	<key>Create new disk image</key>
+	<string>Crear imagen de disco nueva</string>
+	<key>Create new file</key>
+	<string>Crear archivo nuevo</string>
 	<key>Create new host directory</key>
 	<string>Crear carpeta en el Mac</string>
+	<key>Current cartridge</key>
+	<string>Cartucho actual</string>
+	<key>Current disk</key>
+	<string>Disco actual</string>
+	<key>Current emulation time</key>
+	<string>Tiempo actual de la emulación</string>
+	<key>Current machine: </key>
+	<string>Máquina actual: </string>
+	<key>Current setup</key>
+	<string>Configuración actual</string>
+	<key>Current tape</key>
+	<string>Cinta actual</string>
+	<key>Current time</key>
+	<string>Tiempo actual</string>
+	<key>Cursor</key>
+	<string>Cursor</string>
+	<key>Custom</key>
+	<string>Personalizado</string>
+	<key>Custom palette</key>
+	<string>Paleta personalizada</string>
+	<key>Cycle Pen</key>
+	<string>Cambiar de pluma</string>
+	<key>DIN (German)</key>
+	<string>DIN (alemán)</string>
+	<key>Dark</key>
+	<string>Oscuro</string>
+	<key>Date/time</key>
+	<string>Fecha y hora</string>
 	<key>Dear ImGui User Guide</key>
+	<string>Guía de uso de Dear ImGui</string>
+	<key>Dear ImGui user guide</key>
 	<string>Guía de uso de Dear ImGui</string>
 	<key>Debugger</key>
 	<string>Depurador</string>
 	<key>Debugger tool bar</key>
 	<string>Barra del depurador</string>
+	<key>Debugger: run to a specific address</key>
+	<string>Depurador: ejecutar hasta una dirección</string>
+	<key>Debugger: step-back</key>
+	<string>Depurador: paso atrás</string>
+	<key>Debugger: step-in</key>
+	<string>Depurador: entrar (step-in)</string>
+	<key>Debugger: step-out</key>
+	<string>Depurador: salir (step-out)</string>
+	<key>Debugger: step-over</key>
+	<string>Depurador: pasar por encima (step-over)</string>
+	<key>Debugger: toggle break / continue</key>
+	<string>Depurador: parar / continuar</string>
+	<key>Debugger: toggle breakpoint at current address</key>
+	<string>Depurador: poner o quitar punto de ruptura en la dirección actual</string>
+	<key>Decay rate</key>
+	<string>Velocidad de caída</string>
+	<key>Decimal</key>
+	<string>Decimal</string>
+	<key>Default bindings...</key>
+	<string>Asignaciones por defecto…</string>
+	<key>Default value: </key>
+	<string>Valor por defecto: </string>
 	<key>Deflicker</key>
 	<string>Quitar parpadeo</string>
 	<key>Deinterlace</key>
 	<string>Desentrelazar</string>
+	<key>Delete</key>
+	<string>Borrar</string>
+	<key>Delete current row</key>
+	<string>Borrar esta fila</string>
+	<key>Delete instance</key>
+	<string>Borrar instancia</string>
+	<key>Destination (done)</key>
+	<string>Destino (hecho)</string>
+	<key>Destination (todo)</key>
+	<string>Destino (pendiente)</string>
+	<key>Detail</key>
+	<string>Detalle</string>
+	<key>Detect percussion</key>
+	<string>Detectar percusión</string>
+	<key>Device</key>
+	<string>Dispositivo</string>
+	<key>Dir</key>
+	<string>Sentido</string>
+	<key>Dir as disk:</key>
+	<string>Directorio como disco:</string>
+	<key>Direction</key>
+	<string>Sentido</string>
+	<key>Directory:</key>
+	<string>Directorio:</string>
+	<key>Disable sprites</key>
+	<string>Desactivar sprites</string>
+	<key>Disabled</key>
+	<string>Desactivado</string>
 	<key>Disassembly</key>
 	<string>Desensamblado</string>
 	<key>Disk Drive</key>
 	<string>Unidad de disco</string>
 	<key>Disk Manipulator</key>
 	<string>Gestor de discos</string>
+	<key>Disk drives</key>
+	<string>Unidades de disco</string>
+	<key>Disk image:</key>
+	<string>Imagen de disco:</string>
+	<key>Disk images</key>
+	<string>Imágenes de disco</string>
+	<key>Display deformation</key>
+	<string>Deformación de la imagen</string>
+	<key>Display mode: </key>
+	<string>Modo de pantalla: </string>
+	<key>Display page: </key>
+	<string>Página visible: </string>
+	<key>Display registers</key>
+	<string>Registros de pantalla</string>
+	<key>Distance between primary and secondary markers.</key>
+	<string>Distancia entre los marcadores primario y secundario.</string>
+	<key>Do not overwrite MSX files</key>
+	<string>No sobrescribe los archivos del MSX</string>
+	<key>Do not save.</key>
+	<string>No guardar.</string>
+	<key>Dock the menu bar in the main openMSX window.</key>
+	<string>Acopla la barra de menús en la ventana principal de openMSX.</string>
+	<key>Don't draw any overlay in the bitmap view</key>
+	<string>No dibuja ninguna superposición en la vista de mapa de bits</string>
 	<key>Double Size (x2)</key>
 	<string>Tamaño doble (x2)</string>
+	<key>Draw markers</key>
+	<string>Dibujar marcadores</string>
 	<key>Edit</key>
 	<string>Edición</string>
 	<key>Edit Shortcuts...</key>
@@ -100,18 +560,136 @@
 	<string>Editar atajo</string>
 	<key>Edit shortcuts</key>
 	<string>Editar atajos</string>
+	<key>Editor</key>
+	<string>Editor</string>
 	<key>Eject</key>
 	<string>Expulsar</string>
+	<key>Eject Paper</key>
+	<string>Expulsar papel</string>
+	<key>Eject tape</key>
+	<string>Expulsar la cinta</string>
+	<key>Electric Guitar</key>
+	<string>Guitarra eléctrica</string>
+	<key>Empty</key>
+	<string>Vacío</string>
+	<key>Emulate VDP command timing</key>
+	<string>Emular los tiempos de las órdenes del VDP</string>
+	<key>Emulation</key>
+	<string>Emulación</string>
+	<key>Enable</key>
+	<string>Activar</string>
+	<key>Enable or disable motor control. Disable in some rare cases where you don't want the motor of the player to be controlled by the MSX, e.g. for CD-Sequential.</key>
+	<string>Activa o desactiva el control del motor. Se desactiva en los pocos casos en que no interesa que el MSX controle el motor del reproductor, p. ej. con CD-Sequential.</string>
+	<key>Enable reverse/replay</key>
+	<string>Activar rebobinado y repetición</string>
+	<key>Enable this to help you keep the mouse cursor in the MSX window, e.g. when using drawing programs with mouse in windowed mode.</key>
+	<string>Actívalo para mantener el cursor del ratón dentro de la ventana del MSX, p. ej. con programas de dibujo con ratón en modo ventana.</string>
+	<key>Enable/disable reverse/replay right now, for the currently running machine</key>
+	<string>Activa o desactiva ahora mismo el rebobinado y la repetición en la máquina en marcha</string>
+	<key>Enabled</key>
+	<string>Activado</string>
+	<key>End address is included in the range.
+Leave empty for a single address.</key>
+	<string>La dirección final está incluida en el intervalo.
+Dejar vacío para una sola dirección.</string>
+	<key>Endianness</key>
+	<string>Orden de los bytes</string>
+	<key>Enforce VDP sprites-per-line limit</key>
+	<string>Respetar el límite de sprites por línea del VDP</string>
 	<key>English</key>
 	<string>Inglés</string>
+	<key>Enter name:</key>
+	<string>Escribe el nombre:</string>
+	<key>Envelope type</key>
+	<string>Tipo de envolvente</string>
 	<key>Error</key>
 	<string>Error</string>
+	<key>Error:</key>
+	<string>Error:</string>
+	<key>Events</key>
+	<string>Eventos</string>
+	<key>Example</key>
+	<string>Ejemplo</string>
+	<key>Examples</key>
+	<string>Ejemplos</string>
+	<key>Export</key>
+	<string>Exportar</string>
+	<key>Export as VCD ...</key>
+	<string>Exportar como VCD…</string>
+	<key>Export successful</key>
+	<string>Exportación correcta</string>
+	<key>Export to VCD</key>
+	<string>Exportar a VCD</string>
+	<key>Export to new disk image</key>
+	<string>Exportar a una imagen de disco nueva</string>
+	<key>Export...</key>
+	<string>Exportar…</string>
+	<key>Expression</key>
+	<string>Expresión</string>
+	<key>Extensions</key>
+	<string>Extensiones</string>
 	<key>FAQ</key>
 	<string>Preguntas frecuentes</string>
+	<key>Fade out</key>
+	<string>Desvanecer</string>
+	<key>Fade out menu bar</key>
+	<string>Desvanecer la barra de menús</string>
+	<key>Fade-out</key>
+	<string>Desvanecer</string>
+	<key>Fade-out delay</key>
+	<string>Espera antes de desvanecer</string>
+	<key>Fade-out duration</key>
+	<string>Duración del desvanecimiento</string>
+	<key>FadeOut color</key>
+	<string>Color del desvanecimiento</string>
+	<key>False-image</key>
+	<string>Imagen si falso</string>
 	<key>Fast Forward</key>
 	<string>Avance rápido</string>
+	<key>Feedback</key>
+	<string>Realimentación</string>
+	<key>Fewer, longer notes that are easier to edit: no repeated notes, no pitch bend, no notes shorter than 60 ms, arpeggios as chords.</key>
+	<string>Menos notas y más largas, más fáciles de editar: sin notas repetidas, sin pitch bend, sin notas de menos de 60 ms, arpegios como acordes.</string>
 	<key>File</key>
 	<string>Archivo</string>
+	<key>File:</key>
+	<string>Archivo:</string>
+	<key>File: </key>
+	<string>Archivo: </string>
+	<key>Filename</key>
+	<string>Nombre de archivo</string>
+	<key>Filename for new disk image</key>
+	<string>Nombre de archivo de la imagen de disco nueva</string>
+	<key>Firmware switch</key>
+	<string>Interruptor de firmware</string>
+	<key>First event</key>
+	<string>Primer evento</string>
+	<key>Fixed</key>
+	<string>Fijo</string>
+	<key>Fixed palette</key>
+	<string>Paleta fija</string>
+	<key>Flute</key>
+	<string>Flauta</string>
+	<key>Follow PC while running</key>
+	<string>Seguir al PC en marcha</string>
+	<key>Foreground blink color: </key>
+	<string>Color de primer plano del parpadeo: </string>
+	<key>Foreground color: </key>
+	<string>Color de primer plano: </string>
+	<key>Format</key>
+	<string>Formato</string>
+	<key>Formatted</key>
+	<string>Con formato</string>
+	<key>Formatting options per line</key>
+	<string>Opciones de formato por línea</string>
+	<key>Formatting options per value (multiple per line)</key>
+	<string>Opciones de formato por valor (varios por línea)</string>
+	<key>Forwards</key>
+	<string>Hacia delante</string>
+	<key>Freq [Hz]</key>
+	<string>Frec. [Hz]</string>
+	<key>Full</key>
+	<string>Completo</string>
 	<key>Full Screen</key>
 	<string>Pantalla completa</string>
 	<key>Full Speed</key>
@@ -120,38 +698,294 @@
 	<string>Velocidad máxima al cargar</string>
 	<key>Full Stretch</key>
 	<string>Estirar a toda la pantalla</string>
+	<key>Full screen</key>
+	<string>Pantalla completa</string>
+	<key>Gamma</key>
+	<string>Gamma</string>
+	<key>Global shortcuts react when any GUI window has focus.
+Local shortcuts only react when the specific GUI window has focus.
+</key>
+	<string>Los atajos globales responden con cualquier ventana de la interfaz activa.
+Los atajos locales solo responden cuando su ventana está activa.
+</string>
+	<key>Go full speed when loading</key>
+	<string>Ir a toda velocidad al cargar</string>
+	<key>Go to address in hex viewer</key>
+	<string>Ir a una dirección en el visor hexadecimal</string>
+	<key>Go to parent directory</key>
+	<string>Ir al directorio superior</string>
+	<key>Goto</key>
+	<string>Ir a</string>
+	<key>Goto next edge (positive or negative)</key>
+	<string>Ir al flanco siguiente (positivo o negativo)</string>
+	<key>Goto next negative edge</key>
+	<string>Ir al flanco negativo siguiente</string>
+	<key>Goto next positive edge</key>
+	<string>Ir al flanco positivo siguiente</string>
+	<key>Goto previous edge (positive or negative)</key>
+	<string>Ir al flanco anterior (positivo o negativo)</string>
+	<key>Goto previous negative edge</key>
+	<string>Ir al flanco negativo anterior</string>
+	<key>Goto previous positive edge</key>
+	<string>Ir al flanco positivo anterior</string>
 	<key>Grab Input</key>
 	<string>Capturar el ratón y el teclado</string>
+	<key>Grab input</key>
+	<string>Capturar la entrada</string>
+	<key>Graphic</key>
+	<string>Gráfico</string>
+	<key>Graphs</key>
+	<string>Gráficas</string>
+	<key>Grayscale</key>
+	<string>Escala de grises</string>
+	<key>Green</key>
+	<string>Verde</string>
+	<key>Grey out zeroes</key>
+	<string>Atenuar los ceros</string>
+	<key>Grid</key>
+	<string>Rejilla</string>
+	<key>Grid color</key>
+	<string>Color de la rejilla</string>
+	<key>Group</key>
+	<string>Grupo</string>
+	<key>Group grid</key>
+	<string>Rejilla de grupos</string>
+	<key>Guitar</key>
+	<string>Guitarra</string>
+	<key>Hard disk image cannot be switched while the MSX is powered on, so a power cycle is required.</key>
+	<string>La imagen de disco duro no se puede cambiar con el MSX encendido, así que hay que apagarlo y encenderlo.</string>
+	<key>Hard disk images</key>
+	<string>Imágenes de disco duro</string>
+	<key>Harpsichord</key>
+	<string>Clavecín</string>
 	<key>Help</key>
 	<string>Ayuda</string>
+	<key>Hexadecimal</key>
+	<string>Hexadecimal</string>
 	<key>Hide Others</key>
 	<string>Ocultar otros</string>
+	<key>Hide Title</key>
+	<string>Ocultar título</string>
+	<key>Hide non-working extensions</key>
+	<string>Ocultar las extensiones que no funcionan</string>
+	<key>Hide non-working machines</key>
+	<string>Ocultar las máquinas que no funcionan</string>
 	<key>Hide openMSX</key>
 	<string>Ocultar openMSX</string>
+	<key>Hide sprites</key>
+	<string>Ocultar sprites</string>
+	<key>Hide title</key>
+	<string>Ocultar título</string>
+	<key>High hat</key>
+	<string>Charles</string>
+	<key>Highlight</key>
+	<string>Resaltar</string>
+	<key>Highlight changes</key>
+	<string>Resaltar cambios</string>
+	<key>Highlight changes between breaks</key>
+	<string>Resaltar los cambios entre paradas</string>
+	<key>Horizontal scroll register</key>
+	<string>Registro de scroll horizontal</string>
+	<key>Horizontal stretch</key>
+	<string>Estirado horizontal</string>
+	<key>Horn</key>
+	<string>Trompa</string>
+	<key>Hue</key>
+	<string>Tono</string>
 	<key>I/O Ports</key>
 	<string>Puertos de E/S</string>
+	<key>I/O only</key>
+	<string>Solo E/S</string>
 	<key>I/O ports</key>
 	<string>Puertos de E/S</string>
+	<key>IPS patches</key>
+	<string>Parches IPS</string>
+	<key>IPS patches:</key>
+	<string>Parches IPS:</string>
+	<key>Ignore the content of the color table and instead use this value for everything.
+Could be useful to visualize the patterns when the color table has the same value for fg and bg.</key>
+	<string>Ignora el contenido de la tabla de colores y usa este valor para todo.
+Útil para ver los patrones cuando la tabla de colores tiene el mismo valor para tinta y fondo.</string>
+	<key>ImGui Demo Window</key>
+	<string>Ventana de demostración de ImGui</string>
+	<key>Image width: </key>
+	<string>Anchura de la imagen: </string>
+	<key>Include all rendering effect like scale-algorithm, horizontal-stretch, color effects, ...</key>
+	<string>Incluye todos los efectos: algoritmo de escalado, estirado horizontal, efectos de color…</string>
+	<key>Include non-MSX elements, e.g. the GUI</key>
+	<string>Incluye elementos que no son del MSX, p. ej. la interfaz</string>
+	<key>Index in the 16-color palette</key>
+	<string>Índice en la paleta de 16 colores</string>
+	<key>Index in the first 4 colors of the palette</key>
+	<string>Índice en los 4 primeros colores de la paleta</string>
+	<key>Indicates STOP status</key>
+	<string>Indica que está parada</string>
+	<key>Indicates the current position of the tape, but can be edited to change the position manual (like fast forward)</key>
+	<string>Indica la posición actual de la cinta; se puede editar para cambiarla a mano (como el avance rápido)</string>
+	<key>Info</key>
+	<string>Info</string>
+	<key>Info:</key>
+	<string>Información:</string>
+	<key>Input</key>
+	<string>Entrada</string>
+	<key>Insert</key>
+	<string>Insertar</string>
+	<key>Insert CDROM image...</key>
+	<string>Insertar imagen de CD-ROM…</string>
+	<key>Insert LaserDisc image...</key>
+	<string>Insertar imagen de LaserDisc…</string>
+	<key>Insert ROM</key>
+	<string>Insertar ROM</string>
 	<key>Insert a cartridge</key>
 	<string>Insertar un cartucho</string>
 	<key>Insert a cassette</key>
 	<string>Insertar una cinta</string>
 	<key>Insert a disk</key>
 	<string>Insertar un disco</string>
+	<key>Insert disk image</key>
+	<string>Insertar imagen de disco</string>
+	<key>Insert new row</key>
+	<string>Insertar fila nueva</string>
 	<key>Insert...</key>
 	<string>Insertar…</string>
+	<key>Instances:</key>
+	<string>Instancias:</string>
+	<key>Instrument</key>
+	<string>Instrumento</string>
+	<key>Instrument settings</key>
+	<string>Ajustes de instrumento</string>
+	<key>International</key>
+	<string>Internacional</string>
+	<key>JoyMega controller</key>
+	<string>Mando JoyMega</string>
+	<key>Joystick</key>
+	<string>Joystick</string>
+	<key>Key</key>
+	<string>Tecla</string>
+	<key>Keyboard</key>
+	<string>Teclado</string>
+	<key>Keyboard mapping mode</key>
+	<string>Modo de asignación del teclado</string>
+	<key>LS120 Drive</key>
+	<string>Unidad LS120</string>
+	<key>LSB first</key>
+	<string>LSB primero</string>
+	<key>Label</key>
+	<string>Etiqueta</string>
+	<key>LaserDisc Player</key>
+	<string>Reproductor de LaserDisc</string>
+	<key>LaserDisc images</key>
+	<string>Imágenes de LaserDisc</string>
+	<key>Last command </key>
+	<string>Última orden </string>
+	<key>Last event</key>
+	<string>Último evento</string>
+	<key>Layer </key>
+	<string>Capa </string>
+	<key>Layer A</key>
+	<string>Capa A</string>
+	<key>Layer B</key>
+	<string>Capa B</string>
+	<key>Layout</key>
+	<string>Disposición</string>
+	<key>Light</key>
+	<string>Claro</string>
+	<key>Line</key>
+	<string>Línea</string>
+	<key>Line IRQ</key>
+	<string>IRQ de línea</string>
+	<key>Line color</key>
+	<string>Color de línea</string>
+	<key>Line counter</key>
+	<string>Contador de líneas</string>
+	<key>Link BC</key>
+	<string>Seguir BC</string>
+	<key>Link DE</key>
+	<string>Seguir DE</string>
+	<key>Link HL</key>
+	<string>Seguir HL</string>
+	<key>Link IX</key>
+	<string>Seguir IX</string>
+	<key>Link IY</key>
+	<string>Seguir IY</string>
+	<key>Little endian</key>
+	<string>Little endian</string>
+	<key>Load</key>
+	<string>Cargar</string>
 	<key>Load State...</key>
 	<string>Cargar estado…</string>
+	<key>Load a machine</key>
+	<string>Cargar una máquina</string>
 	<key>Load a saved state</key>
 	<string>Cargar un estado guardado</string>
+	<key>Load a setup</key>
+	<string>Cargar una configuración</string>
+	<key>Load example settings</key>
+	<string>Cargar ajustes de ejemplo</string>
+	<key>Load from file</key>
+	<string>Cargar de archivo</string>
+	<key>Load replay</key>
+	<string>Cargar repetición</string>
+	<key>Load setup</key>
+	<string>Cargar configuración</string>
+	<key>Load state</key>
+	<string>Cargar estado</string>
+	<key>Load symbol file...</key>
+	<string>Cargar archivo de símbolos…</string>
+	<key>Log window</key>
+	<string>Ventana de registro</string>
+	<key>Look and feel</key>
+	<string>Aspecto</string>
+	<key>Low byte of 16-bit words</key>
+	<string>Byte bajo de palabras de 16 bits</string>
+	<key>MSB first</key>
+	<string>MSB primero</string>
 	<key>MSX Music Viewer</key>
 	<string>Visor de MSX-MUSIC</string>
+	<key>MSX Plotter</key>
+	<string>Plotter MSX</string>
+	<key>MSX boot</key>
+	<string>Arranque del MSX</string>
+	<key>MSX coordinates: x=</key>
+	<string>Coordenadas del MSX: x=</string>
+	<key>MSX devices</key>
+	<string>Dispositivos MSX</string>
+	<key>MSX joystick</key>
+	<string>Joystick MSX</string>
 	<key>MSX-Music Viewer</key>
 	<string>Visor de MSX-Music</string>
+	<key>MSX-Music viewer</key>
+	<string>Visor de MSX-MUSIC</string>
 	<key>Mac Look in Tool Windows</key>
 	<string>Aspecto de Mac en las ventanas de herramientas</string>
 	<key>Machine</key>
 	<string>Máquina</string>
+	<key>Machine time: </key>
+	<string>Tiempo de la máquina: </string>
+	<key>Machine type: </key>
+	<string>Tipo de máquina: </string>
+	<key>Machines</key>
+	<string>Máquinas</string>
+	<key>Manual</key>
+	<string>Manual</string>
+	<key>Manual override</key>
+	<string>Forzar a mano</string>
+	<key>Manual select</key>
+	<string>Elegir a mano</string>
+	<key>Manufacturer</key>
+	<string>Fabricante</string>
+	<key>Mapper</key>
+	<string>Mapeador</string>
+	<key>Markers</key>
+	<string>Marcadores</string>
+	<key>Master volume</key>
+	<string>Volumen general</string>
+	<key>Max 16 sprites per line</key>
+	<string>Máx. 16 sprites por línea</string>
+	<key>Maximum frame-skip</key>
+	<string>Salto de fotogramas máximo</string>
+	<key>Media</key>
+	<string>Medios</string>
 	<key>Memory</key>
 	<string>Memoria</string>
 	<key>Menu Language</key>
@@ -164,24 +998,230 @@
 	<string>Registro de mensajes</string>
 	<key>Minimize</key>
 	<string>Minimizar</string>
+	<key>Minimum frame-skip</key>
+	<string>Salto de fotogramas mínimo</string>
+	<key>Misc</key>
+	<string>Varios</string>
+	<key>Mode register 0</key>
+	<string>Registro de modo 0</string>
+	<key>Mode register 1</key>
+	<string>Registro de modo 1</string>
+	<key>Mode registers</key>
+	<string>Registros de modo</string>
+	<key>Modified</key>
+	<string>Modificado</string>
+	<key>Modulator</key>
+	<string>Moduladora</string>
+	<key>Monitor type</key>
+	<string>Tipo de monitor</string>
+	<key>Mono</key>
+	<string>Mono</string>
+	<key>Monospace</key>
+	<string>Monoespaciada</string>
 	<key>More Options...</key>
 	<string>Más opciones…</string>
+	<key>More info</key>
+	<string>Más información</string>
+	<key>Motor control enabled</key>
+	<string>Control del motor activado</string>
+	<key>Move backwards</key>
+	<string>Atrasar</string>
+	<key>Move forwards</key>
+	<string>Adelantar</string>
+	<key>Move primary marker to</key>
+	<string>Mover el marcador primario a</string>
+	<key>Move secondary marker to</key>
+	<string>Mover el marcador secundario a</string>
+	<key>Move to back</key>
+	<string>Llevar al final</string>
+	<key>Move to front</key>
+	<string>Traer al principio</string>
+	<key>Multiplier</key>
+	<string>Multiplicador</string>
+	<key>Must be an even number of hex digits, optionally separated by spaces</key>
+	<string>Debe ser un número par de dígitos hexadecimales, separados o no por espacios</string>
+	<key>Must be at least 1</key>
+	<string>Debe ser 1 como mínimo</string>
 	<key>Mute</key>
 	<string>Silenciar</string>
+	<key>Mute tape audio</key>
+	<string>Silenciar el sonido de la cinta</string>
+	<key>NTSC frames (59.92Hz)</key>
+	<string>fotogramas NTSC (59,92 Hz)</string>
+	<key>Name</key>
+	<string>Nombre</string>
+	<key>Name Table</key>
+	<string>Tabla de nombres</string>
+	<key>Name address: 0x</key>
+	<string>Dirección del nombre: 0x</string>
+	<key>Name table overlay</key>
+	<string>Superposición de la tabla de nombres</string>
+	<key>Name table: 0x</key>
+	<string>Tabla de nombres: 0x</string>
+	<key>Navigation</key>
+	<string>Navegación</string>
+	<key>New MSX directory</key>
+	<string>Nuevo directorio en el MSX</string>
+	<key>New host directory</key>
+	<string>Nueva carpeta en el ordenador</string>
+	<key>New machine instance</key>
+	<string>Nueva instancia de máquina</string>
 	<key>New name for:</key>
 	<string>Nombre nuevo para:</string>
+	<key>New value</key>
+	<string>Valor nuevo</string>
+	<key>Next VBLANK-IRQ position (future)</key>
+	<string>Posición de la próxima IRQ de VBLANK (futuro)</string>
+	<key>Next edge</key>
+	<string>Flanco siguiente</string>
+	<key>Next line-IRQ position (future)</key>
+	<string>Posición de la próxima IRQ de línea (futuro)</string>
+	<key>Next negative edge</key>
+	<string>Flanco negativo siguiente</string>
+	<key>Next positive edge</key>
+	<string>Flanco positivo siguiente</string>
+	<key>No (valid) disk inserted</key>
+	<string>No hay disco (válido) insertado</string>
+	<key>No MSX-Music devices currently present in the system.</key>
+	<string>Ahora mismo no hay ningún dispositivo MSX-MUSIC en el sistema.</string>
+	<key>No SCC devices currently present in the system.</key>
+	<string>Ahora mismo no hay ningún dispositivo SCC en el sistema.</string>
+	<key>No cartridge inserted</key>
+	<string>No hay cartucho insertado</string>
+	<key>No cartridge slots present</key>
+	<string>No hay ranuras de cartucho</string>
+	<key>No cassette port present</key>
+	<string>No hay puerto de casete</string>
+	<key>No disk drives present</key>
+	<string>No hay unidades de disco</string>
+	<key>No disk inserted</key>
+	<string>No hay disco insertado</string>
+	<key>No machine present.</key>
+	<string>No hay ninguna máquina.</string>
+	<key>No machine running.</key>
+	<string>No hay ninguna máquina en marcha.</string>
+	<key>No partitions (floppy disk)</key>
+	<string>Sin particiones (disquete)</string>
+	<key>No preview available...</key>
+	<string>No hay vista previa…</string>
+	<key>No sprites in this screen mode</key>
+	<string>No hay sprites en este modo de pantalla</string>
+	<key>No symbol for this address defined</key>
+	<string>No hay símbolo definido para esta dirección</string>
+	<key>No tape inserted</key>
+	<string>No hay cinta insertada</string>
+	<key>No tiling</key>
+	<string>Sin mosaico</string>
+	<key>No tiling: one rectangle of pixels.
+1 level: pixels form tiles, tiles form a sheet.
+2 levels: pixels form tiles, tiles form groups, groups form a sheet.</key>
+	<string>Sin mosaico: un rectángulo de píxeles.
+1 nivel: los píxeles forman patrones y los patrones una hoja.
+2 niveles: los píxeles forman patrones, los patrones grupos y los grupos una hoja.</string>
+	<key>No traces selected</key>
+	<string>No hay trazas elegidas</string>
+	<key>None</key>
+	<string>Ninguno</string>
+	<key>Normal</key>
+	<string>Normal</string>
 	<key>Normal Size (x1)</key>
 	<string>Tamaño normal (x1)</string>
+	<key>Not found</key>
+	<string>No encontrado</string>
+	<key>Note</key>
+	<string>Nota</string>
+	<key>Note </key>
+	<string>Nota </string>
+	<key>Note that some extensions are I/O only and will not occupy any cartridge slot when inserted. These can only be removed via the 'Media &gt; Extensions &gt; Remove' menu. To insert (non I/O-only) extensions in a specific slot, use the 'Media &gt; Cartridge Slot' menu.</key>
+	<string>Algunas extensiones son solo de E/S y no ocupan ranura de cartucho al insertarlas. Solo se pueden quitar con el menú «Medios &gt; Extensiones &gt; Quitar». Para insertar extensiones (que no sean solo de E/S) en una ranura concreta, usa el menú «Medios &gt; Ranura de cartucho».</string>
+	<key>Note: screen must be re-rendered for this, so emulation must be (briefly) unpaused before the screenshot can be taken</key>
+	<string>Nota: hay que volver a dibujar la pantalla, así que la emulación debe salir (un momento) de la pausa antes de hacer la captura</string>
+	<key>Nothing to preview...</key>
+	<string>Nada que previsualizar…</string>
 	<key>OK</key>
 	<string>Aceptar</string>
+	<key>Oboe</key>
+	<string>Oboe</string>
+	<key>Offset</key>
+	<string>Desplazamiento</string>
+	<key>Offsets can be entered as:
+  Decimal or hexadecimal values (e.g. 0x1234)
+  A calculation like 0x1234 + 7*22
+  The name of a label (e.g. CHPUT)
+  A Tcl expression (e.g. [reg hl] to follow the content of register HL)
+
+The offset is re-evaluated every frame.</key>
+	<string>El desplazamiento se puede escribir como:
+  Valores decimales o hexadecimales (p. ej. 0x1234)
+  Un cálculo como 0x1234 + 7*22
+  El nombre de una etiqueta (p. ej. CHPUT)
+  Una expresión Tcl (p. ej. [reg hl] para seguir el contenido del registro HL)
+
+El desplazamiento se vuelve a evaluar en cada fotograma.</string>
+	<key>On all sprites</key>
+	<string>En todos los sprites</string>
+	<key>On hovered sprites</key>
+	<string>En los sprites bajo el cursor</string>
+	<key>On-screen message</key>
+	<string>Mensaje en pantalla</string>
+	<key>Once</key>
+	<string>Una vez</string>
+	<key>One bit per byte</key>
+	<string>Un bit por byte</string>
+	<key>One of the other sizes is selected based on the current MSX screen mode, e.g. for a 512 x 212 mode, the 640 x 480 option will be used</key>
+	<string>Se elige uno de los otros tamaños según el modo de pantalla del MSX; p. ej. para un modo de 512 x 212 se usa la opción de 640 x 480</string>
+	<key>Only show overlay for VDP block command that is currently executing</key>
+	<string>Solo muestra la superposición de la orden de bloque del VDP que se está ejecutando</string>
+	<key>Only the machine itself, without anything in it.</key>
+	<string>Solo la máquina, sin nada dentro.</string>
+	<key>Open MIDI folder</key>
+	<string>Abrir la carpeta de MIDI</string>
 	<key>Open a cartridge, disk, cassette or other file</key>
 	<string>Abrir un cartucho, disco, cinta u otro archivo</string>
+	<key>Open hex editor at this pixel</key>
+	<string>Abrir el editor hexadecimal en este píxel</string>
+	<key>Open palette editor</key>
+	<string>Abrir el editor de paleta</string>
+	<key>Open recordings folder</key>
+	<string>Abrir la carpeta de grabaciones</string>
+	<key>Open replays folder</key>
+	<string>Abrir la carpeta de repeticiones</string>
+	<key>Open savestates folder</key>
+	<string>Abrir la carpeta de estados guardados</string>
+	<key>Open screenshots folder</key>
+	<string>Abrir la carpeta de capturas</string>
+	<key>Open system wide system ROMs folder</key>
+	<string>Abrir la carpeta de ROM del sistema general</string>
+	<key>Open user system ROMs folder</key>
+	<string>Abrir la carpeta de ROM del sistema del usuario</string>
 	<key>Open...</key>
 	<string>Abrir…</string>
+	<key>Organ</key>
+	<string>Órgano</string>
+	<key>Output</key>
+	<string>Salida</string>
+	<key>Output N columns of comma-separated values.</key>
+	<string>Escribe N columnas de valores separados por comas.</string>
+	<key>Output a prefix at the start of each line.
+For example 'db ', note the space after 'db'.</key>
+	<string>Escribe un prefijo al principio de cada línea.
+Por ejemplo 'db ', con el espacio después de 'db'.</string>
+	<key>Output a suffix at the end of each line.
+This might be useful if you want a trailing comma.</key>
+	<string>Escribe un sufijo al final de cada línea.
+Útil si se quiere una coma final.</string>
+	<key>Overlay colors</key>
+	<string>Colores de la superposición</string>
+	<key>Override color table</key>
+	<string>Ignorar la tabla de colores</string>
+	<key>Overview</key>
+	<string>Resumen</string>
 	<key>Overwrite</key>
 	<string>Sobrescribir</string>
 	<key>Overwrite MIDI file '%@'?</key>
 	<string>¿Sobrescribir el archivo MIDI «%@»?</string>
+	<key>Overwrite MSX files</key>
+	<string>Sobrescribe los archivos del MSX</string>
 	<key>Overwrite recording with name '%@'?</key>
 	<string>¿Sobrescribir la grabación «%@»?</string>
 	<key>Overwrite replay with name '%@'?</key>
@@ -194,24 +1234,130 @@
 	<string>¿Sobrescribir la configuración «%@»?</string>
 	<key>PAL TV Proportions</key>
 	<string>Proporción de televisor PAL</string>
+	<key>PAL frames (50.16Hz)</key>
+	<string>fotogramas PAL (50,16 Hz)</string>
+	<key>PSG enable-channel status</key>
+	<string>estado de activación de canales del PSG</string>
+	<key>Page</key>
+	<string>Página</string>
+	<key>Palette</key>
+	<string>Paleta</string>
+	<key>Palette </key>
+	<string>Paleta </string>
+	<key>Palette A: </key>
+	<string>Paleta A: </string>
+	<key>Palette B: </key>
+	<string>Paleta B: </string>
 	<key>Palette Editor</key>
 	<string>Editor de paleta</string>
 	<key>Palette editor</key>
 	<string>Editor de paleta</string>
+	<key>Partitioned HD image</key>
+	<string>Imagen de disco duro con particiones</string>
+	<key>Paste clipboard into MSX</key>
+	<string>Pegar el portapapeles en el MSX</string>
 	<key>Paste into the MSX</key>
 	<string>Pegar en el MSX</string>
+	<key>Pattern</key>
+	<string>Patrón</string>
+	<key>Pattern Table</key>
+	<string>Tabla de patrones</string>
+	<key>Pattern address: 0x</key>
+	<string>Dirección del patrón: 0x</string>
+	<key>Pattern palette</key>
+	<string>Paleta de patrones</string>
+	<key>Pattern table: 0x</key>
+	<string>Tabla de patrones: 0x</string>
+	<key>Pattern: </key>
+	<string>Patrón: </string>
+	<key>Patterns and sprites</key>
+	<string>Patrones y sprites</string>
 	<key>Pause</key>
 	<string>Pausa</string>
+	<key>Pen thickness</key>
+	<string>Grosor de la pluma</string>
+	<key>Pen: </key>
+	<string>Pluma: </string>
+	<key>Piano</key>
+	<string>Piano</string>
+	<key>Pitch estimation</key>
+	<string>Estimación del tono</string>
+	<key>Pixel</key>
+	<string>Píxel</string>
+	<key>Pixel grid</key>
+	<string>Rejilla de píxeles</string>
+	<key>Place via left-mouse-click in the 'Raster Beam Viewer' screen area.</key>
+	<string>Se pone con clic izquierdo en la zona de pantalla del «Visor del haz de barrido».</string>
+	<key>Place via left-mouse-click on the graph.</key>
+	<string>Se pone con clic izquierdo en la gráfica.</string>
+	<key>Place via shift-left-mouse-click in the 'Raster Beam Viewer' screen area.</key>
+	<string>Se pone con mayúsculas + clic izquierdo en la zona de pantalla del «Visor del haz de barrido».</string>
+	<key>Place via shift-left-mouse-click on the graph.</key>
+	<string>Se pone con mayúsculas + clic izquierdo en la gráfica.</string>
 	<key>Plotter Viewer</key>
 	<string>Visor del plotter</string>
+	<key>Plotter has no paper.</key>
+	<string>El plotter no tiene papel.</string>
+	<key>Plotter not plugged in.</key>
+	<string>El plotter no está conectado.</string>
 	<key>Plotter viewer</key>
 	<string>Visor del plotter</string>
+	<key>Ports</key>
+	<string>Puertos</string>
+	<key>Position</key>
+	<string>Posición</string>
+	<key>Position of the raster beam, expressed in MSX coordinates.
+Left/top border have negative x/y-coordinates.
+Only practically useful when emulation is paused.</key>
+	<string>Posición del haz de barrido, en coordenadas del MSX.
+Los bordes izquierdo y superior tienen coordenadas x/y negativas.
+Solo es útil en la práctica con la emulación en pausa.</string>
 	<key>Power</key>
 	<string>Encendido</string>
+	<key>Prefix:</key>
+	<string>Prefijo:</string>
 	<key>Preserve</key>
 	<string>Conservar</string>
+	<key>Press to copy current cartridge to 'Select new cartridge' section.</key>
+	<string>Pulsa para copiar el cartucho actual a la sección «Elegir cartucho nuevo».</string>
+	<key>Press to copy current disk to 'Select new disk' section.</key>
+	<string>Pulsa para copiar el disco actual a la sección «Elegir disco nuevo».</string>
+	<key>Preview as:</key>
+	<string>Vista previa como:</string>
+	<key>Previous</key>
+	<string>Anterior</string>
+	<key>Previous edge</key>
+	<string>Flanco anterior</string>
+	<key>Previous negative edge</key>
+	<string>Flanco negativo anterior</string>
+	<key>Previous positive edge</key>
+	<string>Flanco positivo anterior</string>
+	<key>Primary</key>
+	<string>Primario</string>
+	<key>Primary marker</key>
+	<string>Marcador primario</string>
+	<key>Primary marker (green). Place via left-mouse-click on the graph.</key>
+	<string>Marcador primario (verde). Se pone con clic izquierdo en la gráfica.</string>
 	<key>Probe/Trace Viewer</key>
 	<string>Visor de sondas y trazas</string>
+	<key>Probe/Trace viewer</key>
+	<string>Visor de sondas y trazas</string>
+	<key>Probes</key>
+	<string>Sondas</string>
+	<key>Probes / traces</key>
+	<string>Sondas / trazas</string>
+	<key>Probes and Traces</key>
+	<string>Sondas y trazas</string>
+	<key>Probes are provided by openMSX (builtin). The available probes depend on the selected MSX machine and extensions.
+Some probes generate A LOT of data, therefor there's no option to automatically enable all.</key>
+	<string>Las sondas las proporciona openMSX (integradas). Las disponibles dependen de la máquina MSX y de las extensiones elegidas.
+Algunas sondas generan MUCHÍSIMOS datos, por eso no hay opción de activarlas todas automáticamente.</string>
+	<key>Produce binary (unformatted) output</key>
+	<string>Genera salida binaria (sin formato)</string>
+	<key>Produce formatted ASCII output</key>
+	<string>Genera salida ASCII con formato</string>
+	<key>Product code</key>
+	<string>Código de producto</string>
 	<key>Quadruple Size (x4)</key>
 	<string>Tamaño cuádruple (x4)</string>
 	<key>Quick Load State</key>
@@ -220,124 +1366,734 @@
 	<string>Guardar estado rápido</string>
 	<key>Quick Setup Editor</key>
 	<string>Editor de configuraciones rápidas</string>
+	<key>Quick load state</key>
+	<string>Carga rápida de estado</string>
+	<key>Quick save state</key>
+	<string>Guardado rápido de estado</string>
+	<key>Quick setup editor</key>
+	<string>Editor de configuraciones rápidas</string>
 	<key>Quit openMSX</key>
 	<string>Salir de openMSX</string>
+	<key>R#32-54 are write-only; the values are read back from the command engine.</key>
+	<string>R#32-54 son de solo escritura; los valores se leen del motor de órdenes.</string>
+	<key>RAM disk</key>
+	<string>Disco RAM</string>
+	<key>RAM size</key>
+	<string>Tamaño de la RAM</string>
+	<key>ROM image</key>
+	<string>Imagen de ROM</string>
+	<key>ROM images</key>
+	<string>Imágenes de ROM</string>
+	<key>ROM not present in software database</key>
+	<string>La ROM no está en la base de datos de software</string>
+	<key>Range</key>
+	<string>Intervalo</string>
 	<key>Raster Beam Viewer</key>
 	<string>Visor del haz de barrido</string>
 	<key>Raster beam - configure traces</key>
 	<string>Haz de barrido: configurar trazas</string>
+	<key>Raster beam position (now)</key>
+	<string>Posición del haz de barrido (ahora)</string>
 	<key>Raster beam viewer</key>
 	<string>Visor del haz de barrido</string>
+	<key>Raw</key>
+	<string>En bruto</string>
+	<key>Raw MSX image</key>
+	<string>Imagen del MSX en bruto</string>
+	<key>Recent</key>
+	<string>Recientes</string>
+	<key>Recent machines</key>
+	<string>Máquinas recientes</string>
+	<key>Recently used</key>
+	<string>Usadas recientemente</string>
 	<key>Record</key>
 	<string>Grabar</string>
 	<key>Record Audio/Video...</key>
 	<string>Grabar audio y vídeo…</string>
 	<key>Record MIDI</key>
 	<string>Grabar MIDI</string>
+	<key>Record the PSG sound chip as a Standard MIDI File (one track per channel).</key>
+	<string>Graba el chip de sonido PSG como archivo MIDI estándar (una pista por canal).</string>
+	<key>Red</key>
+	<string>Rojo</string>
+	<key>Refresh directory listing</key>
+	<string>Actualizar la lista del directorio</string>
+	<key>Region</key>
+	<string>Región</string>
+	<key>Registers</key>
+	<string>Registros</string>
+	<key>Relative to current emulation time</key>
+	<string>Relativo al tiempo actual de la emulación</string>
+	<key>Relative to primary marker</key>
+	<string>Relativo al marcador primario</string>
+	<key>Relative to secondary marker</key>
+	<string>Relativo al marcador secundario</string>
+	<key>Release rate</key>
+	<string>Velocidad de relajación</string>
+	<key>Reload</key>
+	<string>Recargar</string>
+	<key>Reload all</key>
+	<string>Recargar todos</string>
+	<key>Reload on startup</key>
+	<string>Recargar al arrancar</string>
+	<key>Remark</key>
+	<string>Observaciones</string>
+	<key>Remove</key>
+	<string>Quitar</string>
+	<key>Remove all</key>
+	<string>Quitar todos</string>
+	<key>Remove all log messages</key>
+	<string>Quitar todos los mensajes del registro</string>
+	<key>Remove image</key>
+	<string>Quitar imagen</string>
 	<key>Rename</key>
 	<string>Renombrar</string>
+	<key>Rename...</key>
+	<string>Renombrar…</string>
+	<key>Rendered image</key>
+	<string>Imagen dibujada</string>
+	<key>Rendered sprites</key>
+	<string>Sprites dibujados</string>
+	<key>Rendering accuracy</key>
+	<string>Precisión del dibujado</string>
+	<key>Replace color 0: </key>
+	<string>Sustituir el color 0: </string>
+	<key>Replace current bindings</key>
+	<string>Sustituir las asignaciones actuales</string>
+	<key>Replace current machine</key>
+	<string>Sustituir la máquina actual</string>
+	<key>Replace the current machine with the selected machine. Alternatively you can also double click in the list above (in addition that also closes this window).</key>
+	<string>Sustituye la máquina actual por la elegida. También vale el doble clic en la lista de arriba (que además cierra esta ventana).</string>
+	<key>Replace the current with the selected machine.</key>
+	<string>Sustituye la máquina actual por la elegida.</string>
+	<key>Required: only the outermost height can be auto</key>
+	<string>Obligatorio: solo la altura más externa puede ser automática</string>
+	<key>Requires 'reverse' to be enabled. Enable via 'Save state &gt; Reverse/replay settings &gt; Enable reverse/replay'</key>
+	<string>Requiere el rebobinado activado. Se activa en «Guardar estado &gt; Ajustes de rebobinado y repetición &gt; Activar rebobinado y repetición»</string>
+	<key>Rerun test</key>
+	<string>Repetir la prueba</string>
+	<key>Resampler</key>
+	<string>Remuestreador</string>
 	<key>Reset</key>
 	<string>Reiniciar</string>
+	<key>Reset MSX on changes</key>
+	<string>Reiniciar el MSX con los cambios</string>
+	<key>Reset MSX on inserting ROM</key>
+	<string>Reiniciar el MSX al insertar una ROM</string>
+	<key>Reset to default</key>
+	<string>Restablecer el valor por defecto</string>
+	<key>Restart search</key>
+	<string>Reiniciar búsqueda</string>
+	<key>Restore default</key>
+	<string>Restaurar valores por defecto</string>
+	<key>Restore layout</key>
+	<string>Restaurar disposición</string>
+	<key>Results: 1 remaining location</key>
+	<string>Resultado: queda 1 posición</string>
+	<key>Results: no remaining locations</key>
+	<string>Resultado: no queda ninguna posición</string>
 	<key>Reverse Bar</key>
 	<string>Barra de rebobinado</string>
+	<key>Reverse bar</key>
+	<string>Barra de rebobinado</string>
+	<key>Reverse emulation to here</key>
+	<string>Rebobinar la emulación hasta aquí</string>
+	<key>Reverse/replay settings</key>
+	<string>Ajustes de rebobinado y repetición</string>
 	<key>Rewind</key>
 	<string>Rebobinar</string>
+	<key>Rewind tape</key>
+	<string>Rebobinar la cinta</string>
+	<key>Rewind/forward emulation till this position in the timeline.
+Note: during replay NO new trace information is collected.</key>
+	<string>Rebobina o avanza la emulación hasta esta posición de la línea de tiempo.
+Nota: durante la repetición NO se recoge información de trazas nueva.</string>
+	<key>Rhythm</key>
+	<string>Ritmo</string>
+	<key>Right-click column header to (un)hide columns.
+Drag to reorder or resize columns.</key>
+	<string>Clic derecho en la cabecera para mostrar u ocultar columnas.
+Arrastra para reordenar o cambiar el ancho de las columnas.</string>
+	<key>Right-click to select commonly used values</key>
+	<string>Clic derecho para elegir valores habituales</string>
+	<key>Run time state</key>
+	<string>Estado en ejecución</string>
+	<key>Run to address:</key>
+	<string>Ejecutar hasta la dirección:</string>
 	<key>SCC Viewer</key>
 	<string>Visor de SCC</string>
+	<key>SCC viewer</key>
+	<string>Visor de SCC</string>
+	<key>SD card images</key>
+	<string>Imágenes de tarjeta SD</string>
+	<key>SMS VDP register viewer</key>
+	<string>Visor de registros del VDP de SMS</string>
 	<key>SMS VDP registers</key>
 	<string>Registros del VDP de SMS</string>
+	<key>SMS VDP settings</key>
+	<string>Ajustes del VDP de SMS</string>
 	<key>SMS VDP sprite viewer</key>
 	<string>Visor de sprites del VDP de SMS</string>
 	<key>SMS VDP tile viewer</key>
 	<string>Visor de patrones del VDP de SMS</string>
+	<key>Save</key>
+	<string>Guardar</string>
 	<key>Save Screenshot</key>
 	<string>Guardar captura de pantalla</string>
+	<key>Save as</key>
+	<string>Guardar como</string>
+	<key>Save current setup:</key>
+	<string>Guardar la configuración actual:</string>
+	<key>Save layout</key>
+	<string>Guardar disposición</string>
+	<key>Save replay</key>
+	<string>Guardar repetición</string>
+	<key>Save setup</key>
+	<string>Guardar configuración</string>
+	<key>Save setup depth level</key>
+	<string>Nivel de detalle al guardar</string>
+	<key>Save state</key>
+	<string>Guardar estado</string>
+	<key>Save the content of the drive to a new disk image</key>
+	<string>Guarda el contenido de la unidad en una imagen de disco nueva</string>
+	<key>Save to file</key>
+	<string>Guardar en archivo</string>
+	<key>Scale factor</key>
+	<string>Factor de escala</string>
+	<key>Scaler</key>
+	<string>Escalador</string>
+	<key>Screen mode</key>
+	<string>Modo de pantalla</string>
+	<key>Screen mode: </key>
+	<string>Modo de pantalla: </string>
+	<key>Screen mode: non-bitmap</key>
+	<string>Modo de pantalla: no es de mapa de bits</string>
+	<key>Screen modes</key>
+	<string>Modos de pantalla</string>
 	<key>Screenshot Options...</key>
 	<string>Opciones de captura de pantalla…</string>
+	<key>Screenshot...</key>
+	<string>Captura de pantalla…</string>
+	<key>Scroll</key>
+	<string>Scroll</string>
+	<key>Scroll registers</key>
+	<string>Registros de scroll</string>
+	<key>Scroll to</key>
+	<string>Ir a</string>
+	<key>Scroll to PC</key>
+	<string>Ir al PC</string>
+	<key>Scroll to PC on break</key>
+	<string>Ir al PC al parar</string>
+	<key>Scroll to address in disassembler</key>
+	<string>Ir a una dirección en el desensamblador</string>
+	<key>Scroll to address:</key>
+	<string>Ir a la dirección:</string>
+	<key>Search</key>
+	<string>Buscar</string>
+	<key>Search for memory locations with a specific value</key>
+	<string>Busca posiciones de memoria con un valor concreto</string>
+	<key>Search for memory locations with changed value</key>
+	<string>Busca posiciones de memoria cuyo valor ha cambiado</string>
+	<key>Search for memory locations with decreased value</key>
+	<string>Busca posiciones de memoria cuyo valor ha disminuido o sigue igual</string>
+	<key>Search for memory locations with increased value</key>
+	<string>Busca posiciones de memoria cuyo valor ha aumentado o sigue igual</string>
+	<key>Search for memory locations with strictly decreased value</key>
+	<string>Busca posiciones de memoria cuyo valor ha disminuido</string>
+	<key>Search for memory locations with strictly increased value</key>
+	<string>Busca posiciones de memoria cuyo valor ha aumentado</string>
+	<key>Search for memory locations with unchanged value</key>
+	<string>Busca posiciones de memoria cuyo valor no ha cambiado</string>
+	<key>Secondary</key>
+	<string>Secundario</string>
+	<key>Secondary marker</key>
+	<string>Marcador secundario</string>
+	<key>Secondary marker (red). Place via shift-left-mouse-click on the graph.</key>
+	<string>Marcador secundario (rojo). Se pone con mayúsculas + clic izquierdo en la gráfica.</string>
+	<key>Segment</key>
+	<string>Segmento</string>
+	<key>Select ...</key>
+	<string>Elegir…</string>
+	<key>Select Cheats:</key>
+	<string>Elegir trucos:</string>
 	<key>Select Font...</key>
 	<string>Elegir tipo de letra…</string>
+	<key>Select Game:</key>
+	<string>Elegir juego:</string>
 	<key>Select MSX Machine...</key>
 	<string>Elegir máquina MSX…</string>
 	<key>Select MSX machine</key>
 	<string>Elegir máquina MSX</string>
+	<key>Select MSX machine...</key>
+	<string>Elegir máquina MSX…</string>
+	<key>Select cartridge slot</key>
+	<string>Elegir ranura de cartucho</string>
+	<key>Select depth level</key>
+	<string>Elegir nivel de detalle</string>
+	<key>Select disk IPS patch</key>
+	<string>Elegir parche IPS de disco</string>
+	<key>Select extension to insert in the first free slot</key>
+	<string>Elige la extensión que se inserta en la primera ranura libre</string>
 	<key>Select font</key>
 	<string>Elegir tipo de letra</string>
+	<key>Select image for icon</key>
+	<string>Elegir imagen para el icono</string>
+	<key>Select joystick</key>
+	<string>Elegir joystick</string>
+	<key>Select name for new blank disk image</key>
+	<string>Elige el nombre de la imagen de disco en blanco</string>
+	<key>Select name for new empty directory</key>
+	<string>Elige el nombre del directorio vacío nuevo</string>
+	<key>Select new cartridge:</key>
+	<string>Elegir cartucho nuevo:</string>
+	<key>Select new disk:</key>
+	<string>Elegir disco nuevo:</string>
+	<key>Select new file</key>
+	<string>Elegir archivo nuevo</string>
+	<key>Select new tape:</key>
+	<string>Elegir cinta nueva:</string>
+	<key>Select new wav file for record</key>
+	<string>Elige el archivo wav nuevo para grabar</string>
 	<key>Select probes and traces</key>
 	<string>Elegir sondas y trazas</string>
+	<key>Select probes/traces...</key>
+	<string>Elegir sondas/trazas…</string>
+	<key>Select style</key>
+	<string>Elegir estilo</string>
+	<key>Select symbol file</key>
+	<string>Elegir archivo de símbolos</string>
+	<key>Select tape image</key>
+	<string>Elegir imagen de cinta</string>
+	<key>Select the depth level of what to include in the setup that will be saved. All levels above the one you selected will also be included.</key>
+	<string>Elige el nivel de detalle de lo que se incluye en la configuración que se va a guardar. Los niveles anteriores al elegido también se incluyen.</string>
+	<key>Select this option to load the specified machine when openMSX starts up, instead of a setup.</key>
+	<string>Con esta opción, al arrancar openMSX se carga la máquina indicada en lugar de una configuración.</string>
+	<key>Select this option to load the specified setup when openMSX starts up. Note that in case the setup cannot be loaded, the machine shown at the other option will be loaded after all.</key>
+	<string>Con esta opción, al arrancar openMSX se carga la configuración indicada. Si no se puede cargar, se carga la máquina de la otra opción.</string>
+	<key>Select which probe and trace information will be collected.
+In some cases this can be expensive, so it's not done by default.</key>
+	<string>Elige qué información de sondas y trazas se recoge.
+A veces es costoso, por eso no se hace por defecto.</string>
+	<key>Select...</key>
+	<string>Elegir…</string>
 	<key>Separate Tool Windows</key>
 	<string>Separar las ventanas de herramientas</string>
 	<key>Services</key>
 	<string>Servicios</string>
+	<key>Set None</key>
+	<string>Dejar sin asignar</string>
+	<key>Set as default</key>
+	<string>Poner por defecto</string>
+	<key>Set breakpoint</key>
+	<string>Poner punto de ruptura</string>
+	<key>Set center</key>
+	<string>Centrar</string>
+	<key>Set default</key>
+	<string>Valor por defecto</string>
+	<key>Set no binding for this shortcut</key>
+	<string>Deja este atajo sin asignación</string>
+	<key>Set the translation curve from host joystick-axis raw-input to how openMSX sees it.
+
+Try changing the settings by dragging the 3 vertical lines.
+
+The most important setting is "deadzone". For most MSX input devices this is the only setting that matters. Only for the FS-JH1 steering wheel the "middle" and "saturation" settings can also be relevant.</key>
+	<string>Define la curva que traduce la entrada en bruto del eje del joystick del ordenador a lo que ve openMSX.
+
+Prueba a cambiar los ajustes arrastrando las 3 líneas verticales.
+
+El ajuste más importante es la «zona muerta». Para la mayoría de dispositivos MSX es el único que importa. Solo para el volante FS-JH1 pueden importar también «centro» y «saturación».</string>
+	<key>Set to play mode</key>
+	<string>Poner en modo de reproducción</string>
+	<key>Set to record mode</key>
+	<string>Poner en modo de grabación</string>
 	<key>Settings</key>
 	<string>Ajustes</string>
 	<key>Setup Guide</key>
 	<string>Guía de instalación</string>
+	<key>Setup settings</key>
+	<string>Ajustes de configuraciones</string>
+	<key>Shade</key>
+	<string>Sombreado</string>
+	<key>Shade color</key>
+	<string>Color del sombreado</string>
+	<key>Shape</key>
+	<string>Forma</string>
+	<key>Shared with the other viewers</key>
+	<string>Compartido con los demás visores</string>
+	<key>Show</key>
+	<string>Mostrar</string>
+	<key>Show ASCII</key>
+	<string>Mostrar ASCII</string>
+	<key>Show Address bar</key>
+	<string>Mostrar barra de dirección</string>
 	<key>Show All</key>
 	<string>Mostrar todo</string>
+	<key>Show Data Preview</key>
+	<string>Mostrar vista previa de datos</string>
+	<key>Show FPS indicator</key>
+	<string>Mostrar indicador de FPS</string>
+	<key>Show OSD icons</key>
+	<string>Mostrar iconos OSD</string>
+	<key>Show Search pane</key>
+	<string>Mostrar panel de búsqueda</string>
+	<key>Show Symbol info</key>
+	<string>Mostrar información de símbolos</string>
+	<key>Show VDP block command overlay</key>
+	<string>Mostrar superposición de las órdenes de bloque del VDP</string>
+	<key>Show actual emulation speed</key>
+	<string>Mostrar velocidad real de emulación</string>
+	<key>Show console</key>
+	<string>Mostrar consola</string>
+	<key>Show in Disassembly</key>
+	<string>Mostrar en el desensamblado</string>
+	<key>Show machine name info</key>
+	<string>Mostrar nombre de la máquina</string>
+	<key>Show machine time</key>
+	<string>Mostrar tiempo de la máquina</string>
+	<key>Show menu bar</key>
+	<string>Mostrar barra de menús</string>
+	<key>Show message log</key>
+	<string>Mostrar registro de mensajes</string>
+	<key>Show overlay for the currently executing VDP block command, but also the last finished block command</key>
+	<string>Muestra la superposición de la orden de bloque en ejecución y también de la última terminada</string>
+	<key>Show popup</key>
+	<string>Mostrar ventana emergente</string>
+	<key>Show reverse bar</key>
+	<string>Mostrar la barra de rebobinado</string>
+	<key>Show running software</key>
+	<string>Mostrar software en ejecución</string>
+	<key>Show screen mode info</key>
+	<string>Mostrar información del modo de pantalla</string>
+	<key>Show sound chip settings</key>
+	<string>Mostrar ajustes de los chips de sonido</string>
+	<key>Show the 'Probe/Trace Viewer' markers also in the 'Raster Beam Viewer' window.</key>
+	<string>Muestra los marcadores del «Visor de sondas y trazas» también en la ventana del «Visor del haz de barrido».</string>
+	<key>Show the ImGui demo window.
+This is purely to demonstrate the ImGui capabilities
+and can sometimes help to diagnose problems.
+There is no connection with any openMSX functionality.</key>
+	<string>Muestra la ventana de demostración de ImGui.
+Solo sirve para enseñar lo que ImGui puede hacer
+y a veces ayuda a diagnosticar problemas.
+No tiene relación con ninguna función de openMSX.</string>
+	<key>Show virtual keyboard</key>
+	<string>Mostrar teclado virtual</string>
+	<key>Show which devices are visible in which slot/page. Same information as the 'slotmap' console command.</key>
+	<string>Muestra qué dispositivos se ven en cada ranura y página. Es la misma información que la orden de consola 'slotmap'.</string>
+	<key>Shows the current position of the CRT raster beam. In general this is only useful when emulation is paused, e.g. when stepping through the code with the debugger.</key>
+	<string>Muestra la posición actual del haz de barrido del CRT. En general solo es útil con la emulación en pausa, p. ej. al ir paso a paso por el código con el depurador.</string>
+	<key>Shows the position where the line-IRQ will occur (when enabled)</key>
+	<string>Muestra dónde se producirá la IRQ de línea (si está activada)</string>
+	<key>Shows the position where the vblank-IRQ will occur (when enabled)</key>
+	<string>Muestra dónde se producirá la IRQ de vblank (si está activada)</string>
+	<key>Shows trace events (Debugger &gt; Probe/Trace viewer) that happened the last frame</key>
+	<string>Muestra los eventos de traza (Depurador &gt; Visor de sondas y trazas) del último fotograma</string>
+	<key>Shows which device is connected to which I/O port</key>
+	<string>Muestra qué dispositivo está conectado a cada puerto de E/S</string>
+	<key>Similar to the 'beam position': shows the current position of the CRT raster beam, but now by fading out 'older' colors</key>
+	<string>Parecido a la «posición del haz»: muestra la posición actual del haz de barrido del CRT, pero desvaneciendo los colores «más antiguos»</string>
+	<key>Simple</key>
+	<string>Sencillo</string>
+	<key>Simple notes widget...</key>
+	<string>Bloc de notas sencillo…</string>
+	<key>Single</key>
+	<string>Uno</string>
+	<key>Size</key>
+	<string>Tamaño</string>
+	<key>Slot</key>
+	<string>Ranura</string>
 	<key>Slot Map</key>
 	<string>Mapa de slots</string>
 	<key>Slot map</key>
 	<string>Mapa de ranuras</string>
+	<key>Slot:</key>
+	<string>Ranura:</string>
 	<key>Slots</key>
 	<string>Ranuras</string>
+	<key>Snare drum</key>
+	<string>Caja</string>
+	<key>Some GUI elements (e.g. the console) require a monospaced font.</key>
+	<string>Algunos elementos de la interfaz (p. ej. la consola) necesitan una letra monoespaciada.</string>
+	<key>Some games make a snare or bass drum with a tone that falls very fast. When enabled, these are written as drum hits instead of notes. It can be wrong for some music, so it is off by default.</key>
+	<string>Algunos juegos hacen la caja o el bombo con un tono que cae muy deprisa. Si se activa, se escriben como golpes de batería en lugar de notas. Con alguna música puede fallar, por eso está desactivado por defecto.</string>
+	<key>Sound</key>
+	<string>Sonido</string>
 	<key>Sound Chip Settings...</key>
 	<string>Ajustes de los chips de sonido…</string>
 	<key>Sound chip settings</key>
 	<string>Ajustes de los chips de sonido</string>
+	<key>Source (done)</key>
+	<string>Origen (hecho)</string>
+	<key>Source (todo)</key>
+	<string>Origen (pendiente)</string>
+	<key>Source:</key>
+	<string>Origen:</string>
 	<key>Spanish</key>
 	<string>Castellano</string>
+	<key>Specific value</key>
+	<string>Valor concreto</string>
+	<key>Spectrum</key>
+	<string>Espectro</string>
+	<key>Speed</key>
+	<string>Velocidad</string>
+	<key>Speed:</key>
+	<string>Velocidad:</string>
+	<key>Sprite attributes</key>
+	<string>Atributos de sprite</string>
+	<key>Sprite mode: </key>
+	<string>Modo de sprites: </string>
+	<key>Sprite patterns</key>
+	<string>Patrones de sprite</string>
+	<key>Sprite size: </key>
+	<string>Tamaño de sprite: </string>
+	<key>Sprite type: </key>
+	<string>Tipo de sprite: </string>
 	<key>Sprite viewer</key>
 	<string>Visor de sprites</string>
+	<key>Sprites / cursor / priority</key>
+	<string>Sprites / cursor / prioridad</string>
+	<key>Sprites magnified: </key>
+	<string>Sprites ampliados: </string>
+	<key>Sprites per line</key>
+	<string>Sprites por línea</string>
+	<key>Sprites select their palette in the attribute table, this palette is only used to show the pattern table.</key>
+	<string>Los sprites eligen su paleta en la tabla de atributos; esta paleta solo se usa para mostrar la tabla de patrones.</string>
 	<key>Stack</key>
 	<string>Pila</string>
+	<key>Standard (PRK-C41)</key>
+	<string>Estándar (PRK-C41)</string>
+	<key>Start a new search</key>
+	<string>Empezar una búsqueda nueva</string>
+	<key>Status</key>
+	<string>Estado</string>
 	<key>Status Bar</key>
 	<string>Barra de estado</string>
+	<key>Status bar</key>
+	<string>Barra de estado</string>
+	<key>Status ports (S#0 = P#5, S#1 = P#6)</key>
+	<string>Puertos de estado (S#0 = P#5, S#1 = P#6)</string>
+	<key>Status register</key>
+	<string>Registro de estado</string>
+	<key>Status registers</key>
+	<string>Registros de estado</string>
+	<key>Step tricks</key>
+	<string>Trucos con los pasos</string>
+	<key>Stereo</key>
+	<string>Estéreo</string>
+	<key>Suffix:</key>
+	<string>Sufijo:</string>
+	<key>Sustain</key>
+	<string>Sostenido</string>
+	<key>Sustain level</key>
+	<string>Nivel de sostenimiento</string>
+	<key>Switch between different machine instances. Right-click to delete an instance.</key>
+	<string>Cambia entre las distintas instancias de máquina. Clic derecho para borrar una instancia.</string>
+	<key>Switch to recently used machine:</key>
+	<string>Cambiar a una máquina usada recientemente:</string>
 	<key>Switching hard disk image requires a power cycle of the MSX.
 Are you sure you want to proceed?</key>
 	<string>Para cambiar la imagen de disco duro hay que apagar y encender el MSX.
 ¿Quieres continuar?</string>
 	<key>Symbol Manager</key>
 	<string>Gestor de símbolos</string>
+	<key>Symbol manager</key>
+	<string>Gestor de símbolos</string>
+	<key>Symbols per file</key>
+	<string>Símbolos por archivo</string>
+	<key>Synthesizer</key>
+	<string>Sintetizador</string>
+	<key>Synthesizer Bass</key>
+	<string>Bajo sintetizado</string>
 	<key>System Default</key>
 	<string>Por defecto (el del sistema)</string>
+	<key>Table base registers</key>
+	<string>Registros de base de las tablas</string>
 	<key>Tape Deck</key>
 	<string>Reproductor de cinta</string>
 	<key>Tape Deck...</key>
 	<string>Reproductor de cintas…</string>
+	<key>Tape image:</key>
+	<string>Imagen de cinta:</string>
+	<key>Tape images</key>
+	<string>Imágenes de cinta</string>
+	<key>Tcl expression</key>
+	<string>Expresión Tcl</string>
 	<key>Test MSX Hardware...</key>
 	<string>Probar el hardware MSX…</string>
 	<key>Test MSX hardware</key>
 	<string>Probar el hardware MSX</string>
+	<key>Text</key>
+	<string>Texto</string>
+	<key>Text color / backdrop color register</key>
+	<string>Registro de color de texto y de fondo</string>
+	<key>The UI has changed, but the ideas remain the same.</key>
+	<string>La interfaz ha cambiado, pero las ideas son las mismas.</string>
+	<key>The following 2 require an appropriate symbol file</key>
+	<string>Los 2 siguientes necesitan un archivo de símbolos adecuado</string>
+	<key>The full state of the machine, with everything that's in it at the current time.</key>
+	<string>El estado completo de la máquina, con todo lo que tiene dentro en este momento.</string>
+	<key>The machine with all plugged in extensions.</key>
+	<string>La máquina con todas las extensiones conectadas.</string>
+	<key>The machine, with all plugged in extensions and all things that are plugged into the connectors and also all inserted media.</key>
+	<string>La máquina con todas las extensiones conectadas, todo lo enchufado en los conectores y además todos los medios insertados.</string>
+	<key>The machine, with all plugged in extensions and all things that are plugged into the connectors.</key>
+	<string>La máquina con todas las extensiones conectadas y todo lo enchufado en los conectores.</string>
+	<key>The plotter should be plugged into the printer port</key>
+	<string>El plotter debe estar conectado al puerto de impresora</string>
+	<key>The raw unscaled MSX image, without any rendering effects</key>
+	<string>La imagen del MSX sin escalar y sin efectos</string>
+	<key>The setup name given here will be used when saving the setup at exit. Select 'None' for the depth level to not save the current setup at exit.</key>
+	<string>El nombre que se ponga aquí se usa para guardar la configuración al salir. Elige «Ninguno» como nivel de detalle para no guardarla al salir.</string>
+	<key>The size of one pixel in the data. Changing it keeps custom steps in pixels.</key>
+	<string>Tamaño de un píxel en los datos. Al cambiarlo, los pasos personalizados se conservan en píxeles.</string>
+	<key>These control the speed of the specific components in the MSX machine. So the relative speed between components can change. And this may lead the emulation problems.</key>
+	<string>Controlan la velocidad de componentes concretos de la máquina MSX. La velocidad relativa entre componentes puede cambiar, y eso puede dar problemas de emulación.</string>
+	<key>These control the speed of the whole MSX machine, the running MSX software can't tell the difference.</key>
+	<string>Controlan la velocidad de toda la máquina MSX; el software del MSX no nota la diferencia.</string>
 	<key>These directories already exist and will be overwritten</key>
 	<string>Estos directorios ya existen y se sobrescribirán</string>
 	<key>These files already exist and will be overwritten</key>
 	<string>Estos archivos ya existen y se sobrescribirán</string>
 	<key>These host entries will map to the same MSX entry</key>
 	<string>Estos elementos del Mac corresponden a la misma entrada del MSX</string>
+	<key>These ports are shared with another device. Reading such a port returns the bitwise AND of all values, writing goes to every device.</key>
+	<string>Estos puertos se comparten con otro dispositivo. Al leer un puerto así se obtiene el AND bit a bit de todos los valores; al escribir, el valor va a todos los dispositivos.</string>
+	<key>Thick (PRK-C42)</key>
+	<string>Gruesa (PRK-C42)</string>
+	<key>This machine has no keyboard.</key>
+	<string>Esta máquina no tiene teclado.</string>
+	<key>Tile</key>
+	<string>Patrón</string>
+	<key>Tile grid</key>
+	<string>Rejilla de patrones</string>
 	<key>Tile viewer</key>
 	<string>Visor de patrones</string>
+	<key>Tiles in 4x4 groups</key>
+	<string>Patrones en grupos de 4x4</string>
+	<key>Tiling</key>
+	<string>Mosaico</string>
+	<key>Timeline:</key>
+	<string>Línea de tiempo:</string>
+	<key>Title</key>
+	<string>Título</string>
+	<key>Toggle trace function</key>
+	<string>Activar o desactivar la traza de función</string>
+	<key>Tom-tom</key>
+	<string>Tom-tom</string>
+	<key>Too large: the image would span 512MB or more</key>
+	<string>Demasiado grande: la imagen ocuparía 512 MB o más</string>
 	<key>Tool Bar</key>
 	<string>Barra de herramientas</string>
 	<key>Tool Windows as Mac Windows</key>
 	<string>Ventanas de herramientas como ventanas de Mac</string>
+	<key>Tool bar</key>
+	<string>Barra de herramientas</string>
 	<key>Tools</key>
 	<string>Herramientas</string>
+	<key>Top Cymbal</key>
+	<string>Plato</string>
+	<key>Toys</key>
+	<string>Juguetes</string>
+	<key>Trace</key>
+	<string>Traza</string>
 	<key>Trace Viewer Help</key>
 	<string>Ayuda del visor de trazas</string>
+	<key>Trace Viewer: goto next edge</key>
+	<string>Visor de trazas: ir al flanco siguiente</string>
+	<key>Trace Viewer: goto next negative edge</key>
+	<string>Visor de trazas: ir al flanco negativo siguiente</string>
+	<key>Trace Viewer: goto next positive edge</key>
+	<string>Visor de trazas: ir al flanco positivo siguiente</string>
+	<key>Trace Viewer: goto previous edge</key>
+	<string>Visor de trazas: ir al flanco anterior</string>
+	<key>Trace Viewer: goto previous negative edge</key>
+	<string>Visor de trazas: ir al flanco negativo anterior</string>
+	<key>Trace Viewer: goto previous positive edge</key>
+	<string>Visor de trazas: ir al flanco positivo anterior</string>
+	<key>Trace Viewer: secondary goto next edge</key>
+	<string>Visor de trazas: secundario al flanco siguiente</string>
+	<key>Trace Viewer: secondary goto next negative edge</key>
+	<string>Visor de trazas: secundario al flanco negativo siguiente</string>
+	<key>Trace Viewer: secondary goto next positive edge</key>
+	<string>Visor de trazas: secundario al flanco positivo siguiente</string>
+	<key>Trace Viewer: secondary goto previous edge</key>
+	<string>Visor de trazas: secundario al flanco anterior</string>
+	<key>Trace Viewer: secondary goto previous negative edge</key>
+	<string>Visor de trazas: secundario al flanco negativo anterior</string>
+	<key>Trace Viewer: secondary goto previous positive edge</key>
+	<string>Visor de trazas: secundario al flanco positivo anterior</string>
+	<key>Trace Viewer: show/hide menu bar</key>
+	<string>Visor de trazas: mostrar u ocultar la barra de menús</string>
+	<key>Trace Viewer: zoom in</key>
+	<string>Visor de trazas: acercar</string>
+	<key>Trace Viewer: zoom out</key>
+	<string>Visor de trazas: alejar</string>
+	<key>Trace Viewer: zoom to fit all events</key>
+	<string>Visor de trazas: ajustar el zoom a todos los eventos</string>
+	<key>Traces</key>
+	<string>Trazas</string>
+	<key>Track current time</key>
+	<string>Seguir el tiempo actual</string>
 	<key>Trainer Selector</key>
 	<string>Selector de trainers</string>
+	<key>Transfer files or directories from MSX to host</key>
+	<string>Pasar archivos o directorios del MSX al ordenador</string>
+	<key>Transfer files or directories from host to MSX</key>
+	<string>Pasar archivos o directorios del ordenador al MSX</string>
+	<key>Tremolo</key>
+	<string>Trémolo</string>
+	<key>Tries to map a key you press to the corresponding MSX key</key>
+	<string>Intenta asociar la tecla que pulsas con la tecla correspondiente del MSX</string>
+	<key>Tries to map the keyboard key positions to the MSX keyboard key positions</key>
+	<string>Intenta asociar la posición de las teclas del teclado con la de las teclas del MSX</string>
+	<key>Tries to understand the character you are typing and then attempts to type that character using the current MSX keyboard. May not work very well when using a non-US host keyboard.</key>
+	<string>Intenta entender el carácter que escribes y lo teclea con el teclado actual del MSX. Puede no ir bien con un teclado que no sea de EE. UU.</string>
 	<key>Triple Size (x3)</key>
 	<string>Tamaño triple (x3)</string>
+	<key>True-image</key>
+	<string>Imagen si cierto</string>
+	<key>Trumpet</key>
+	<string>Trompeta</string>
+	<key>Type</key>
+	<string>Tipo</string>
+	<key>Typical use: dock into a larger layout to add free text.</key>
+	<string>Uso típico: acoplarlo en una disposición mayor para añadir texto libre.</string>
+	<key>Undock the menu bar from the main openMSX window.</key>
+	<string>Desacopla la barra de menús de la ventana principal de openMSX.</string>
+	<key>Unmodified dump</key>
+	<string>Volcado sin modificar</string>
+	<key>Use a folder as SD card...</key>
+	<string>Usar una carpeta como tarjeta SD…</string>
+	<key>Use the console command "help symboltracer" for more details on how function traces work.</key>
+	<string>La orden de consola "help symboltracer" explica cómo funcionan las trazas de funciones.</string>
+	<key>Used as background for transparent pixels and in the 'Rendered sprites' view. Pick both colors equal for a solid background.</key>
+	<string>Se usa como fondo de los píxeles transparentes y en la vista «Sprites dibujados». Pon los dos colores iguales para un fondo liso.</string>
+	<key>Used as background in 'Sprite attribute' and 'Rendered sprites' view</key>
+	<string>Se usa como fondo en las vistas «Atributos de sprite» y «Sprites dibujados»</string>
+	<key>Used as background in all views</key>
+	<string>Se usa como fondo en todas las vistas</string>
 	<key>User Manual</key>
 	<string>Manual de uso</string>
+	<key>User traces</key>
+	<string>Trazas de usuario</string>
+	<key>V9958 registers</key>
+	<string>Registros del V9958</string>
 	<key>V9990 bitmap viewer</key>
 	<string>Visor de mapa de bits del V9990</string>
+	<key>V9990 register viewer</key>
+	<string>Visor de registros del V9990</string>
 	<key>V9990 registers</key>
 	<string>Registros del V9990</string>
+	<key>V9990 settings</key>
+	<string>Ajustes del V9990</string>
 	<key>V9990 sprite viewer</key>
 	<string>Visor de sprites del V9990</string>
 	<key>V9990 tile viewer</key>
 	<string>Visor de patrones del V9990</string>
+	<key>VBlank IRQ</key>
+	<string>IRQ de VBlank</string>
+	<key>VBlank color</key>
+	<string>Color de VBlank</string>
 	<key>VDP Bitmap Viewer</key>
 	<string>Visor de mapa de bits del VDP</string>
 	<key>VDP Register Viewer</key>
@@ -346,33 +2102,289 @@ Are you sure you want to proceed?</key>
 	<string>Visor de sprites del VDP</string>
 	<key>VDP Tile Viewer</key>
 	<string>Visor de patrones del VDP</string>
+	<key>VDP bitmap viewer</key>
+	<string>Visor de mapa de bits del VDP</string>
+	<key>VDP command executing</key>
+	<string>orden del VDP en ejecución</string>
+	<key>VDP palette</key>
+	<string>Paleta del VDP</string>
+	<key>VDP register viewer</key>
+	<string>Visor de registros del VDP</string>
 	<key>VDP registers</key>
 	<string>Registros del VDP</string>
+	<key>VDP settings</key>
+	<string>Ajustes del VDP</string>
+	<key>VDP sprite viewer</key>
+	<string>Visor de sprites del VDP</string>
+	<key>VDP tile viewer</key>
+	<string>Visor de patrones del VDP</string>
+	<key>VDP version</key>
+	<string>Versión del VDP</string>
+	<key>VRAM access</key>
+	<string>Acceso a la VRAM</string>
+	<key>VRAM size</key>
+	<string>Tamaño de la VRAM</string>
 	<key>VSync</key>
 	<string>Sincronía vertical</string>
+	<key>VU-meter</key>
+	<string>Vúmetro</string>
+	<key>Value</key>
+	<string>Valor</string>
+	<key>Vertical scroll register</key>
+	<string>Registro de scroll vertical</string>
+	<key>Vertical scroll: </key>
+	<string>Scroll vertical: </string>
+	<key>Vibraphone</key>
+	<string>Vibráfono</string>
+	<key>Vibrato</key>
+	<string>Vibrato</string>
+	<key>Video</key>
+	<string>Vídeo</string>
+	<key>Video source to display</key>
+	<string>Fuente de vídeo que se muestra</string>
+	<key>Video:</key>
+	<string>Vídeo:</string>
 	<key>View</key>
 	<string>Visualización</string>
+	<key>View only mode</key>
+	<string>Modo de solo ver</string>
+	<key>Violin</key>
+	<string>Violín</string>
 	<key>Virtual Keyboard</key>
 	<string>Teclado virtual</string>
 	<key>Virtual keyboard</key>
 	<string>Teclado virtual</string>
+	<key>Visible lines: </key>
+	<string>Líneas visibles: </string>
+	<key>Visible rows: </key>
+	<string>Filas visibles: </string>
+	<key>Visit our website:</key>
+	<string>Visita nuestra web:</string>
+	<key>Vol [dB]</key>
+	<string>Vol. [dB]</string>
+	<key>Volume</key>
+	<string>Volumen</string>
+	<key>Waiting for input</key>
+	<string>Esperando una pulsación</string>
+	<key>Waiting for key</key>
+	<string>Esperando una tecla</string>
 	<key>Warning</key>
 	<string>Aviso</string>
+	<key>Warning:</key>
+	<string>Aviso:</string>
 	<key>Watch Expression</key>
 	<string>Expresiones vigiladas</string>
 	<key>Watch expression</key>
 	<string>Expresiones vigiladas</string>
+	<key>Watchpoints</key>
+	<string>Puntos de observación</string>
+	<key>Waveform</key>
+	<string>Forma de onda</string>
+	<key>Way to handle too fast VDP access</key>
+	<string>Qué hacer con accesos demasiado rápidos al VDP</string>
+	<key>Wheel (analog)</key>
+	<string>Volante (analógico)</string>
+	<key>When a message is emitted</key>
+	<string>Cuando sale un mensaje</string>
+	<key>When non-working extensions are hidden, you can still use 'Machine &gt; Test MSX hardware' to see more details about (non-)working extensions, instead of hovering the cursor on the red item.</key>
+	<string>Con las extensiones que no funcionan ocultas, se puede seguir usando «Máquina &gt; Probar el hardware MSX» para ver más detalles, en lugar de pasar el cursor por el elemento en rojo.</string>
+	<key>When non-working machines are hidden, you can still use 'Machine &gt; Test MSX hardware' to see more details about (non-)working machines, instead of hovering the cursor on the red item.</key>
+	<string>Con las máquinas que no funcionan ocultas, se puede seguir usando «Máquina &gt; Probar el hardware MSX» para ver más detalles, en lugar de pasar el cursor por el elemento en rojo.</string>
+	<key>When openMSX exits:</key>
+	<string>Al salir de openMSX:</string>
+	<key>When openMSX starts:</key>
+	<string>Al arrancar openMSX:</string>
+	<key>When the icons are in the MSX window (without title bar), you might want to lock them in place, to prevent them from being moved by accident.
+Move by click and drag the icon box.
+</key>
+	<string>Cuando los iconos están en la ventana del MSX (sin barra de título), puede interesarte fijarlos para no moverlos sin querer.
+Se mueven pinchando y arrastrando la caja de iconos.
+</string>
+	<key>When you want the icons inside the MSX window, you might want to hide the window title.
+To further hide the icons, it's possible to make them fade-out after some time.</key>
+	<string>Si quieres los iconos dentro de la ventana del MSX, puede interesarte ocultar el título de la ventana.
+Para ocultarlos aún más, se pueden desvanecer al cabo de un tiempo.</string>
+	<key>Where in a byte the first pixel is: in the most or in the least significant bits.</key>
+	<string>En qué parte del byte está el primer píxel: en los bits más o en los menos significativos.</string>
 	<key>Window</key>
 	<string>Ventana</string>
+	<key>With OSD elements</key>
+	<string>Con elementos OSD</string>
+	<key>Wrap (new) output</key>
+	<string>Ajustar las líneas (nuevas) de la salida</string>
+	<key>Year</key>
+	<string>Año</string>
+	<key>You can install more fonts by copying .ttf file(s) to your "&lt;openmsx&gt;/share/skins" directory.</key>
+	<string>Se pueden instalar más tipos de letra copiando archivos .ttf en la carpeta "&lt;openmsx&gt;/share/skins".</string>
 	<key>Zoom</key>
 	<string>Zoom</string>
+	<key>Zoom in</key>
+	<string>Acercar</string>
+	<key>Zoom out</key>
+	<string>Alejar</string>
+	<key>Zoom to fit</key>
+	<string>Ajustar el zoom</string>
+	<key>[finished]</key>
+	<string>[terminada]</string>
+	<key>[in progress]</key>
+	<string>[en curso]</string>
+	<key>[unplug]</key>
+	<string>[desconectar]</string>
+	<key>address</key>
+	<string>dirección</string>
+	<key>address range</key>
+	<string>intervalo de direcciones</string>
+	<key>all bindings</key>
+	<string>todas las asignaciones</string>
+	<key>also finished</key>
+	<string>también terminadas</string>
+	<key>always show</key>
+	<string>mostrar siempre</string>
+	<key>auto detect</key>
+	<string>detección automática</string>
+	<key>axis </key>
+	<string>eje </string>
+	<key>best quality, uses more CPU</key>
+	<string>máxima calidad, usa más CPU</string>
+	<key>cannot be empty</key>
+	<string>no puede estar vacío</string>
+	<key>checkerboard color1</key>
+	<string>color 1 del damero</string>
+	<key>checkerboard color2</key>
+	<string>color 2 del damero</string>
+	<key>cycles (Z80 @3.57MHz)</key>
+	<string>ciclos (Z80 a 3,57 MHz)</string>
+	<key>dir as disk</key>
+	<string>directorio como disco</string>
+	<key>disabled</key>
+	<string>desactivado</string>
+	<key>disk image</key>
+	<string>imagen de disco</string>
+	<key>don't open</key>
+	<string>no abrir</string>
+	<key>don't show</key>
+	<string>no mostrar</string>
+	<key>double-click to toggle</key>
+	<string>doble clic para cambiar</string>
+	<key>double-click to toggle, right-click to configure</key>
+	<string>doble clic para cambiar, clic derecho para configurar</string>
+	<key>emulation speed</key>
+	<string>velocidad de emulación</string>
+	<key>enabled</key>
+	<string>activado</string>
+	<key>enter command</key>
+	<string>escribe una orden</string>
+	<key>enter filter terms</key>
+	<string>escribe términos para filtrar</string>
+	<key>fade-out (seconds)</key>
+	<string>desvanecer (segundos)</string>
+	<key>fast but low quality</key>
+	<string>rápido pero de baja calidad</string>
+	<key>fast forward</key>
+	<string>avance rápido</string>
+	<key>file to record to</key>
+	<string>archivo en el que grabar</string>
+	<key>format string passed to the Tcl 'format' command</key>
+	<string>cadena de formato que se pasa a la orden 'format' de Tcl</string>
+	<key>frequency (MHz)</key>
+	<string>frecuencia (MHz)</string>
+	<key>good speed/quality tradeoff</key>
+	<string>buen equilibrio entre velocidad y calidad</string>
+	<key>highlight color</key>
+	<string>color de resaltado</string>
+	<key>in progress</key>
+	<string>en curso</string>
+	<key>kB free</key>
+	<string>kB libres</string>
+	<key>license: GPL2</key>
+	<string>licencia: GPL2</string>
+	<key>line=</key>
+	<string>línea=</string>
 	<key>memory</key>
 	<string>Memoria</string>
+	<key>memory mapper</key>
+	<string>mapeador de memoria</string>
+	<key>mnemonic</key>
+	<string>mnemónico</string>
+	<key>ms (milliseconds)</key>
+	<string>ms (milisegundos)</string>
+	<key>negative edge = falling edge = transition from high to low</key>
+	<string>flanco negativo = flanco de bajada = paso de alto a bajo</string>
+	<key>no bindings</key>
+	<string>sin asignaciones</string>
+	<key>no sprites</key>
+	<string>no hay sprites</string>
+	<key>no traces selected</key>
+	<string>no hay trazas elegidas</string>
+	<key>non-modal</key>
+	<string>no modal</string>
+	<key>non-working extensions</key>
+	<string>extensiones que no funcionan</string>
+	<key>non-working machines</key>
+	<string>máquinas que no funcionan</string>
+	<key>none available</key>
+	<string>ninguno disponible</string>
+	<key>not used</key>
+	<string>sin uso</string>
+	<key>opcode</key>
+	<string>código</string>
+	<key>open and focus</key>
+	<string>abrir y traer al frente</string>
+	<key>open without focus</key>
+	<string>abrir sin traer al frente</string>
 	<key>openMSX</key>
 	<string>openMSX</string>
 	<key>openMSX Menu Bar in the Window</key>
 	<string>Barra de menús de openMSX en la ventana</string>
+	<key>out of range</key>
+	<string>fuera de intervalo</string>
+	<key>peek at fixed address</key>
+	<string>leer una dirección fija</string>
+	<key>peek at symbolic address</key>
+	<string>leer una dirección simbólica</string>
+	<key>positive edge = rising edge = transition from low to high</key>
+	<string>flanco positivo = flanco de subida = paso de bajo a alto</string>
+	<key>raster beam color</key>
+	<string>color del haz de barrido</string>
+	<key>raw input</key>
+	<string>entrada en bruto</string>
+	<key>read IO</key>
+	<string>lectura de E/S</string>
+	<key>read memory</key>
+	<string>lectura de memoria</string>
+	<key>refresh rate</key>
+	<string>frecuencia de refresco</string>
+	<key>screen mode as used in MSX-BASIC</key>
+	<string>modo de pantalla tal como se usa en MSX-BASIC</string>
+	<key>sec (seconds)</key>
+	<string>s (segundos)</string>
+	<key>show</key>
+	<string>mostrar</string>
+	<key>show during break</key>
+	<string>mostrar durante la parada</string>
+	<key>show undocumented</key>
+	<string>mostrar no documentadas</string>
 	<key>stack</key>
 	<string>Pila</string>
+	<key>target CPU:</key>
+	<string>CPU de destino:</string>
+	<key>the (probably) currently running software</key>
+	<string>el software que (probablemente) se está ejecutando</string>
+	<key>the mapper type of the running ROM software</key>
+	<string>el tipo de mapeador de la ROM en ejecución</string>
+	<key>time since MSX power on</key>
+	<string>tiempo desde que se encendió el MSX</string>
+	<key>total memory</key>
+	<string>memoria total</string>
+	<key>value of 'myLabel'</key>
+	<string>valor de 'myLabel'</string>
+	<key>working extensions</key>
+	<string>extensiones que funcionan</string>
+	<key>working machines</key>
+	<string>máquinas que funcionan</string>
+	<key>write IO</key>
+	<string>escritura de E/S</string>
+	<key>write memory</key>
+	<string>escritura de memoria</string>
 </dict>
 </plist>

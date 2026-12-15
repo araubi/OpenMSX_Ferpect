@@ -272,6 +272,31 @@ void setLanguage(int language)
 	trLanguage = language;
 }
 
+std::vector<std::pair<std::string, std::string>> translationTable()
+{
+	std::vector<std::pair<std::string, std::string>> result;
+	@autoreleasepool {
+		if (trLanguage == 1) return result; // English: the texts are the keys
+		NSBundle* bundle = [NSBundle mainBundle];
+		NSString* language = @"es";
+		if (trLanguage != 2) {
+			language = bundle.preferredLocalizations.firstObject;
+			if (!language || [language hasPrefix:@"en"]) return result;
+		}
+		NSString* path = [bundle pathForResource:@"Localizable" ofType:@"strings"
+		                             inDirectory:nil forLocalization:language];
+		NSDictionary* table = path ? [NSDictionary dictionaryWithContentsOfFile:path] : nil;
+		for (id key in table) {
+			id value = table[key];
+			if (![key isKindOfClass:[NSString class]] || ![value isKindOfClass:[NSString class]]) continue;
+			const char* k = [(NSString*)key UTF8String];
+			const char* v = [(NSString*)value UTF8String];
+			if (k && v) result.emplace_back(k, v);
+		}
+	}
+	return result;
+}
+
 bool isDarkAppearance()
 {
 	@autoreleasepool {

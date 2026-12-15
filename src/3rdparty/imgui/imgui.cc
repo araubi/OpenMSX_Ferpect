@@ -3920,6 +3920,18 @@ const char* ImGui::GetStyleColorName(ImGuiCol idx)
 // Also see imgui_draw.cpp for some more which have been reworked to not rely on ImGui:: context.
 //-----------------------------------------------------------------------------
 
+// FERPECT: translation of the texts at the moment they are measured and drawn.
+// When set, the hook gets the visible text and gives its translation (and
+// the end of it), or 'text' itself when it has none. The identifiers of the
+// widgets are still made from the original text.
+const char* (*ImGuiFerpectTranslate)(const char* text, const char* text_end, const char** translated_end) = NULL;
+static inline void FerpectTranslate(const char*& text, const char*& text_end)
+{
+    if (!ImGuiFerpectTranslate || !text) return;
+    if (!text_end) text_end = text + ImStrlen(text);
+    text = ImGuiFerpectTranslate(text, text_end, &text_end);
+}
+
 const char* ImGui::FindRenderedTextEnd(const char* text, const char* text_end)
 {
     const char* text_display_end = text;
@@ -3950,6 +3962,7 @@ void ImGui::RenderText(ImVec2 pos, const char* text, const char* text_end, bool 
             text_end = text + ImStrlen(text); // FIXME-OPT (not reached by our internal calls)
         text_display_end = text_end;
     }
+    FerpectTranslate(text, text_display_end);
 
     if (text != text_display_end)
     {
@@ -3966,6 +3979,7 @@ void ImGui::RenderTextWrapped(ImVec2 pos, const char* text, const char* text_end
 
     if (!text_end)
         text_end = text + ImStrlen(text); // FIXME-OPT (not reached by our internal calls)
+    FerpectTranslate(text, text_end);
 
     if (text != text_end)
     {
@@ -3982,6 +3996,7 @@ void ImGui::RenderTextWrapped(ImVec2 pos, const char* text, const char* text_end
 // better advantage of the render function taking size into account for coarse clipping.
 void ImGui::RenderTextClippedEx(ImDrawList* draw_list, const ImVec2& pos_min, const ImVec2& pos_max, const char* text, const char* text_display_end, const ImVec2* text_size_if_known, const ImVec2& align, const ImRect* clip_rect)
 {
+    FerpectTranslate(text, text_display_end);
     // Perform CPU side clipping for single clipped element to avoid using scissor state
     ImVec2 pos = pos_min;
     const ImVec2 text_size = text_size_if_known ? *text_size_if_known : CalcTextSize(text, text_display_end, false, 0.0f);
@@ -4032,6 +4047,7 @@ void ImGui::RenderTextEllipsis(ImDrawList* draw_list, const ImVec2& pos_min, con
     ImGuiContext& g = *GImGui;
     if (text_end_full == NULL)
         text_end_full = FindRenderedTextEnd(text);
+    FerpectTranslate(text, text_end_full);
     const ImVec2 text_size = text_size_if_known ? *text_size_if_known : CalcTextSize(text, text_end_full, false, 0.0f);
 
     //draw_list->AddLineV(pos_max.x, pos_min.y - 4, pos_max.y + 6, IM_COL32(0, 0, 255, 255));
@@ -6466,6 +6482,7 @@ ImVec2 ImGui::CalcTextSize(const char* text, const char* text_end, bool hide_tex
         text_display_end = FindRenderedTextEnd(text, text_end);      // Hide anything after a '##' string
     else
         text_display_end = text_end;
+    FerpectTranslate(text, text_display_end);
 
     ImFont* font = g.Font;
     const float font_size = g.FontSize;
