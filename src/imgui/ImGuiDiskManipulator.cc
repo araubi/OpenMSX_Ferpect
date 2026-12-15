@@ -6,6 +6,7 @@
 #include "ImGuiMedia.hh"
 #include "ImGuiOpenFile.hh"
 #include "ImGuiUtils.hh"
+#include "MacFrontEnd.hh"
 
 #include "DiskChanger.hh"
 #include "DiskImageUtils.hh"
@@ -502,6 +503,15 @@ void ImGuiDiskManipulator::paint(MSXMotherBoard* /*motherBoard*/)
 			});
 		});
 
+		if constexpr (mac::NATIVE_UI) {
+			// FERPECT (macOS): standard alerts instead of the ImGui popups
+			if (renameMsxEntry)    mac::defer([this] { nativeRename(); });
+			if (openCheckTransfer) mac::defer([this] { nativeConfirmOverwrite(); });
+			if (createMsxDir)      mac::defer([this] { nativeNewMsxDir(); });
+			if (createHostDir)     mac::defer([this] { nativeNewHostDir(); });
+			renameMsxEntry = openCheckTransfer = createMsxDir = createHostDir = false;
+		}
+
 		const char* const renameTitle = "Rename";
 		if (renameMsxEntry) {
 			editModal.clear();
@@ -870,6 +880,91 @@ bool ImGuiDiskManipulator::setupTransferHostToMsx(DrivePartitionTar& stuff)
 		transferHostToMsxPhase = CHECK;
 		return true; // open modal window
 	}
+}
+
+void ImGuiDiskManipulator::nativeRename()
+{
+	auto newName = mac::runTextInput(
+		mac::tr("Rename"), strCat(mac::tr("New name for:"), ' ', renameFrom),
+		renameFrom, mac::tr("Rename"));
+	if (!newName || newName->empty() || (*newName == renameFrom)) return;
+	if (auto stuff = getMsxStuff()) {
+		std::string error;
+		try {
+			stuff->tar->chdir(msxDir);
+			error = stuff->tar->renameItem(renameFrom, *newName);
+		} catch (MSXException& e) {
+			error = e.getMessage();
+		}
+		if (!error.empty()) {
+			manager.printError("Couldn't rename ", renameFrom,
+			                   " to ", *newName, ": ", error);
+		}
+	}
+	msxRefresh();
+}
+
+void ImGuiDiskManipulator::nativeConfirmOverwrite()
+{
+	std::string text;
+	auto addList = [&](std::string_view header, const std::vector<FileInfo>& list) {
+		if (list.empty()) return;
+		if (!text.empty()) text += "\n\n";
+		strAppend(text, mac::tr(header), ':');
+		for (const auto& f : list) strAppend(text, "\n    ", f.filename);
+	};
+	addList("These files already exist and will be overwritten", existingFiles);
+	addList("These directories already exist and will be overwritten", existingDirs);
+	if (!duplicateEntries.empty()) {
+		if (!text.empty()) text += "\n\n";
+		strAppend(text, mac::tr("These host entries will map to the same MSX entry"), ':');
+		for (const auto& [msxName, hostEntries] : duplicateEntries) {
+			strAppend(text, "\n    ", msxName, ':');
+			for (const auto& host : hostEntries) strAppend(text, "\n        ", host.filename);
+		}
+	}
+	int choice = mac::runAlert(
+		mac::tr("Confirm overwrite?"), text,
+		{mac::tr("Preserve"), mac::tr("Overwrite"), mac::tr("Cancel")}, 2,
+		mac::AlertStyle::WARNING);
+	transferHostToMsxPhase = (choice == 0) ? EXECUTE_PRESERVE
+	                       : (choice == 1) ? EXECUTE_OVERWRITE
+	                                       : IDLE;
+	if (transferHostToMsxPhase == IDLE) return;
+	if (auto stuff = getMsxStuff()) {
+		executeTransferHostToMsx(*stuff);
+	} else {
+		transferHostToMsxPhase = IDLE;
+	}
+}
+
+void ImGuiDiskManipulator::nativeNewMsxDir()
+{
+	auto name = mac::runTextInput(
+		mac::tr("Create new MSX directory"),
+		strCat(mac::tr("Create new directory in:"), '\n', driveDisplayName(selectedDrive), '\n', msxDir),
+		{}, mac::tr("Create"));
+	if (!name || name->empty()) return;
+	if (auto stuff = getMsxStuff()) {
+		try {
+			stuff->tar->chdir(msxDir);
+			stuff->tar->mkdir(*name);
+		} catch (MSXException& e) {
+			manager.printError("Couldn't create new MSX directory: ", e.getMessage());
+		}
+	}
+	msxRefresh();
+}
+
+void ImGuiDiskManipulator::nativeNewHostDir()
+{
+	auto name = mac::runTextInput(
+		mac::tr("Create new host directory"),
+		strCat(mac::tr("Create new directory in:"), '\n', hostDir),
+		{}, mac::tr("Create"));
+	if (!name || name->empty()) return;
+	FileOperations::mkdirp(FileOperations::join(hostDir, *name));
+	hostRefresh();
 }
 
 void ImGuiDiskManipulator::executeTransferHostToMsx(DrivePartitionTar& stuff)

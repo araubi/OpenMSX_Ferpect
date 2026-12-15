@@ -16,6 +16,8 @@
 	<string>Indicadores de la CPU</string>
 	<key>CPU Registers</key>
 	<string>Registros de la CPU</string>
+	<key>Cancel</key>
+	<string>Cancelar</string>
 	<key>Cartridge Slot</key>
 	<string>Ranura de cartucho</string>
 	<key>Cassette</key>
@@ -30,10 +32,30 @@
 	<string>Configurar los mensajes…</string>
 	<key>Configure OSD Icons...</key>
 	<string>Configurar los iconos en pantalla…</string>
+	<key>Configure...</key>
+	<string>Configurar…</string>
+	<key>Confirm</key>
+	<string>Confirmar</string>
+	<key>Confirm delete</key>
+	<string>Confirmar borrado</string>
+	<key>Confirm overwrite</key>
+	<string>Confirmar sobrescritura</string>
+	<key>Confirm overwrite?</key>
+	<string>¿Confirmar sobrescritura?</string>
+	<key>Confirm power cycle</key>
+	<string>Confirmar apagado y encendido</string>
 	<key>Console</key>
 	<string>Consola</string>
 	<key>Copy Screen Text</key>
 	<string>Copiar el texto de la pantalla</string>
+	<key>Create</key>
+	<string>Crear</string>
+	<key>Create new MSX directory</key>
+	<string>Crear directorio en el MSX</string>
+	<key>Create new directory in:</key>
+	<string>Crear directorio en:</string>
+	<key>Create new host directory</key>
+	<string>Crear carpeta en el Mac</string>
 	<key>Debugger</key>
 	<string>Depurador</string>
 	<key>Deflicker</key>
@@ -56,6 +78,8 @@
 	<string>Expulsar</string>
 	<key>English</key>
 	<string>Inglés</string>
+	<key>Error</key>
+	<string>Error</string>
 	<key>FAQ</key>
 	<string>Preguntas frecuentes</string>
 	<key>Fast Forward</key>
@@ -100,6 +124,8 @@
 	<string>Memoria</string>
 	<key>Menu Language</key>
 	<string>Idioma de los menús</string>
+	<key>Message</key>
+	<string>Mensaje</string>
 	<key>Message Log</key>
 	<string>Registro de mensajes</string>
 	<key>Minimize</key>
@@ -108,12 +134,30 @@
 	<string>Más opciones…</string>
 	<key>Mute</key>
 	<string>Silenciar</string>
+	<key>New name for:</key>
+	<string>Nombre nuevo para:</string>
 	<key>Normal Size (x1)</key>
 	<string>Tamaño normal (x1)</string>
+	<key>OK</key>
+	<string>Aceptar</string>
 	<key>Open a cartridge, disk, cassette or other file</key>
 	<string>Abrir un cartucho, disco, cinta u otro archivo</string>
 	<key>Open...</key>
 	<string>Abrir…</string>
+	<key>Overwrite</key>
+	<string>Sobrescribir</string>
+	<key>Overwrite MIDI file '%@'?</key>
+	<string>¿Sobrescribir el archivo MIDI «%@»?</string>
+	<key>Overwrite recording with name '%@'?</key>
+	<string>¿Sobrescribir la grabación «%@»?</string>
+	<key>Overwrite replay with name '%@'?</key>
+	<string>¿Sobrescribir la repetición «%@»?</string>
+	<key>Overwrite save state with name '%@'?</key>
+	<string>¿Sobrescribir el estado guardado «%@»?</string>
+	<key>Overwrite screenshot with name '%@'?</key>
+	<string>¿Sobrescribir la captura «%@»?</string>
+	<key>Overwrite setup with name '%@'?</key>
+	<string>¿Sobrescribir la configuración «%@»?</string>
 	<key>PAL TV Proportions</key>
 	<string>Proporción de televisor PAL</string>
 	<key>Palette Editor</key>
@@ -126,6 +170,8 @@
 	<string>Visor del plotter</string>
 	<key>Power</key>
 	<string>Encendido</string>
+	<key>Preserve</key>
+	<string>Conservar</string>
 	<key>Probe/Trace Viewer</key>
 	<string>Visor de sondas y trazas</string>
 	<key>Quadruple Size (x4)</key>
@@ -140,6 +186,8 @@
 	<string>Visor del haz de barrido</string>
 	<key>Record Audio/Video...</key>
 	<string>Grabar audio y vídeo…</string>
+	<key>Rename</key>
+	<string>Renombrar</string>
 	<key>Reset</key>
 	<string>Reiniciar</string>
 	<key>Reverse Bar</key>
@@ -176,6 +224,10 @@
 	<string>Pila</string>
 	<key>Status Bar</key>
 	<string>Barra de estado</string>
+	<key>Switching hard disk image requires a power cycle of the MSX.
+Are you sure you want to proceed?</key>
+	<string>Para cambiar la imagen de disco duro hay que apagar y encender el MSX.
+¿Quieres continuar?</string>
 	<key>Symbol Manager</key>
 	<string>Gestor de símbolos</string>
 	<key>System Default</key>
@@ -184,6 +236,12 @@
 	<string>Reproductor de cintas…</string>
 	<key>Test MSX Hardware...</key>
 	<string>Probar el hardware MSX…</string>
+	<key>These directories already exist and will be overwritten</key>
+	<string>Estos directorios ya existen y se sobrescribirán</string>
+	<key>These files already exist and will be overwritten</key>
+	<string>Estos archivos ya existen y se sobrescribirán</string>
+	<key>These host entries will map to the same MSX entry</key>
+	<string>Estos elementos del Mac corresponden a la misma entrada del MSX</string>
 	<key>Tool Bar</key>
 	<string>Barra de herramientas</string>
 	<key>Tool Windows as Mac Windows</key>
@@ -210,6 +268,8 @@
 	<string>Visualización</string>
 	<key>Virtual Keyboard</key>
 	<string>Teclado virtual</string>
+	<key>Warning</key>
+	<string>Aviso</string>
 	<key>Watch Expression</key>
 	<string>Expresiones vigiladas</string>
 	<key>Window</key>

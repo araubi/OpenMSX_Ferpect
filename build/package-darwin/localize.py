@@ -133,6 +133,38 @@ ES = {
     "Setup Guide": "Guía de instalación",
     "User Manual": "Manual de uso",
     "About openMSX (credits)": "Acerca de openMSX (créditos)",
+
+    # alerts (the ImGui modal windows, as standard alerts)
+    "OK": "Aceptar",
+    "Cancel": "Cancelar",
+    "Configure...": "Configurar…",
+    "Error": "Error",
+    "Warning": "Aviso",
+    "Message": "Mensaje",
+    "Confirm": "Confirmar",
+    "Confirm delete": "Confirmar borrado",
+    "Confirm overwrite": "Confirmar sobrescritura",
+    "Confirm power cycle": "Confirmar apagado y encendido",
+    "Switching hard disk image requires a power cycle of the MSX.\nAre you sure you want to proceed?":
+        "Para cambiar la imagen de disco duro hay que apagar y encender el MSX.\n¿Quieres continuar?",
+    "Overwrite setup with name '%@'?": "¿Sobrescribir la configuración «%@»?",
+    "Overwrite save state with name '%@'?": "¿Sobrescribir el estado guardado «%@»?",
+    "Overwrite replay with name '%@'?": "¿Sobrescribir la repetición «%@»?",
+    "Overwrite screenshot with name '%@'?": "¿Sobrescribir la captura «%@»?",
+    "Overwrite recording with name '%@'?": "¿Sobrescribir la grabación «%@»?",
+    "Overwrite MIDI file '%@'?": "¿Sobrescribir el archivo MIDI «%@»?",
+    "Rename": "Renombrar",
+    "New name for:": "Nombre nuevo para:",
+    "Create": "Crear",
+    "Create new MSX directory": "Crear directorio en el MSX",
+    "Create new host directory": "Crear carpeta en el Mac",
+    "Create new directory in:": "Crear directorio en:",
+    "Confirm overwrite?": "¿Confirmar sobrescritura?",
+    "Preserve": "Conservar",
+    "Overwrite": "Sobrescribir",
+    "These files already exist and will be overwritten": "Estos archivos ya existen y se sobrescribirán",
+    "These directories already exist and will be overwritten": "Estos directorios ya existen y se sobrescribirán",
+    "These host entries will map to the same MSX entry": "Estos elementos del Mac corresponden a la misma entrada del MSX",
 }
 
 here = os.path.dirname(os.path.abspath(__file__))

@@ -2,6 +2,7 @@
 
 #include "ImGuiCpp.hh"
 #include "ImGuiManager.hh"
+#include "MacFrontEnd.hh"
 #include "KeyMappings.hh"
 
 #include "BooleanSetting.hh"
@@ -92,6 +93,20 @@ std::expected<unsigned, std::string> parseAddressExpr(
 
 void ConfirmDialog::execute()
 {
+	if constexpr (mac::NATIVE_UI) {
+		// FERPECT (macOS): a standard alert instead of the ImGui popup
+		if (doOpen) {
+			doOpen = false;
+			mac::defer([title = mac::tr(mac::plainTitle(title)), text = mac::trQuoted(text),
+			            action = std::move(action)] {
+				if (mac::runAlert(title, text, {mac::tr("OK"), mac::tr("Cancel")}, 1) == 0) {
+					if (action) action();
+				}
+			});
+			action = {};
+		}
+		return;
+	}
 	if (doOpen) {
 		doOpen = false;
 		ImGui::OpenPopup(title.c_str());

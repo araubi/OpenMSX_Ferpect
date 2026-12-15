@@ -265,8 +265,67 @@ void openURL(const std::string& url)
 	}
 }
 
+static int trLanguage = 0;
+
+void setLanguage(int language)
+{
+	trLanguage = language;
+}
+
+int runAlert(const std::string& title, const std::string& text,
+             const std::vector<std::string>& buttons, int cancelButton,
+             AlertStyle style)
+{
+	@autoreleasepool {
+		NSAlert* alert = [[NSAlert alloc] init];
+		alert.messageText = toNS(title);
+		alert.informativeText = toNS(text);
+		alert.alertStyle = (style == AlertStyle::CRITICAL) ? NSAlertStyleCritical
+		                 : (style == AlertStyle::WARNING)  ? NSAlertStyleWarning
+		                                                   : NSAlertStyleInformational;
+		int i = 0;
+		for (const auto& b : buttons) {
+			NSButton* button = [alert addButtonWithTitle:toNS(b)];
+			if (i == cancelButton) button.keyEquivalent = @"\033";
+			++i;
+		}
+		NSModalResponse response = [alert runModal];
+		int index = int(response - NSAlertFirstButtonReturn);
+		if ((index < 0) || (index >= int(buttons.size()))) {
+			return (cancelButton >= 0) ? cancelButton : 0;
+		}
+		return index;
+	}
+}
+
+std::optional<std::string> runTextInput(
+	const std::string& title, const std::string& text,
+	const std::string& initial, const std::string& okButton)
+{
+	@autoreleasepool {
+		NSAlert* alert = [[NSAlert alloc] init];
+		alert.messageText = toNS(title);
+		alert.informativeText = toNS(text);
+		alert.alertStyle = NSAlertStyleInformational;
+		[alert addButtonWithTitle:toNS(okButton)];
+		NSButton* cancel = [alert addButtonWithTitle:toNS(tr("Cancel"))];
+		cancel.keyEquivalent = @"\033";
+		NSTextField* field = [[NSTextField alloc] initWithFrame:NSMakeRect(0, 0, 280, 24)];
+		field.stringValue = toNS(initial);
+		alert.accessoryView = field;
+		alert.window.initialFirstResponder = field;
+		if ([alert runModal] != NSAlertFirstButtonReturn) return {};
+		const char* utf8 = field.stringValue.UTF8String;
+		return std::string(utf8 ? utf8 : "");
+	}
+}
+
 std::string tr(std::string_view english, const char* language)
 {
+	if (!language) {
+		if (trLanguage == 1) return std::string(english);
+		if (trLanguage == 2) language = "es";
+	}
 	@autoreleasepool {
 		NSBundle* bundle = [NSBundle mainBundle];
 		if (language) {

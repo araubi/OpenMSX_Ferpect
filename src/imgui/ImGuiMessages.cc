@@ -3,6 +3,7 @@
 #include "CustomFont.h"
 #include "ImGuiCpp.hh"
 #include "ImGuiManager.hh"
+#include "MacFrontEnd.hh"
 #include "ImGuiUtils.hh"
 
 #include "GlobalCliComm.hh"
@@ -160,6 +161,36 @@ bool ImGuiMessages::paintButtons()
 
 void ImGuiMessages::paintModal()
 {
+	if constexpr (mac::NATIVE_UI) {
+		// FERPECT (macOS): a standard alert instead of the ImGui popup
+		if (doOpenModal) {
+			doOpenModal = false;
+			std::string text;
+			auto worst = CliComm::LogLevel::INFO;
+			for (const auto& message : modalMessages) {
+				if (!text.empty()) text += "\n\n";
+				text += message.text;
+				if (message.level == CliComm::LogLevel::LOGLEVEL_ERROR) {
+					worst = CliComm::LogLevel::LOGLEVEL_ERROR;
+				} else if ((message.level == CliComm::LogLevel::WARNING) && (worst == CliComm::LogLevel::INFO)) {
+					worst = CliComm::LogLevel::WARNING;
+				}
+			}
+			modalMessages.clear();
+			auto title = mac::tr((worst == CliComm::LogLevel::LOGLEVEL_ERROR) ? "Error"
+			                   : (worst == CliComm::LogLevel::WARNING)        ? "Warning"
+			                                                        : "Message");
+			auto style = (worst == CliComm::LogLevel::LOGLEVEL_ERROR) ? mac::AlertStyle::CRITICAL
+			           : (worst == CliComm::LogLevel::WARNING)        ? mac::AlertStyle::WARNING
+			                                                : mac::AlertStyle::INFO;
+			mac::defer([this, title, text, style] {
+				if (mac::runAlert(title, text, {mac::tr("OK"), mac::tr("Configure...")}, 0, style) == 1) {
+					configureWindow.raise();
+				}
+			});
+		}
+		return;
+	}
 	if (doOpenModal) {
 		doOpenModal = false;
 		ImGui::OpenPopup("Message");

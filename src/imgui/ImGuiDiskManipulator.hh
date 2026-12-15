@@ -72,6 +72,11 @@ private:
 	[[nodiscard]] bool setupTransferHostToMsx(DrivePartitionTar& stuff);
 	void executeTransferHostToMsx(DrivePartitionTar& stuff);
 	void transferMsxToHost(DrivePartitionTar& stuff);
+	// FERPECT (macOS): the same questions with standard alerts
+	void nativeRename();
+	void nativeConfirmOverwrite();
+	void nativeNewMsxDir();
+	void nativeNewHostDir();
 
 private:
 	struct PartitionSize {

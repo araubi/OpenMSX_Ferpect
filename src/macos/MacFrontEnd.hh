@@ -18,6 +18,28 @@ struct SDL_Window;
 
 namespace openmsx::mac {
 
+/** How to run something from the openMSX main loop instead of from the
+  * middle of drawing a frame (set by ImGuiManager). The native dialogs are
+  * modal: they must not be shown while ImGui is drawing. */
+inline std::function<void(std::function<void()>)> deferToMainLoop;
+
+inline void defer(std::function<void()> action)
+{
+	if (deferToMainLoop) {
+		deferToMainLoop(std::move(action));
+	} else {
+		action();
+	}
+}
+
+enum class AlertStyle { INFO, WARNING, CRITICAL };
+
+/** The title of an ImGui window without its "##id" part. */
+[[nodiscard]] inline std::string plainTitle(std::string_view title)
+{
+	return std::string(title.substr(0, title.find("##")));
+}
+
 #ifdef __APPLE__
 
 inline constexpr bool NATIVE_UI = true;
@@ -39,6 +61,22 @@ void configureMainWindow(SDL_Window* window);
 [[nodiscard]] std::optional<std::string> runSavePanel(
 	const std::string& title, const std::vector<std::string>& extensions,
 	const std::string& startDir);
+
+/** Standard alert (modal). The first button is the default one (Return).
+  * 'cancelButton' is the index of the button that Escape chooses, or -1.
+  * Returns the index of the chosen button. */
+int runAlert(const std::string& title, const std::string& text,
+             const std::vector<std::string>& buttons, int cancelButton = -1,
+             AlertStyle style = AlertStyle::INFO);
+
+/** Alert with one line of text to edit (modal). Empty when cancelled. */
+[[nodiscard]] std::optional<std::string> runTextInput(
+	const std::string& title, const std::string& text,
+	const std::string& initial, const std::string& okButton);
+
+/** Language of the texts that tr() gives when it gets no language:
+  * 0 = the one of the system, 1 = English, 2 = Spanish. */
+void setLanguage(int language);
 
 /** Standard "About" panel. */
 void showAbout(const std::string& version);
@@ -63,11 +101,34 @@ inline void configureMainWindow(SDL_Window* /*window*/) {}
 [[nodiscard]] inline std::optional<std::string> runSavePanel(
 	const std::string& /*title*/, const std::vector<std::string>& /*extensions*/,
 	const std::string& /*startDir*/) { return {}; }
+inline int runAlert(const std::string& /*title*/, const std::string& /*text*/,
+                    const std::vector<std::string>& /*buttons*/, int /*cancelButton*/ = -1,
+                    AlertStyle /*style*/ = AlertStyle::INFO) { return 0; }
+[[nodiscard]] inline std::optional<std::string> runTextInput(
+	const std::string& /*title*/, const std::string& /*text*/,
+	const std::string& /*initial*/, const std::string& /*okButton*/) { return {}; }
+inline void setLanguage(int /*language*/) {}
 inline void showAbout(const std::string& /*version*/) {}
 inline void openURL(const std::string& /*url*/) {}
 [[nodiscard]] inline std::string tr(std::string_view english, const char* /*language*/ = nullptr) { return std::string(english); }
 
 #endif
+
+/** Translate a text that has a name between single quotes: the table has it
+  * with "%@" in the place of the name ("Overwrite replay with name '%@'?"). */
+[[nodiscard]] inline std::string trQuoted(std::string_view text)
+{
+	auto b = text.find('\'');
+	auto e = text.rfind('\'');
+	if ((b == std::string_view::npos) || (e <= b)) return tr(text);
+	auto key = std::string(text.substr(0, b + 1)) + "%@" + std::string(text.substr(e));
+	auto result = tr(key);
+	if (result == key) return std::string(text);
+	if (auto pos = result.find("%@"); pos != std::string::npos) {
+		result.replace(pos, 2, text.substr(b + 1, e - b - 1));
+	}
+	return result;
+}
 
 } // namespace openmsx::mac
 

@@ -516,6 +516,15 @@ static bool hoverMenuBar()
 
 void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 {
+	if constexpr (mac::NATIVE_UI) {
+		// FERPECT (macOS): the native dialogs follow the language of the menus
+		mac::setLanguage(nativeMenuLanguage);
+		if (!mac::deferToMainLoop) {
+			mac::deferToMainLoop = [this](std::function<void()> action) {
+				executeDelayed(std::move(action));
+			};
+		}
+	}
 	im::ScopedFont sf(fontProp);
 
 	// Apply added/removed parts. Avoids iterating over a changing vector.

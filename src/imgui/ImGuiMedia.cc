@@ -4,6 +4,7 @@
 #include "ImGuiManager.hh"
 #include "ImGuiOpenFile.hh"
 #include "ImGuiUtils.hh"
+#include "MacFrontEnd.hh"
 
 #include "CartridgeSlotManager.hh"
 #include "CassettePlayer.hh"
@@ -715,7 +716,21 @@ void ImGuiMedia::showMenu(MSXMotherBoard* motherBoard)
 
 	if (switchHdAction) {
 		if (motherBoard) {
-			if (motherBoard->isPowered()) {
+			if (mac::NATIVE_UI && motherBoard->isPowered()) {
+				// FERPECT (macOS): a standard alert instead of the ImGui popup
+				mac::defer([this, action = std::move(switchHdAction)] {
+					if (mac::runAlert(mac::tr("Confirm power cycle"),
+					                  mac::tr("Switching hard disk image requires a power cycle of the MSX.\n"
+					                          "Are you sure you want to proceed?"),
+					                  {mac::tr("OK"), mac::tr("Cancel")}, 1) != 0) return;
+					auto* board = manager.getReactor().getMotherBoard();
+					if (!board) return;
+					board->powerDown();
+					action();
+					board->powerUp();
+				});
+				switchHdAction = {};
+			} else if (motherBoard->isPowered()) {
 				static constexpr auto confirmSwitchHdTitle = "Confirm power cycle";
 				ImGui::OpenPopup(confirmSwitchHdTitle);
 				im::PopupModal(confirmSwitchHdTitle, nullptr, ImGuiWindowFlags_AlwaysAutoResize, [&]{
