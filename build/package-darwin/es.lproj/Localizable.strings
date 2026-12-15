@@ -8,6 +8,10 @@
 	<string>Acerca de openMSX (créditos)</string>
 	<key>Audio Channel Viewer</key>
 	<string>Visor de canales de audio</string>
+	<key>Audio channel viewer</key>
+	<string>Visor de canales de sonido</string>
+	<key>Bitmap viewer</key>
+	<string>Visor de mapa de bits</string>
 	<key>Breakpoints</key>
 	<string>Puntos de ruptura</string>
 	<key>Bring All to Front</key>
@@ -16,8 +20,16 @@
 	<string>Indicadores de la CPU</string>
 	<key>CPU Registers</key>
 	<string>Registros de la CPU</string>
+	<key>CPU flags</key>
+	<string>Banderas de la CPU</string>
+	<key>CPU registers</key>
+	<string>Registros de la CPU</string>
+	<key>Calibrate joysticks</key>
+	<string>Calibrar joysticks</string>
 	<key>Cancel</key>
 	<string>Cancelar</string>
+	<key>Capture screenshot</key>
+	<string>Capturar pantalla</string>
 	<key>Cartridge Slot</key>
 	<string>Ranura de cartucho</string>
 	<key>Cassette</key>
@@ -26,12 +38,18 @@
 	<string>Buscador de trucos</string>
 	<key>Close</key>
 	<string>Cerrar</string>
+	<key>Configure Icons</key>
+	<string>Configurar iconos</string>
 	<key>Configure MSX Joysticks...</key>
 	<string>Configurar los joysticks MSX…</string>
+	<key>Configure MSX joysticks</key>
+	<string>Configurar joysticks del MSX</string>
 	<key>Configure Messages...</key>
 	<string>Configurar los mensajes…</string>
 	<key>Configure OSD Icons...</key>
 	<string>Configurar los iconos en pantalla…</string>
+	<key>Configure messages</key>
+	<string>Configurar mensajes</string>
 	<key>Configure...</key>
 	<string>Configurar…</string>
 	<key>Confirm</key>
@@ -56,8 +74,12 @@
 	<string>Crear directorio en:</string>
 	<key>Create new host directory</key>
 	<string>Crear carpeta en el Mac</string>
+	<key>Dear ImGui User Guide</key>
+	<string>Guía de uso de Dear ImGui</string>
 	<key>Debugger</key>
 	<string>Depurador</string>
+	<key>Debugger tool bar</key>
+	<string>Barra del depurador</string>
 	<key>Deflicker</key>
 	<string>Quitar parpadeo</string>
 	<key>Deinterlace</key>
@@ -67,13 +89,17 @@
 	<key>Disk Drive</key>
 	<string>Unidad de disco</string>
 	<key>Disk Manipulator</key>
-	<string>Manipulador de discos</string>
+	<string>Gestor de discos</string>
 	<key>Double Size (x2)</key>
 	<string>Tamaño doble (x2)</string>
 	<key>Edit</key>
 	<string>Edición</string>
 	<key>Edit Shortcuts...</key>
 	<string>Editar los atajos…</string>
+	<key>Edit shortcut</key>
+	<string>Editar atajo</string>
+	<key>Edit shortcuts</key>
+	<string>Editar atajos</string>
 	<key>Eject</key>
 	<string>Expulsar</string>
 	<key>English</key>
@@ -104,6 +130,8 @@
 	<string>Ocultar openMSX</string>
 	<key>I/O Ports</key>
 	<string>Puertos de E/S</string>
+	<key>I/O ports</key>
+	<string>Puertos de E/S</string>
 	<key>Insert a cartridge</key>
 	<string>Insertar un cartucho</string>
 	<key>Insert a cassette</key>
@@ -116,14 +144,20 @@
 	<string>Cargar estado…</string>
 	<key>Load a saved state</key>
 	<string>Cargar un estado guardado</string>
+	<key>MSX Music Viewer</key>
+	<string>Visor de MSX-MUSIC</string>
 	<key>MSX-Music Viewer</key>
 	<string>Visor de MSX-Music</string>
+	<key>Mac Look in Tool Windows</key>
+	<string>Aspecto de Mac en las ventanas de herramientas</string>
 	<key>Machine</key>
 	<string>Máquina</string>
 	<key>Memory</key>
 	<string>Memoria</string>
 	<key>Menu Language</key>
 	<string>Idioma de los menús</string>
+	<key>Merge Tool Windows into Tabs</key>
+	<string>Agrupar las ventanas de herramientas en pestañas</string>
 	<key>Message</key>
 	<string>Mensaje</string>
 	<key>Message Log</key>
@@ -162,11 +196,15 @@
 	<string>Proporción de televisor PAL</string>
 	<key>Palette Editor</key>
 	<string>Editor de paleta</string>
+	<key>Palette editor</key>
+	<string>Editor de paleta</string>
 	<key>Paste into the MSX</key>
 	<string>Pegar en el MSX</string>
 	<key>Pause</key>
 	<string>Pausa</string>
 	<key>Plotter Viewer</key>
+	<string>Visor del plotter</string>
+	<key>Plotter viewer</key>
 	<string>Visor del plotter</string>
 	<key>Power</key>
 	<string>Encendido</string>
@@ -180,12 +218,22 @@
 	<string>Cargar estado rápido</string>
 	<key>Quick Save State</key>
 	<string>Guardar estado rápido</string>
+	<key>Quick Setup Editor</key>
+	<string>Editor de configuraciones rápidas</string>
 	<key>Quit openMSX</key>
 	<string>Salir de openMSX</string>
 	<key>Raster Beam Viewer</key>
 	<string>Visor del haz de barrido</string>
+	<key>Raster beam - configure traces</key>
+	<string>Haz de barrido: configurar trazas</string>
+	<key>Raster beam viewer</key>
+	<string>Visor del haz de barrido</string>
+	<key>Record</key>
+	<string>Grabar</string>
 	<key>Record Audio/Video...</key>
 	<string>Grabar audio y vídeo…</string>
+	<key>Record MIDI</key>
+	<string>Grabar MIDI</string>
 	<key>Rename</key>
 	<string>Renombrar</string>
 	<key>Reset</key>
@@ -196,6 +244,12 @@
 	<string>Rebobinar</string>
 	<key>SCC Viewer</key>
 	<string>Visor de SCC</string>
+	<key>SMS VDP registers</key>
+	<string>Registros del VDP de SMS</string>
+	<key>SMS VDP sprite viewer</key>
+	<string>Visor de sprites del VDP de SMS</string>
+	<key>SMS VDP tile viewer</key>
+	<string>Visor de patrones del VDP de SMS</string>
 	<key>Save Screenshot</key>
 	<string>Guardar captura de pantalla</string>
 	<key>Screenshot Options...</key>
@@ -204,6 +258,14 @@
 	<string>Elegir tipo de letra…</string>
 	<key>Select MSX Machine...</key>
 	<string>Elegir máquina MSX…</string>
+	<key>Select MSX machine</key>
+	<string>Elegir máquina MSX</string>
+	<key>Select font</key>
+	<string>Elegir tipo de letra</string>
+	<key>Select probes and traces</key>
+	<string>Elegir sondas y trazas</string>
+	<key>Separate Tool Windows</key>
+	<string>Separar las ventanas de herramientas</string>
 	<key>Services</key>
 	<string>Servicios</string>
 	<key>Settings</key>
@@ -214,12 +276,18 @@
 	<string>Mostrar todo</string>
 	<key>Slot Map</key>
 	<string>Mapa de slots</string>
+	<key>Slot map</key>
+	<string>Mapa de ranuras</string>
 	<key>Slots</key>
-	<string>Slots</string>
+	<string>Ranuras</string>
 	<key>Sound Chip Settings...</key>
 	<string>Ajustes de los chips de sonido…</string>
+	<key>Sound chip settings</key>
+	<string>Ajustes de los chips de sonido</string>
 	<key>Spanish</key>
 	<string>Castellano</string>
+	<key>Sprite viewer</key>
+	<string>Visor de sprites</string>
 	<key>Stack</key>
 	<string>Pila</string>
 	<key>Status Bar</key>
@@ -232,28 +300,44 @@ Are you sure you want to proceed?</key>
 	<string>Gestor de símbolos</string>
 	<key>System Default</key>
 	<string>Por defecto (el del sistema)</string>
+	<key>Tape Deck</key>
+	<string>Reproductor de cinta</string>
 	<key>Tape Deck...</key>
 	<string>Reproductor de cintas…</string>
 	<key>Test MSX Hardware...</key>
 	<string>Probar el hardware MSX…</string>
+	<key>Test MSX hardware</key>
+	<string>Probar el hardware MSX</string>
 	<key>These directories already exist and will be overwritten</key>
 	<string>Estos directorios ya existen y se sobrescribirán</string>
 	<key>These files already exist and will be overwritten</key>
 	<string>Estos archivos ya existen y se sobrescribirán</string>
 	<key>These host entries will map to the same MSX entry</key>
 	<string>Estos elementos del Mac corresponden a la misma entrada del MSX</string>
+	<key>Tile viewer</key>
+	<string>Visor de patrones</string>
 	<key>Tool Bar</key>
 	<string>Barra de herramientas</string>
 	<key>Tool Windows as Mac Windows</key>
 	<string>Ventanas de herramientas como ventanas de Mac</string>
 	<key>Tools</key>
 	<string>Herramientas</string>
+	<key>Trace Viewer Help</key>
+	<string>Ayuda del visor de trazas</string>
 	<key>Trainer Selector</key>
-	<string>Selector de trucos</string>
+	<string>Selector de trainers</string>
 	<key>Triple Size (x3)</key>
 	<string>Tamaño triple (x3)</string>
 	<key>User Manual</key>
 	<string>Manual de uso</string>
+	<key>V9990 bitmap viewer</key>
+	<string>Visor de mapa de bits del V9990</string>
+	<key>V9990 registers</key>
+	<string>Registros del V9990</string>
+	<key>V9990 sprite viewer</key>
+	<string>Visor de sprites del V9990</string>
+	<key>V9990 tile viewer</key>
+	<string>Visor de patrones del V9990</string>
 	<key>VDP Bitmap Viewer</key>
 	<string>Visor de mapa de bits del VDP</string>
 	<key>VDP Register Viewer</key>
@@ -262,23 +346,33 @@ Are you sure you want to proceed?</key>
 	<string>Visor de sprites del VDP</string>
 	<key>VDP Tile Viewer</key>
 	<string>Visor de patrones del VDP</string>
+	<key>VDP registers</key>
+	<string>Registros del VDP</string>
 	<key>VSync</key>
 	<string>Sincronía vertical</string>
 	<key>View</key>
 	<string>Visualización</string>
 	<key>Virtual Keyboard</key>
 	<string>Teclado virtual</string>
+	<key>Virtual keyboard</key>
+	<string>Teclado virtual</string>
 	<key>Warning</key>
 	<string>Aviso</string>
 	<key>Watch Expression</key>
+	<string>Expresiones vigiladas</string>
+	<key>Watch expression</key>
 	<string>Expresiones vigiladas</string>
 	<key>Window</key>
 	<string>Ventana</string>
 	<key>Zoom</key>
 	<string>Zoom</string>
+	<key>memory</key>
+	<string>Memoria</string>
 	<key>openMSX</key>
 	<string>openMSX</string>
 	<key>openMSX Menu Bar in the Window</key>
 	<string>Barra de menús de openMSX en la ventana</string>
+	<key>stack</key>
+	<string>Pila</string>
 </dict>
 </plist>

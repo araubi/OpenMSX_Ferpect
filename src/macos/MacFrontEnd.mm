@@ -272,6 +272,33 @@ void setLanguage(int language)
 	trLanguage = language;
 }
 
+bool isDarkAppearance()
+{
+	@autoreleasepool {
+		if (@available(macOS 10.14, *)) {
+			NSAppearanceName name = [NSApp.effectiveAppearance
+				bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]];
+			return [name isEqualToString:NSAppearanceNameDarkAqua];
+		}
+		return false;
+	}
+}
+
+std::array<float, 3> accentColor()
+{
+	@autoreleasepool {
+		if (@available(macOS 10.14, *)) {
+			NSColor* color = [NSColor.controlAccentColor
+				colorUsingColorSpace:NSColorSpace.sRGBColorSpace];
+			if (color) {
+				return {float(color.redComponent), float(color.greenComponent),
+				        float(color.blueComponent)};
+			}
+		}
+		return {0.0f, 0.478f, 1.0f};
+	}
+}
+
 int runAlert(const std::string& title, const std::string& text,
              const std::vector<std::string>& buttons, int cancelButton,
              AlertStyle style)

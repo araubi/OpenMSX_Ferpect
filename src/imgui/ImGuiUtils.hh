@@ -333,6 +333,9 @@ void ComboBox(const char* label, Setting& setting, function_ref<std::string(cons
 void ComboBox(VideoSourceSetting& setting);
 void ComboBox(const char* label, VideoSourceSetting& setting);
 
+// FERPECT (macOS): colors and shapes like the controls of macOS.
+void setMacStyle(bool dark, const std::array<float, 3>& accent);
+
 const char* getComboString(int item, const char* itemsSeparatedByZeros);
 
 std::string formatTime(std::optional<double> time);

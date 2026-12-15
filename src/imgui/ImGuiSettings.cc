@@ -6,6 +6,7 @@
 #include "ImGuiOsdIcons.hh"
 #include "ImGuiSoundChip.hh"
 #include "ImGuiUtils.hh"
+#include "MacFrontEnd.hh"
 #include "VectorPath.hh"
 #include "VectorPathDsl.hh"
 
@@ -134,6 +135,36 @@ void ImGuiSettings::loadEnd()
 
 void ImGuiSettings::setStyle() const
 {
+	if constexpr (mac::NATIVE_UI) {
+		// FERPECT (macOS): the look of the system, light or dark as the
+		// system is. Start from the default sizes of ImGui: the Mac look
+		// changes some, and this is also the way back from it.
+		auto& st = ImGui::GetStyle();
+		const ImGuiStyle fresh;
+		st.WindowRounding    = fresh.WindowRounding;
+		st.WindowBorderSize  = fresh.WindowBorderSize;
+		st.ChildRounding     = fresh.ChildRounding;
+		st.PopupRounding     = fresh.PopupRounding;
+		st.PopupBorderSize   = fresh.PopupBorderSize;
+		st.FrameRounding     = fresh.FrameRounding;
+		st.FrameBorderSize   = fresh.FrameBorderSize;
+		st.FramePadding      = fresh.FramePadding;
+		st.GrabRounding      = fresh.GrabRounding;
+		st.GrabMinSize       = fresh.GrabMinSize;
+		st.ScrollbarRounding = fresh.ScrollbarRounding;
+		st.ScrollbarSize     = fresh.ScrollbarSize;
+		st.TabRounding       = fresh.TabRounding;
+		st.TabBorderSize     = fresh.TabBorderSize;
+		st.TabBarBorderSize  = fresh.TabBarBorderSize;
+		st.SeparatorTextBorderSize  = fresh.SeparatorTextBorderSize;
+		st.WindowMenuButtonPosition = fresh.WindowMenuButtonPosition;
+		if (manager.nativeLook) {
+			bool dark = mac::isDarkAppearance();
+			setMacStyle(dark, mac::accentColor());
+			setColors(dark ? 0 : 1);
+			return;
+		}
+	}
 	switch (selectedStyle) {
 	case 0: ImGui::StyleColorsDark();    break;
 	case 1: ImGui::StyleColorsLight();   break;

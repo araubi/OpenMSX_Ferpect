@@ -8,6 +8,11 @@
 #include <imgui_internal.h>
 
 #include <concepts>
+#include <functional>
+#include <map>
+#include <string>
+#include <string_view>
+#include <vector>
 
 // C++ wrapper around the Dear ImGui C-API
 //
@@ -73,8 +78,8 @@ inline bool nativeWindowTitleBars = false;
 inline bool nativeOverlayNext = false;
 inline void nativeOverlayWindow(const char* name)
 {
-	if (!nativeWindowTitleBars) return;
 	nativeOverlayNext = true;
+	if (!nativeWindowTitleBars) return;
 	const auto* window = ImGui::FindWindowByName(name);
 	const auto* mainViewport = ImGui::GetMainViewport();
 	bool inside = true;
@@ -94,9 +99,46 @@ inline void nativeOverlayWindow(const char* name)
 		ImGui::SetNextWindowClass(&windowClass);
 	}
 }
+// FERPECT (macOS): the title of a tool window in the language of the menus.
+// The name that ImGui gets is "<translated title>###<original name>": the
+// identity of the window doesn't depend on the language.
+inline std::function<std::string(std::string_view)> translateWindowTitle; // empty: don't
+inline int windowTitleGeneration = 0; // changes when the language changes
+// The tool windows that were drawn in this frame (names as ImGui got them).
+inline std::vector<std::string> toolWindows;
+[[nodiscard]] inline const char* toolWindowName(const char* name, ImGuiWindowFlags flags)
+{
+	if (!translateWindowTitle) return name;
+	if (nativeOverlayNext || (flags & ImGuiWindowFlags_NoTitleBar)) return name;
+	static std::map<std::string, std::string, std::less<>> cache;
+	static int generation = -1;
+	if (generation != windowTitleGeneration) {
+		generation = windowTitleGeneration;
+		cache.clear();
+	}
+	std::string_view sv = name;
+	auto it = cache.find(sv);
+	if (it == cache.end()) {
+		std::string shown;
+		if (auto p3 = sv.find("###"); p3 != std::string_view::npos) {
+			shown = translateWindowTitle(sv.substr(0, p3));
+			shown += sv.substr(p3);
+		} else {
+			shown = translateWindowTitle(sv.substr(0, sv.find("##")));
+			shown += "###";
+			shown += sv;
+		}
+		it = cache.emplace(std::string(sv), std::move(shown)).first;
+	}
+	toolWindows.push_back(it->second);
+	return it->second.c_str();
+}
 [[nodiscard]] inline ImGuiWindowFlags nativeWindowFlags(const char* name, ImGuiWindowFlags flags)
 {
-	if (!nativeWindowTitleBars) return flags;
+	if (!nativeWindowTitleBars) {
+		nativeOverlayNext = false;
+		return flags;
+	}
 	if (nativeOverlayNext) {
 		nativeOverlayNext = false;
 		return flags;
@@ -116,6 +158,7 @@ inline void nativeOverlayWindow(const char* name)
 // im::Window(): wrapper around ImGui::Begin() / ImGui::End()
 inline bool Window(const char* name, bool* p_open, ImGuiWindowFlags flags, std::invocable<> auto next)
 {
+	name = toolWindowName(name, flags);
 	bool open = ImGui::Begin(name, p_open, nativeWindowFlags(name, flags));
 	if (open) {
 		next();
@@ -140,6 +183,7 @@ struct WindowStatus {
 };
 inline bool Window(const char* name, WindowStatus& status, ImGuiWindowFlags flags, std::invocable<> auto next)
 {
+	name = toolWindowName(name, flags);
 	bool open = ImGui::Begin(name, &status.open, nativeWindowFlags(name, flags));
 	if (open) {
 		if (status.do_raise) {

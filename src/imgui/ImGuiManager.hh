@@ -198,6 +198,10 @@ public:
 	// FERPECT (macOS): language of the native menus:
 	// 0 = the one of the system, 1 = English, 2 = Spanish
 	int nativeMenuLanguage = 0;
+	// FERPECT (macOS): colors, shapes and font of the system in the tool windows
+	bool nativeLook = true;
+	bool mergeToolWindows = false;    // [edge] put the open tool windows in one window with tabs
+	bool separateToolWindows = false; // [edge] and the opposite
 	bool needReloadFont = false;
 	bool statusBarVisible = false;
 	bool statusBarItemVisibilityFps = true;
@@ -245,6 +249,7 @@ private:
 		PersistentElement{"nativeMenuAlsoInWindow", &ImGuiManager::nativeMenuAlsoInWindow},
 		PersistentElement{"nativeToolWindows",   &ImGuiManager::nativeToolWindows},
 		PersistentElementMax{"nativeMenuLanguage", &ImGuiManager::nativeMenuLanguage, 3},
+		PersistentElement{"nativeLook",          &ImGuiManager::nativeLook},
 		PersistentElement{"windowPos",           &ImGuiManager::windowPos},
 		PersistentElement{"statusBarVisible",    &ImGuiManager::statusBarVisible},
 		PersistentElement{"statusBarItemvisibility.fps",                 &ImGuiManager::statusBarItemVisibilityFps},

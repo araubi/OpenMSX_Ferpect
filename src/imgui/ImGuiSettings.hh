@@ -23,6 +23,7 @@ class ImGuiSettings final : public ImGuiPart, private EventListener
 {
 public:
 	explicit ImGuiSettings(ImGuiManager& manager);
+	void setStyle() const; // FERPECT: public, the Mac look follows the system
 	~ImGuiSettings();
 
 	[[nodiscard]] zstring_view iniName() const override { return "settings"; }
@@ -39,7 +40,6 @@ private:
 	void deinitListener();
 	void deinitListenerIfIdle();
 
-	void setStyle() const;
 	void paintJoystick(MSXMotherBoard& motherBoard, JoystickManager& joystickManager);
 	void paintCalibrate(JoystickManager& joystickManager);
 	void paintFont();

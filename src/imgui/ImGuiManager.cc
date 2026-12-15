@@ -108,6 +108,36 @@ void ImGuiManager::loadFont()
 	ImGuiIO& io = ImGui::GetIO();
 
 	assert(fontProp == nullptr);
+	// FERPECT (macOS): with the Mac look, the font of the system takes the
+	// place of the default font (not of a font that the user chose).
+	auto systemFont = [&](const FilenameSetting& setting, std::span<const zstring_view> candidates) -> std::string {
+		if constexpr (mac::NATIVE_UI) {
+			if (nativeLook && (setting.getString() == setting.getDefaultValue().getString())) {
+				for (auto candidate : candidates) {
+					if (FileOperations::isRegularFile(candidate)) return std::string(candidate);
+				}
+			}
+		}
+		return {};
+	};
+	static constexpr std::array<zstring_view, 3> systemProp = {
+		"/System/Library/Fonts/SFNS.ttf",     // 10.15 and newer
+		"/System/Library/Fonts/SFNSText.ttf", // 10.11 - 10.14
+		"/System/Library/Fonts/Helvetica.ttc",
+	};
+	static constexpr std::array<zstring_view, 3> systemMono = {
+		"/System/Library/Fonts/SFNSMono.ttf", // 10.15 and newer
+		"/System/Library/Fonts/Menlo.ttc",
+		"/System/Library/Fonts/Monaco.dfont",
+	};
+	if (auto file = systemFont(fontPropFilename, systemProp); !file.empty()) {
+		std::tie(fontProp, fontPropName) = addFont(file, fontPropSize.getInt(), 0);
+		if (fontPropName == "(default)") { // couldn't be loaded
+			io.Fonts->Clear();
+			fontProp = nullptr;
+		}
+	}
+	if (!fontProp)
 	std::tie(fontProp, fontPropName) = addFont(fontPropFilename.getString(), fontPropSize.getInt(), fontPropIndex.getInt());
 
 	//// load icon font file (CustomFont.cpp), only in the default font
@@ -118,6 +148,15 @@ void ImGuiManager::loadFont()
 	ImGuiDebugger::loadIcons();
 
 	assert(fontMono == nullptr);
+	if (auto file = systemFont(fontMonoFilename, systemMono); !file.empty()) {
+		ImFont* font; std::string name;
+		std::tie(font, name) = addFont(file, fontMonoSize.getInt(), 0);
+		if (name != "(default)") { // else: couldn't be loaded
+			fontMono = font;
+			fontMonoName = std::move(name);
+		}
+	}
+	if (!fontMono)
 	std::tie(fontMono, fontMonoName) = addFont(fontMonoFilename.getString(), fontMonoSize.getInt(), fontMonoIndex.getInt());
 }
 
@@ -519,6 +558,93 @@ void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 	if constexpr (mac::NATIVE_UI) {
 		// FERPECT (macOS): the native dialogs follow the language of the menus
 		mac::setLanguage(nativeMenuLanguage);
+		// the look of the system; it can change while openMSX runs
+		{
+			static int lastLook = -1;
+			static std::array<float, 3> lastAccent = {};
+			static bool lastFontLook = true; // as in the first loadFont()
+			static int counter = 0;
+			if ((counter++ % 30) == 0) { // twice per second is enough
+				auto accent = mac::accentColor();
+				int look = nativeLook ? (mac::isDarkAppearance() ? 2 : 1) : 0;
+				if ((look != lastLook) || (accent != lastAccent)) {
+					lastLook = look;
+					lastAccent = accent;
+					settings->setStyle();
+				}
+				if (nativeLook != lastFontLook) {
+					lastFontLook = nativeLook;
+					needReloadFont = true;
+				}
+			}
+		}
+		// titles of the tool windows in the language of the menus
+		{
+			static int lastLanguage = -1;
+			if (nativeMenuLanguage != lastLanguage) {
+				lastLanguage = nativeMenuLanguage;
+				++im::windowTitleGeneration;
+			}
+			if (!im::translateWindowTitle) {
+				im::translateWindowTitle = [this](std::string_view title) {
+					// "Disassembly (2)", "Disk Drive A": translate the name only
+					std::string_view suffix;
+					if (title.ends_with(')')) {
+						if (auto pos = title.rfind(" ("); pos != std::string_view::npos) {
+							suffix = title.substr(pos);
+							title = title.substr(0, pos);
+						}
+					} else if ((title.size() > 2) && (title[title.size() - 2] == ' ') &&
+					           (title.starts_with("Disk Drive ") || title.starts_with("Cartridge Slot "))) {
+						suffix = title.substr(title.size() - 2);
+						title = title.substr(0, title.size() - 2);
+					}
+					return strCat(nativeTr(title), suffix);
+				};
+			}
+		}
+#ifdef FERPECT_TEST_NATIVE_UI
+		if (const char* at = std::getenv("FERPECT_TEST_MERGE")) {
+			static int frame = 0;
+			if (++frame == std::atoi(at)) mergeToolWindows = true;
+		}
+#endif
+		// all open tool windows in one window with tabs, or each in its own
+		if (mergeToolWindows || separateToolWindows) {
+			// Not the windows that take the size of their content: those
+			// stay as they are.
+			std::vector<const ImGuiWindow*> windows;
+			for (const auto& name : im::toolWindows) {
+				const auto* window = ImGui::FindWindowByName(name.c_str());
+				if (!window) continue;
+				if (window->Flags & (ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoDocking)) continue;
+				// nor the small panels (tool bar, stack, flags, ...)
+				if (mergeToolWindows && ((window->Size.x < 240.0f) || (window->Size.y < 150.0f))) continue;
+				// only windows that are really on screen, with a known size
+				// (ImGui never shows a group that starts with another one)
+				if (mergeToolWindows &&
+				    (window->Hidden || window->Collapsed || window->DockIsActive ||
+				     (window->AutoFitFramesX > 0) || (window->AutoFitFramesY > 0))) continue;
+				windows.push_back(window);
+			}
+			if (mergeToolWindows && (windows.size() >= 2)) {
+				ImGuiID node = ImGui::DockBuilderAddNode(0, ImGuiDockNodeFlags_None);
+				const auto* first = windows.front();
+				ImGui::DockBuilderSetNodePos(node, first->Pos);
+				ImGui::DockBuilderSetNodeSize(node, ImVec2(std::max(first->Size.x, 640.0f),
+				                                           std::max(first->Size.y, 480.0f)));
+				for (const auto* window : windows) {
+					ImGui::DockBuilderDockWindow(window->Name, node);
+				}
+				ImGui::DockBuilderFinish(node);
+			} else if (separateToolWindows) {
+				for (const auto& name : im::toolWindows) {
+					ImGui::DockBuilderDockWindow(name.c_str(), 0);
+				}
+			}
+			mergeToolWindows = separateToolWindows = false;
+		}
+		im::toolWindows.clear();
 		if (!mac::deferToMainLoop) {
 			mac::deferToMainLoop = [this](std::function<void()> action) {
 				executeDelayed(std::move(action));
@@ -1277,6 +1403,7 @@ std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 		m.push_back(separator());
 		m.push_back(toggle("Status Bar", &statusBarVisible));
 		m.push_back(toggle("Tool Windows as Mac Windows", &nativeToolWindows));
+		m.push_back(toggle("Mac Look in Tool Windows", &nativeLook));
 		m.push_back(toggle("openMSX Menu Bar in the Window", &nativeMenuAlsoInWindow, ","));
 		bar.push_back(submenu("View", std::move(m)));
 	}
@@ -1371,6 +1498,9 @@ std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 		std::vector<Item> m;
 		m.push_back(standard(S::MINIMIZE, "Minimize", "m"));
 		m.push_back(standard(S::ZOOM, "Zoom"));
+		m.push_back(separator());
+		m.push_back(toggle("Merge Tool Windows into Tabs", &mergeToolWindows));
+		m.push_back(toggle("Separate Tool Windows", &separateToolWindows));
 		m.push_back(separator());
 		m.push_back(standard(S::BRING_ALL_TO_FRONT, "Bring All to Front"));
 		auto top = submenu("Window", std::move(m));

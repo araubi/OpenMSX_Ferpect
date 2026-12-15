@@ -502,6 +502,91 @@ void setColors(int style)
 	imColors[size_t(KEY_NOT_ACTIVE)] = 0x80'00'00'00;
 }
 
+void setMacStyle(bool dark, const std::array<float, 3>& accent)
+{
+	if (dark) ImGui::StyleColorsDark(); else ImGui::StyleColorsLight();
+	auto& st = ImGui::GetStyle();
+
+	// shapes
+	st.WindowRounding    = 0.0f; // the window of the system has the corners
+	st.WindowBorderSize  = 0.0f;
+	st.ChildRounding     = 6.0f;
+	st.PopupRounding     = 6.0f;
+	st.PopupBorderSize   = 1.0f;
+	st.FrameRounding     = 5.0f;
+	st.FrameBorderSize   = dark ? 0.0f : 1.0f;
+	st.FramePadding      = ImVec2(6.0f, 3.0f);
+	st.GrabRounding      = 5.0f;
+	st.GrabMinSize       = 12.0f;
+	st.ScrollbarRounding = 9.0f;
+	st.ScrollbarSize     = 12.0f;
+	st.TabRounding       = 5.0f;
+	st.TabBorderSize     = 0.0f;
+	st.TabBarBorderSize  = 1.0f;
+	st.SeparatorTextBorderSize = 1.0f;
+	st.WindowMenuButtonPosition = ImGuiDir_None;
+
+	// colors
+	auto fg = [&](float alpha) { // black or white, the color of the text
+		float v = dark ? 1.0f : 0.0f;
+		return ImVec4(v, v, v, alpha);
+	};
+	auto gray = [](float v, float alpha = 1.0f) { return ImVec4(v, v, v, alpha); };
+	auto acc = [&](float alpha) { return ImVec4(accent[0], accent[1], accent[2], alpha); };
+	auto& c = st.Colors;
+	c[ImGuiCol_Text]                 = fg(dark ? 0.88f : 0.85f);
+	c[ImGuiCol_TextDisabled]         = fg(0.38f);
+	c[ImGuiCol_WindowBg]             = dark ? gray(0.196f) : gray(0.925f);
+	c[ImGuiCol_ChildBg]              = gray(0.0f, 0.0f);
+	c[ImGuiCol_PopupBg]              = dark ? gray(0.16f, 0.98f) : gray(0.96f, 0.98f);
+	c[ImGuiCol_Border]               = fg(dark ? 0.14f : 0.16f);
+	c[ImGuiCol_BorderShadow]         = gray(0.0f, 0.0f);
+	c[ImGuiCol_FrameBg]              = dark ? gray(1.0f, 0.08f) : gray(1.0f);
+	c[ImGuiCol_FrameBgHovered]       = dark ? gray(1.0f, 0.12f) : gray(0.965f);
+	c[ImGuiCol_FrameBgActive]        = dark ? gray(1.0f, 0.17f) : gray(0.91f);
+	c[ImGuiCol_TitleBg]              = dark ? gray(0.15f) : gray(0.87f);
+	c[ImGuiCol_TitleBgActive]        = dark ? gray(0.23f) : gray(0.82f);
+	c[ImGuiCol_TitleBgCollapsed]     = c[ImGuiCol_TitleBg];
+	c[ImGuiCol_MenuBarBg]            = c[ImGuiCol_WindowBg];
+	c[ImGuiCol_ScrollbarBg]          = gray(0.0f, 0.0f);
+	c[ImGuiCol_ScrollbarGrab]        = fg(0.25f);
+	c[ImGuiCol_ScrollbarGrabHovered] = fg(0.40f);
+	c[ImGuiCol_ScrollbarGrabActive]  = fg(0.50f);
+	c[ImGuiCol_CheckMark]            = acc(1.0f);
+	c[ImGuiCol_SliderGrab]           = acc(0.85f);
+	c[ImGuiCol_SliderGrabActive]     = acc(1.0f);
+	c[ImGuiCol_Button]               = dark ? gray(1.0f, 0.16f) : gray(1.0f);
+	c[ImGuiCol_ButtonHovered]        = dark ? gray(1.0f, 0.23f) : gray(0.955f);
+	c[ImGuiCol_ButtonActive]         = dark ? gray(1.0f, 0.31f) : gray(0.86f);
+	c[ImGuiCol_Header]               = acc(dark ? 0.45f : 0.25f);
+	c[ImGuiCol_HeaderHovered]        = acc(dark ? 0.60f : 0.36f);
+	c[ImGuiCol_HeaderActive]         = acc(dark ? 0.75f : 0.50f);
+	c[ImGuiCol_Separator]            = fg(0.13f);
+	c[ImGuiCol_SeparatorHovered]     = acc(0.70f);
+	c[ImGuiCol_SeparatorActive]      = acc(1.0f);
+	c[ImGuiCol_ResizeGrip]           = gray(0.0f, 0.0f);
+	c[ImGuiCol_ResizeGripHovered]    = acc(0.50f);
+	c[ImGuiCol_ResizeGripActive]     = acc(0.85f);
+	c[ImGuiCol_TabHovered]           = dark ? gray(0.33f) : gray(0.98f);
+	c[ImGuiCol_Tab]                  = dark ? gray(0.15f) : gray(0.86f);
+	c[ImGuiCol_TabSelected]          = dark ? gray(0.29f) : gray(1.0f);
+	c[ImGuiCol_TabSelectedOverline]  = acc(1.0f);
+	c[ImGuiCol_TabDimmed]            = c[ImGuiCol_Tab];
+	c[ImGuiCol_TabDimmedSelected]    = dark ? gray(0.25f) : gray(0.96f);
+	c[ImGuiCol_TabDimmedSelectedOverline] = gray(0.0f, 0.0f);
+	c[ImGuiCol_DockingPreview]       = acc(0.40f);
+	c[ImGuiCol_DockingEmptyBg]       = c[ImGuiCol_WindowBg];
+	c[ImGuiCol_TableHeaderBg]        = dark ? gray(0.24f) : gray(0.89f);
+	c[ImGuiCol_TableBorderStrong]    = dark ? gray(0.33f) : gray(0.76f);
+	c[ImGuiCol_TableBorderLight]     = dark ? gray(0.26f) : gray(0.86f);
+	c[ImGuiCol_TableRowBg]           = gray(0.0f, 0.0f);
+	c[ImGuiCol_TableRowBgAlt]        = fg(0.035f);
+	c[ImGuiCol_TextSelectedBg]       = acc(0.35f);
+	c[ImGuiCol_DragDropTarget]       = acc(0.90f);
+	c[ImGuiCol_NavCursor]            = acc(0.80f);
+	c[ImGuiCol_ModalWindowDimBg]     = gray(0.0f, 0.25f);
+}
+
 std::string formatToString(function_ref<uint8_t(unsigned)> fetch, unsigned begin, unsigned end, std::string_view prefix,
 	unsigned columns, std::string_view suffix, std::string_view separator, std::function<std::string(uint8_t)> formatFunc)
 {

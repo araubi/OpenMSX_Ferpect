@@ -8,6 +8,8 @@
 
 #include "NativeMenu.hh"
 
+#include <array>
+#include <cstdlib>
 #include <functional>
 #include <optional>
 #include <string>
@@ -78,6 +80,12 @@ int runAlert(const std::string& title, const std::string& text,
   * 0 = the one of the system, 1 = English, 2 = Spanish. */
 void setLanguage(int language);
 
+/** Does the system use the dark appearance? */
+[[nodiscard]] bool isDarkAppearance();
+
+/** Accent color of the system (red, green, blue: 0..1). */
+[[nodiscard]] std::array<float, 3> accentColor();
+
 /** Standard "About" panel. */
 void showAbout(const std::string& version);
 
@@ -91,7 +99,13 @@ void openURL(const std::string& url);
 
 #else
 
+// FERPECT_TEST_NATIVE_UI: to try on another system the parts of the native
+// interface that are plain ImGui code (look, tabs, titles of the windows).
+#ifdef FERPECT_TEST_NATIVE_UI
+inline constexpr bool NATIVE_UI = true;
+#else
 inline constexpr bool NATIVE_UI = false;
+#endif
 
 inline void installMenuBar(std::function<std::vector<NativeMenuItem>()> /*builder*/) {}
 inline void configureMainWindow(SDL_Window* /*window*/) {}
@@ -108,6 +122,8 @@ inline int runAlert(const std::string& /*title*/, const std::string& /*text*/,
 	const std::string& /*title*/, const std::string& /*text*/,
 	const std::string& /*initial*/, const std::string& /*okButton*/) { return {}; }
 inline void setLanguage(int /*language*/) {}
+[[nodiscard]] inline bool isDarkAppearance() { return std::getenv("FERPECT_TEST_DARK") != nullptr; }
+[[nodiscard]] inline std::array<float, 3> accentColor() { return {0.0f, 0.478f, 1.0f}; }
 inline void showAbout(const std::string& /*version*/) {}
 inline void openURL(const std::string& /*url*/) {}
 [[nodiscard]] inline std::string tr(std::string_view english, const char* /*language*/ = nullptr) { return std::string(english); }
