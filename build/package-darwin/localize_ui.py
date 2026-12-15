@@ -1004,4 +1004,6 @@ ES_UI.update({
     "opcode": "código",
     "mnemonic": "mnemónico",
     "Device": "Dispositivo",
+    "Drag from here onto another window to dock them or to make tabs":
+        "Arrastra desde aquí sobre otra ventana para acoplarlas o hacer pestañas",
 })

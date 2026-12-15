@@ -550,6 +550,8 @@ Clic derecho para configurar</string>
 	<string>No dibuja ninguna superposición en la vista de mapa de bits</string>
 	<key>Double Size (x2)</key>
 	<string>Tamaño doble (x2)</string>
+	<key>Drag from here onto another window to dock them or to make tabs</key>
+	<string>Arrastra desde aquí sobre otra ventana para acoplarlas o hacer pestañas</string>
 	<key>Draw markers</key>
 	<string>Dibujar marcadores</string>
 	<key>Edit</key>

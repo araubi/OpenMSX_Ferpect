@@ -7,6 +7,7 @@
 #include <imgui.h>
 #include <imgui_internal.h>
 
+#include <algorithm>
 #include <concepts>
 #include <functional>
 #include <map>
@@ -154,13 +155,42 @@ inline std::vector<std::string> toolWindows;
 	}
 	return flags;
 }
+// FERPECT (macOS): a tool window with the title bar of the system can only
+// be docked into another one when it's dragged by its content, not by that
+// title bar. Show where: a strip with a grip at the top of the window.
+inline void nativeDockGrip(ImGuiWindowFlags asked, ImGuiWindowFlags used)
+{
+	if (!(used & ImGuiWindowFlags_NoTitleBar) || (asked & ImGuiWindowFlags_NoTitleBar)) return;
+	if (asked & (ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoDocking)) return;
+	const auto& style = ImGui::GetStyle();
+	float h = ImGui::GetFontSize() * 0.6f;
+	float w = ImGui::GetContentRegionAvail().x;
+	if (w < 40.0f) return;
+	ImVec2 pos = ImGui::GetCursorScreenPos();
+	ImGui::Dummy(ImVec2(0.0f, h)); // no width: mustn't keep an auto-resized window wide
+	bool hovered = ImGui::IsWindowHovered() &&
+	               ImGui::IsMouseHoveringRect(pos, ImVec2(pos.x + w, pos.y + h));
+	float gw = std::min(w * 0.3f, ImGui::GetFontSize() * 4.0f);
+	float gh = std::max(3.0f, h * 0.4f);
+	ImVec2 a(pos.x + (w - gw) * 0.5f, pos.y + (h - gh) * 0.5f);
+	ImVec2 b(a.x + gw, a.y + gh);
+	ImVec4 col = style.Colors[ImGuiCol_Text];
+	col.w = hovered ? 0.6f : 0.25f;
+	ImGui::GetWindowDrawList()->AddRectFilled(a, b, ImGui::GetColorU32(col), gh * 0.5f);
+	if (hovered) {
+		ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeAll);
+		ImGui::SetTooltip("%s", "Drag from here onto another window to dock them or to make tabs");
+	}
+}
 
 // im::Window(): wrapper around ImGui::Begin() / ImGui::End()
 inline bool Window(const char* name, bool* p_open, ImGuiWindowFlags flags, std::invocable<> auto next)
 {
 	name = toolWindowName(name, flags);
-	bool open = ImGui::Begin(name, p_open, nativeWindowFlags(name, flags));
+	auto usedFlags = nativeWindowFlags(name, flags);
+	bool open = ImGui::Begin(name, p_open, usedFlags);
 	if (open) {
+		nativeDockGrip(flags, usedFlags);
 		next();
 	}
 	ImGui::End();
@@ -184,8 +214,10 @@ struct WindowStatus {
 inline bool Window(const char* name, WindowStatus& status, ImGuiWindowFlags flags, std::invocable<> auto next)
 {
 	name = toolWindowName(name, flags);
-	bool open = ImGui::Begin(name, &status.open, nativeWindowFlags(name, flags));
+	auto usedFlags = nativeWindowFlags(name, flags);
+	bool open = ImGui::Begin(name, &status.open, usedFlags);
 	if (open) {
+		nativeDockGrip(flags, usedFlags);
 		if (status.do_raise) {
 			status.do_raise = false;
 			if (!ImGui::IsWindowAppearing()) { // otherwise crash, viewport not yet initialized???
