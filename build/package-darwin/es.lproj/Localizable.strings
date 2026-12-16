@@ -126,6 +126,8 @@ Nota: por defecto algunos iconos están configurados para no desvanecerse nunca.
 	<string>Todos los símbolos</string>
 	<key>Allow move</key>
 	<string>Permitir mover</string>
+	<key>Appearance</key>
+	<string>Apariencia</string>
 	<key>Apply</key>
 	<string>Aplicar</string>
 	<key>As close to the chips as possible: repeated notes, volume flutter, vibrato as pitch bend.</key>

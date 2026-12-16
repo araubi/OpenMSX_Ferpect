@@ -1340,6 +1340,16 @@ bool Keyboard::processKeyEvent(EmuTime time, bool down, const KeyEvent& keyEvent
 		key.scancode = SDL_SCANCODE_INSERT;
 		key.mod &= ~SDL_KMOD_GUI;
 	}
+	// FERPECT: a key that is pressed together with Cmd is a shortcut of
+	// the menus (Cmd+T, Cmd+R, ...), not a key for the MSX. Without this
+	// the MSX also got the 'T' of Cmd+T. (The release still passes: it's
+	// harmless and it releases a key that was pressed before Cmd.)
+	if (down && (key.mod & SDL_KMOD_GUI) &&
+	    (keyCode != one_of(SDLK_LGUI, SDLK_RGUI, SDLK_LSHIFT, SDLK_RSHIFT,
+	                       SDLK_LCTRL, SDLK_RCTRL, SDLK_LALT, SDLK_RALT,
+	                       SDLK_CAPSLOCK))) {
+		return false;
+	}
 #endif
 
 	if (down) {

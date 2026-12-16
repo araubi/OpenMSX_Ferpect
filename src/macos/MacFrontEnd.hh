@@ -89,6 +89,10 @@ void setLanguage(int language);
 /** Does the system use the dark appearance? */
 [[nodiscard]] bool isDarkAppearance();
 
+/** Appearance of the windows and menus of the application:
+  * 0 = as the system, 1 = light, 2 = dark. (Needs macOS 10.14.) */
+void setAppearance(int mode);
+
 /** Accent color of the system (red, green, blue: 0..1). */
 [[nodiscard]] std::array<float, 3> accentColor();
 
@@ -129,6 +133,7 @@ inline int runAlert(const std::string& /*title*/, const std::string& /*text*/,
 	const std::string& /*initial*/, const std::string& /*okButton*/) { return {}; }
 inline void setLanguage(int /*language*/) {}
 [[nodiscard]] inline bool isDarkAppearance() { return std::getenv("FERPECT_TEST_DARK") != nullptr; }
+inline void setAppearance(int /*mode*/) {}
 // test: FERPECT_TEST_STRINGS names a file with "English<TAB>translation" lines ("\n" for a new line)
 [[nodiscard]] inline std::vector<std::pair<std::string, std::string>> translationTable()
 {

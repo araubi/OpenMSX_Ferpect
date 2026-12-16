@@ -159,7 +159,7 @@ void ImGuiSettings::setStyle() const
 		st.SeparatorTextBorderSize  = fresh.SeparatorTextBorderSize;
 		st.WindowMenuButtonPosition = fresh.WindowMenuButtonPosition;
 		if (manager.nativeLook) {
-			bool dark = mac::isDarkAppearance();
+			bool dark = manager.nativeLookDark();
 			setMacStyle(dark, mac::accentColor());
 			setColors(dark ? 0 : 1);
 			return;
@@ -413,6 +413,16 @@ void ImGuiSettings::showMenu(MSXMotherBoard* motherBoard)
 					}
 				}
 				if (newStyle) {
+					if constexpr (mac::NATIVE_UI) {
+						// FERPECT (macOS): the Mac look has no styles of
+						// its own, only light and dark. "Dark" and "Light"
+						// choose that; the other two are styles of ImGui.
+						if (*newStyle <= 1) {
+							manager.nativeLookStyle = (*newStyle == 0) ? 2 : 1;
+						} else {
+							manager.nativeLook = false;
+						}
+					}
 					selectedStyle = *newStyle;
 					setStyle();
 				}

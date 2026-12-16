@@ -309,6 +309,21 @@ bool isDarkAppearance()
 	}
 }
 
+void setAppearance(int mode)
+{
+	@autoreleasepool {
+		if (@available(macOS 10.14, *)) {
+			NSAppearance* wanted =
+				(mode == 1) ? [NSAppearance appearanceNamed:NSAppearanceNameAqua] :
+				(mode == 2) ? [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua] :
+				nil;
+			if (NSApp.appearance != wanted) {
+				NSApp.appearance = wanted;
+			}
+		}
+	}
+}
+
 std::array<float, 3> accentColor()
 {
 	@autoreleasepool {

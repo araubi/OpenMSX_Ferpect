@@ -588,10 +588,12 @@ void ImGuiManager::paintImGui(bool msxDisplayAreaFocused)
 			static int counter = 0;
 			if ((counter++ % 30) == 0) { // twice per second is enough
 				auto accent = mac::accentColor();
-				int look = nativeLook ? (mac::isDarkAppearance() ? 2 : 1) : 0;
+				int look = nativeLook ? (10 * nativeLookStyle + (nativeLookDark() ? 2 : 1)) : 0;
 				if ((look != lastLook) || (accent != lastAccent)) {
 					lastLook = look;
 					lastAccent = accent;
+					// title bars of the windows: as the tool windows
+					mac::setAppearance(nativeLook ? nativeLookStyle : 0);
 					settings->setStyle();
 				}
 				if (nativeLook != lastFontLook) {
@@ -1202,6 +1204,15 @@ std::string ImGuiManager::nativeTr(std::string_view english) const
 	}
 }
 
+bool ImGuiManager::nativeLookDark() const
+{
+	switch (nativeLookStyle) {
+	case 1:  return false;
+	case 2:  return true;
+	default: return mac::isDarkAppearance();
+	}
+}
+
 std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 {
 	using Item = NativeMenuItem;
@@ -1467,6 +1478,21 @@ std::vector<NativeMenuItem> ImGuiManager::buildNativeMenu()
 				sub.push_back(std::move(it));
 			}
 			m.push_back(submenu("Menu Language", std::move(sub)));
+		}
+		{
+			std::vector<Item> sub;
+			static constexpr std::array<std::string_view, 3> names = {
+				"System Default", "Light", "Dark",
+			};
+			for (int i = 0; i < 3; ++i) {
+				auto it = item(names[i], [this, i] {
+					nativeLookStyle = i;
+					nativeLook = true;
+				});
+				it.checked = nativeLook && (nativeLookStyle == i);
+				sub.push_back(std::move(it));
+			}
+			m.push_back(submenu("Appearance", std::move(sub)));
 		}
 		bar.push_back(submenu("Settings", std::move(m)));
 	}

@@ -200,6 +200,9 @@ public:
 	int nativeMenuLanguage = 0;
 	// FERPECT (macOS): colors, shapes and font of the system in the tool windows
 	bool nativeLook = true;
+	// 0 = light or dark as the system, 1 = always light, 2 = always dark
+	int nativeLookStyle = 0;
+	[[nodiscard]] bool nativeLookDark() const;
 	bool mergeToolWindows = false;    // [edge] put the open tool windows in one window with tabs
 	bool separateToolWindows = false; // [edge] and the opposite
 	bool needReloadFont = false;
@@ -250,6 +253,7 @@ private:
 		PersistentElement{"nativeToolWindows",   &ImGuiManager::nativeToolWindows},
 		PersistentElementMax{"nativeMenuLanguage", &ImGuiManager::nativeMenuLanguage, 3},
 		PersistentElement{"nativeLook",          &ImGuiManager::nativeLook},
+		PersistentElementMax{"nativeLookStyle",  &ImGuiManager::nativeLookStyle, 3},
 		PersistentElement{"windowPos",           &ImGuiManager::windowPos},
 		PersistentElement{"statusBarVisible",    &ImGuiManager::statusBarVisible},
 		PersistentElement{"statusBarItemvisibility.fps",                 &ImGuiManager::statusBarItemVisibilityFps},

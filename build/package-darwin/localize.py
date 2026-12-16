@@ -87,6 +87,9 @@ ES = {
     "Configure OSD Icons...": "Configurar los iconos en pantalla…",
     "Configure Messages...": "Configurar los mensajes…",
     "Menu Language": "Idioma de los menús",
+    "Appearance": "Apariencia",
+    "Light": "Claro",
+    "Dark": "Oscuro",
     "System Default": "Por defecto (el del sistema)",
     "English": "Inglés",
     "Spanish": "Castellano",
@@ -243,7 +246,7 @@ found = set(re.findall(
     r'\b(?:item|command|toggle|setting|submenu|open|manual|T|tr|nativeTr)\(\s*"((?:[^"\\]|\\.)*)"', src))
 found |= set(re.findall(r'\bstandard\(\s*S::\w+,\s*"((?:[^"\\]|\\.)*)"', src))
 found |= set(re.findall(r'"([^"]*Size \(x\d\))"', src))
-found |= {"System Default", "English", "Spanish"}
+found |= {"System Default", "English", "Spanish", "Light", "Dark"}
 
 for lang, table in (('es', {**ES_UI, **ES}), ('en', {})):
     d = os.path.join(here, lang + '.lproj')
