@@ -1006,4 +1006,6 @@ ES_UI.update({
     "Device": "Dispositivo",
     "Drag from here onto another window to dock them or to make tabs":
         "Arrastra desde aquí sobre otra ventana para acoplarlas o hacer pestañas",
+    "Show mapper of the cartridges": "Mostrar el mapper de los cartuchos",
+    "the mapper type of the ROM in each cartridge slot": "el tipo de mapper de la ROM de cada ranura de cartucho",
 })

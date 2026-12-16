@@ -1754,6 +1754,8 @@ El ajuste más importante es la «zona muerta». Para la mayoría de dispositivo
 	<string>Mostrar nombre de la máquina</string>
 	<key>Show machine time</key>
 	<string>Mostrar tiempo de la máquina</string>
+	<key>Show mapper of the cartridges</key>
+	<string>Mostrar el mapper de los cartuchos</string>
 	<key>Show menu bar</key>
 	<string>Mostrar barra de menús</string>
 	<key>Show message log</key>
@@ -2374,6 +2376,8 @@ Para ocultarlos aún más, se pueden desvanecer al cabo de un tiempo.</string>
 	<string>CPU de destino:</string>
 	<key>the (probably) currently running software</key>
 	<string>el software que (probablemente) se está ejecutando</string>
+	<key>the mapper type of the ROM in each cartridge slot</key>
+	<string>el tipo de mapper de la ROM de cada ranura de cartucho</string>
 	<key>the mapper type of the running ROM software</key>
 	<string>el tipo de mapeador de la ROM en ejecución</string>
 	<key>time since MSX power on</key>

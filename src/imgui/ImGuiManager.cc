@@ -1102,11 +1102,45 @@ void ImGuiManager::drawStatusBar(MSXMotherBoard* motherBoard)
 				ImGui::Separator();
 			}
 
+			if (statusBarItemVisibilityMappers) {
+				// FERPECT: the mapper type that is in use for the ROM in
+				// each cartridge slot (also when it was auto-detected),
+				// without a visit to the media menu.
+				mappersDrawTimeOut -= frameTime;
+				if (mappersDrawTimeOut < 0.0f) { // twice per second is enough
+					mappersDrawTimeOut = 0.5f;
+					mappersText.clear();
+					if (motherBoard) {
+						for (char c = 'a'; c <= 'd'; ++c) {
+							auto r = execute(makeTclList("machine_info", "media", tmpStrCat("cart", c)));
+							if (!r) continue; // no such slot
+							auto type = r->getOptionalDictValue(TclObject("type"));
+							if (!type || (type->getString() != "rom")) continue;
+							auto mapper = r->getOptionalDictValue(TclObject("mappertype"));
+							if (!mapper) continue;
+							auto romType = RomInfo::nameToRomType(mapper->getString());
+							auto desc = (romType != RomType::UNKNOWN)
+							          ? RomInfo::getDescription(romType)
+							          : mapper->getString();
+							if (!mappersText.empty()) mappersText += "  ";
+							strAppend(mappersText, char(c - 'a' + 'A'), ": ", desc);
+						}
+					}
+				}
+				if (!mappersText.empty()) {
+					ImGui::TextUnformatted(mappersText);
+					simpleToolTip("the mapper type of the ROM in each cartridge slot");
+					ImGui::Separator();
+				}
+			}
+
 			if (statusBarItemVisibilityRunningSoftware) {
 				if (auto result = execute(TclObject("guess_title"))) {
 					ImGui::TextUnformatted(result->getString());
 					simpleToolTip("the (probably) currently running software");
-					if (auto mapperResult = execute(TclObject("dict get [openmsx_info romtype [dict get [machine_info device [guess_rom_device]] \"mappertype\"]] description"))) {
+					if (statusBarItemVisibilityMappers) {
+						// already shown, for every slot
+					} else if (auto mapperResult = execute(TclObject("dict get [openmsx_info romtype [dict get [machine_info device [guess_rom_device]] \"mappertype\"]] description"))) {
 						ImGui::TextUnformatted(strCat(" (", mapperResult->getString(), ")"));
 						simpleToolTip("the mapper type of the running ROM software");
 					};
@@ -1130,6 +1164,7 @@ void ImGuiManager::configStatusBarVisibilityItems()
 	ImGui::Checkbox("Show machine time", &statusBarItemVisibilityTime);
 	ImGui::Checkbox("Show actual emulation speed", &statusBarItemVisibilityActualSpeed);
 	ImGui::Checkbox("Show machine name info", &statusBarItemVisibilityMachine);
+	ImGui::Checkbox("Show mapper of the cartridges", &statusBarItemVisibilityMappers);
 	ImGui::Checkbox("Show running software", &statusBarItemVisibilityRunningSoftware);
 }
 

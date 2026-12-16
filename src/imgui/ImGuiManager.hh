@@ -213,6 +213,10 @@ public:
 	bool statusBarItemVisibilityActualSpeed = true;
 	bool statusBarItemVisibilityMachine = true;
 	bool statusBarItemVisibilityRunningSoftware = true;
+	// FERPECT: the mapper type of the ROM in each cartridge slot
+	bool statusBarItemVisibilityMappers = true;
+	float mappersDrawTimeOut = 0.0f;
+	std::string mappersText;
 
 	std::string loadIniFile;
 
@@ -262,6 +266,7 @@ private:
 		PersistentElement{"statusBarItemVisibility.actualSpeed",         &ImGuiManager::statusBarItemVisibilityActualSpeed},
 		PersistentElement{"statusBarItemVisibility.machine",             &ImGuiManager::statusBarItemVisibilityMachine},
 		PersistentElement{"statusBarItemVisibility.runningSoftware",     &ImGuiManager::statusBarItemVisibilityRunningSoftware},
+		PersistentElement{"statusBarItemVisibility.mappers",             &ImGuiManager::statusBarItemVisibilityMappers},
 	};
 };
 
