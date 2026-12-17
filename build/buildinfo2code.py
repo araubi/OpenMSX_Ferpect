@@ -24,7 +24,7 @@ def iterBuildInfoHeader(targetPlatform, cpuName, flavour, installShareDir, insta
 
 	# Defaults.
 	minScaleFactor = 2
-	maxScaleFactor = 4
+	maxScaleFactor = 8 # FERPECT: was 4, too small for the current screens
 
 	# Platform overrides.
 	if platformAndroid:

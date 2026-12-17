@@ -89,7 +89,9 @@ void GLHQScaler::scaleImage(
 	unsigned dstStartY, unsigned dstEndY, unsigned dstWidth,
 	unsigned logSrcHeight)
 {
-	unsigned factorY = (dstEndY - dstStartY) / (srcEndY - srcStartY); // 1 - 4
+	// FERPECT: there are only tables for factors 2, 3 and 4. For bigger
+	// factors use the last one: the shader scales it.
+	unsigned factorY = std::min((dstEndY - dstStartY) / (srcEndY - srcStartY), 4u); // 1 - 4
 
 	if ((factorY >= 2) && ((srcWidth % 320) == 0)) {
 		assert(src.getHeight() == 2 * 240);
